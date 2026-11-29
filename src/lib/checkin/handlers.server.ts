@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { isAdminEmail } from "@/lib/admin/allowlist";
 import { getOccurrence, nyDateKey, occurrenceFor, type RunOccurrence } from "@/lib/run-schedule";
 import { finishedRunDates, summarizeStreaks } from "@/lib/streaks";
-import { identityKey, normalizeEmail, normalizeName } from "./identity";
+import { contactKind, identityKey, normalizeEmail, normalizeName } from "./identity";
 import {
   checkAdminReadDate,
   checkAdminWriteDate,
@@ -116,6 +116,51 @@ async function audit(db: Db, entry: Row) {
  * Owner: list
  * ------------------------------------------------------------------------ */
 
+/**
+ * Who has a signed waiver. Rows are newest first.
+ *
+ * - Email contact: a signature with the same email and the same name counts.
+ *   If the name differs, the email alone only counts for the person who owns
+ *   that email on this run (person key `e:<email>`) and only when a single
+ *   name has ever signed with it. A family member sharing the email, keyed by
+ *   name, never inherits someone else's signature.
+ * - Phone or no contact: the same name counts, as before.
+ */
+export function waiverMatcher(
+  rows: Array<{ full_name: unknown; email: unknown; signed_on: unknown }>,
+) {
+  const byEmailName = new Map<string, string>();
+  const byEmail = new Map<string, { signedOn: string; names: Set<string> }>();
+  const byName = new Map<string, string>();
+  for (const row of rows) {
+    const email = normalizeEmail(typeof row.email === "string" ? row.email : "");
+    const name = normalizeName(typeof row.full_name === "string" ? row.full_name : "");
+    const signedOn = String(row.signed_on ?? "");
+    if (!signedOn) continue;
+    if (email) {
+      const both = `${email}|${name}`;
+      if (!byEmailName.has(both)) byEmailName.set(both, signedOn);
+      const entry = byEmail.get(email) ?? { signedOn, names: new Set<string>() };
+      entry.names.add(name);
+      byEmail.set(email, entry);
+    }
+    if (name && !byName.has(name)) byName.set(name, signedOn);
+  }
+  return (name: string, contact: string, personKey: string): string | null => {
+    const n = normalizeName(name);
+    if (contactKind(contact) === "email") {
+      const email = normalizeEmail(contact);
+      const exact = byEmailName.get(`${email}|${n}`);
+      if (exact) return exact;
+      const owner = byEmail.get(email);
+      if (owner && personKey === `e:${email}` && owner.names.size === 1) return owner.signedOn;
+      if (personKey !== `e:${email}`) return byName.get(n) ?? null;
+      return null;
+    }
+    return byName.get(n) ?? null;
+  };
+}
+
 export async function checkinList(request: Request) {
   const access = await gate(request);
   if ("error" in access) return access.error;
@@ -154,14 +199,9 @@ export async function checkinList(request: Request) {
 
   const headcount = tracking === "ready" ? await loadHeadcount(db, occurrence.id) : null;
 
-  const waiverByEmail = new Map<string, string>();
-  const waiverByName = new Map<string, string>();
-  for (const row of waiverResult.data ?? []) {
-    const email = normalizeEmail((row.email as string) ?? "");
-    const name = normalizeName((row.full_name as string) ?? "");
-    if (email && !waiverByEmail.has(email)) waiverByEmail.set(email, row.signed_on as string);
-    if (name && !waiverByName.has(name)) waiverByName.set(name, row.signed_on as string);
-  }
+  const waiverFor = waiverMatcher(
+    (waiverResult.data ?? []) as Array<{ full_name: unknown; email: unknown; signed_on: unknown }>,
+  );
 
   const people = new Map<string, CheckinPerson>();
 
@@ -193,8 +233,7 @@ export async function checkinList(request: Request) {
       firstTimer: Boolean(row.first_timer),
       firstTimeAnswer: null,
       broughtBy: null,
-      waiverSignedOn:
-        waiverByEmail.get(normalizeEmail(contact)) ?? waiverByName.get(normalizeName(name)) ?? null,
+      waiverSignedOn: waiverFor(name, contact, key),
       checkedIn: false,
       checkedInAt: null,
       checkedInBy: null,
@@ -233,8 +272,7 @@ export async function checkinList(request: Request) {
       firstTimer: answer === true,
       firstTimeAnswer: answer,
       broughtBy,
-      waiverSignedOn:
-        waiverByEmail.get(normalizeEmail(contact)) ?? waiverByName.get(normalizeName(name)) ?? null,
+      waiverSignedOn: waiverFor(name, contact, key),
       checkedIn: present,
       checkedInAt: present ? (row.checked_in_at as string) : null,
       checkedInBy: present ? (row.checked_in_by as string) : null,
@@ -691,7 +729,8 @@ export type SelfReason =
   | "outside-window"
   | "invalid"
   | "busy"
-  | "unavailable";
+  | "unavailable"
+  | "confirm";
 
 function refuse(reason: SelfReason, status: number) {
   const messages: Record<SelfReason, string> = {
@@ -702,6 +741,8 @@ function refuse(reason: SelfReason, status: number) {
     busy: "Too many tries from this connection. Sign the clipboard and you are still counted.",
     unavailable:
       "Check-in is temporarily unavailable. Sign the clipboard and you are still counted.",
+    confirm:
+      "We could not confirm this check-in here. Find the person with the clipboard and they will sort it out.",
   };
   return json({ error: messages[reason], reason }, status);
 }
@@ -779,7 +820,7 @@ export async function saveSelfCheckin(
   db: Db,
   args: { occurrence: RunOccurrence; input: SelfCheckinInput; mode: "r" | "d"; now?: Date },
   attempt = 0,
-): Promise<{ ok: true; extrasSaved: boolean } | { ok: false }> {
+): Promise<{ ok: true; extrasSaved: boolean } | { ok: false; confirm?: true }> {
   const { occurrence, input, mode } = args;
   const now = (args.now ?? new Date()).toISOString();
   const actor = mode === "d" ? "trailhead-sign" : "qr-scan";
@@ -815,7 +856,9 @@ export async function saveSelfCheckin(
     const row = found.row;
     // Columns missing entirely (migration pending): the answers cannot be stored.
     if (!("first_timer" in row)) return { ok: true, extrasSaved: false };
-    if (row.status !== "present") return { ok: true, extrasSaved: true };
+    // The owner removed this row. Leave it removed and do not tell the
+    // runner they are in: send them to the clipboard instead.
+    if (row.status !== "present") return { ok: false, confirm: true };
     const patch: Row = {};
     if (row.first_timer === null) patch.first_timer = input.firstTimer;
     if (row.brought_by === null && input.broughtBy) patch.brought_by = input.broughtBy;
@@ -923,6 +966,7 @@ export async function selfCheckin(request: Request) {
 
   const occurrence = occurrenceFor(access.localDate);
   const saved = await saveSelfCheckin(db, { occurrence, input: input.value, mode: access.mode });
+  if (!saved.ok && saved.confirm) return refuse("confirm", 409);
   if (!saved.ok)
     return json(
       {

@@ -10,6 +10,7 @@ import {
   saveSelfCheckin,
   selfCheckinSuccess,
   trackingStatus,
+  waiverMatcher,
 } from "../src/lib/checkin/handlers.server";
 import { occurrenceFor } from "../src/lib/run-schedule";
 
@@ -333,8 +334,9 @@ describe("after migration 0017", () => {
     });
 
     tables.run_checkins[0]!.status = "removed";
-    expect(await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "r" })).toMatchObject({
-      ok: true,
+    expect(await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "r" })).toEqual({
+      ok: false,
+      confirm: true,
     });
     expect(tables.run_checkins[0]!.status).toBe("removed");
   });
@@ -560,5 +562,39 @@ describe("paper entry racing a QR scan", () => {
       first_timer: true,
       brought_by: "Test Friend",
     });
+  });
+});
+
+describe("waiver matching with shared contacts", () => {
+  const signatures = [
+    { full_name: "Sample Parent", email: "Family@Example.com", signed_on: "2026-10-01" },
+    { full_name: "Sample Walker", email: null, signed_on: "2026-09-01" },
+    { full_name: "Sam Solo", email: "solo@example.com", signed_on: "2026-08-01" },
+  ];
+  const waiverFor = waiverMatcher(signatures);
+
+  test("email plus name matches", () => {
+    expect(waiverFor("sample parent", "family@example.com", "e:family@example.com")).toBe(
+      "2026-10-01",
+    );
+  });
+  test("a family member sharing the email does not inherit the signature", () => {
+    expect(waiverFor("Sample Kid", "family@example.com", "n:sample kid")).toBeNull();
+  });
+  test("the email owner with a different spelling still matches when only one name signed", () => {
+    expect(waiverFor("Samuel Solo", "solo@example.com", "e:solo@example.com")).toBe("2026-08-01");
+  });
+  test("an email signed by two different names needs the name", () => {
+    const two = waiverMatcher([
+      ...signatures,
+      { full_name: "Sample Kid", email: "family@example.com", signed_on: "2026-10-02" },
+    ]);
+    expect(two("Sample Kid", "family@example.com", "n:sample kid")).toBe("2026-10-02");
+    expect(two("Sample Other", "family@example.com", "e:family@example.com")).toBeNull();
+  });
+  test("phone or no contact falls back to name", () => {
+    expect(waiverFor("Sample Walker", "", "n:sample walker")).toBe("2026-09-01");
+    expect(waiverFor("Sample Walker", "412-555-0101", "p:4125550101")).toBe("2026-09-01");
+    expect(waiverFor("Nobody Here", "", "n:nobody here")).toBeNull();
   });
 });

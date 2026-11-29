@@ -64,6 +64,7 @@ type Reason =
   | "invalid"
   | "busy"
   | "unavailable"
+  | "confirm"
   | "offline";
 
 const CLIPBOARD = "Sign the clipboard and you are still counted.";
@@ -78,6 +79,8 @@ function reasonText(reason: Reason, fallback?: string): string {
       return "There is no run to check in to right now. GRYT runs Saturdays at 7:00 AM, 212 Valley Brook Road, McMurray.";
     case "outside-window":
       return "The trailhead sign works from 6:00 to 10:00 AM on run day.";
+    case "confirm":
+      return "We could not confirm this check-in here. Find the person with the clipboard and they will sort it out.";
     case "busy":
     case "unavailable":
       return fallback || `Check-in is having trouble. ${CLIPBOARD}`;
