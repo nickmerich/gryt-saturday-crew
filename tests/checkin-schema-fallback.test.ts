@@ -8,6 +8,7 @@ import {
   saveHeadcount,
   savePaperEntry,
   saveSelfCheckin,
+  selfCheckinSuccess,
   trackingStatus,
 } from "../src/lib/checkin/handlers.server";
 import { occurrenceFor } from "../src/lib/run-schedule";
@@ -321,7 +322,7 @@ describe("after migration 0017", () => {
     const first = { ...tables.run_checkins[0] };
     await saveSelfCheckin(db, {
       occurrence: run,
-      input: { ...runner, name: "Someone Else", firstTimer: false },
+      input: { ...runner, name: "Sample  RUNNER", firstTimer: false },
       mode: "d",
     });
     expect(tables.run_checkins).toHaveLength(1);
@@ -353,6 +354,8 @@ describe("after migration 0017", () => {
         firstTimer: true,
         broughtBy: "Test Friend",
         note: null,
+        sharedContact: false,
+        confirmSame: true,
       },
       actor: "owner@example.com",
       source: "paper",
@@ -372,11 +375,190 @@ describe("after migration 0017", () => {
     await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "r" });
     const saved = await savePaperEntry(db, {
       occurrence: run,
-      input: { name: "sample runner", contact: "", firstTimer: null, broughtBy: null, note: null },
+      input: {
+        name: "sample runner",
+        contact: "",
+        firstTimer: null,
+        broughtBy: null,
+        note: null,
+        sharedContact: false,
+        confirmSame: false,
+      },
       actor: "owner@example.com",
       source: "paper",
     });
     expect(saved).toMatchObject({ ok: true, body: { similarName: true } });
     expect(tables.run_checkins).toHaveLength(2);
+  });
+});
+
+const paper = (o: Partial<Record<string, unknown>> = {}) =>
+  ({
+    name: "Sample Parent",
+    contact: "family@example.com",
+    firstTimer: true,
+    broughtBy: "Test Friend",
+    note: null,
+    sharedContact: false,
+    confirmSame: false,
+    ...o,
+  }) as never;
+
+describe("degraded answers are reported to the runner", () => {
+  test("before the update, the success body says the answers did not save", async () => {
+    const { db } = fakeDb({ migrated: false });
+    const saved = await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "d" });
+    expect(saved).toEqual({ ok: true, extrasSaved: false });
+    const body = selfCheckinSuccess(runner, run, saved.ok ? saved.extrasSaved : true);
+    expect(body).toEqual({
+      ok: true,
+      firstName: "Sample",
+      runNumber: run.runNumber,
+      firstTimer: true,
+      answersSaved: false,
+    });
+    expect(JSON.stringify(body)).not.toContain("example.com");
+  });
+
+  test("a repeat scan before the update also says so", async () => {
+    const { db } = fakeDb({ migrated: false });
+    await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "d" });
+    expect(await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "d" })).toEqual({
+      ok: true,
+      extrasSaved: false,
+    });
+  });
+
+  test("after the update, answers are saved", async () => {
+    const { db } = fakeDb({ migrated: true });
+    const saved = await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "d" });
+    expect(selfCheckinSuccess(runner, run, saved.ok && saved.extrasSaved).answersSaved).toBe(true);
+  });
+});
+
+describe("shared family contact is never silently merged", () => {
+  test("two runners scanning with one email get their own rows", async () => {
+    const { db, tables } = fakeDb({ migrated: true });
+    await saveSelfCheckin(db, {
+      occurrence: run,
+      input: {
+        name: "Sample Parent",
+        contact: "family@example.com",
+        firstTimer: false,
+        broughtBy: null,
+      },
+      mode: "d",
+    });
+    await saveSelfCheckin(db, {
+      occurrence: run,
+      input: {
+        name: "Sample Kid",
+        contact: "family@example.com",
+        firstTimer: true,
+        broughtBy: "Sample Parent",
+      },
+      mode: "d",
+    });
+    expect(tables.run_checkins).toHaveLength(2);
+    const parent = tables.run_checkins.find((r) => r.name === "Sample Parent")!;
+    const kid = tables.run_checkins.find((r) => r.name === "Sample Kid")!;
+    expect(parent).toMatchObject({
+      person_key: "e:family@example.com",
+      first_timer: false,
+      brought_by: null,
+    });
+    expect(kid).toMatchObject({
+      person_key: "n:sample kid",
+      contact: "family@example.com",
+      first_timer: true,
+    });
+  });
+
+  test("paper entry with a shared contact asks first, then adds a separate row", async () => {
+    const { db, tables } = fakeDb({ migrated: true });
+    await saveSelfCheckin(db, {
+      occurrence: run,
+      input: {
+        name: "Sample Parent",
+        contact: "family@example.com",
+        firstTimer: false,
+        broughtBy: null,
+      },
+      mode: "d",
+    });
+    const asked = await savePaperEntry(db, {
+      occurrence: run,
+      input: paper({ name: "Sample Kid" }),
+      actor: "owner@example.com",
+      source: "paper",
+    });
+    expect(asked).toMatchObject({ ok: false, status: 409, sharedContactWith: "Sample Parent" });
+    expect(tables.run_checkins).toHaveLength(1);
+    expect(tables.run_checkins[0]).toMatchObject({ first_timer: false, brought_by: null });
+
+    const added = await savePaperEntry(db, {
+      occurrence: run,
+      input: paper({ name: "Sample Kid", sharedContact: true }),
+      actor: "owner@example.com",
+      source: "paper",
+    });
+    expect(added).toMatchObject({ ok: true });
+    expect(tables.run_checkins).toHaveLength(2);
+    expect(tables.run_checkins[0]).toMatchObject({ name: "Sample Parent", first_timer: false });
+    expect(tables.run_checkins[1]).toMatchObject({ person_key: "n:sample kid", first_timer: true });
+  });
+});
+
+describe("paper entry racing a QR scan", () => {
+  test("a scan that lands between the read and the insert is updated, not overwritten", async () => {
+    const fake = fakeDb({ migrated: true });
+    const scanned = {
+      id: "id-scan",
+      event_id: run.id,
+      event_date: run.localDate,
+      person_key: "e:family@example.com",
+      name: "Sample Parent",
+      contact: "family@example.com",
+      source: "self",
+      status: "present",
+      note: null,
+      checked_in_at: "2026-12-05T11:55:00.000Z",
+      checked_in_by: "qr-scan",
+      updated_at: "2026-12-05T11:55:00.000Z",
+      first_timer: null,
+      brought_by: null,
+    };
+    let firstRead = true;
+    const racyDb = {
+      from(table: string) {
+        const b = (fake.db as { from: (t: string) => Record<string, unknown> }).from(table);
+        if (table === "run_checkins" && firstRead) {
+          firstRead = false;
+          b.then = (resolve: (v: unknown) => unknown) => {
+            // Our read sees nobody, then the scan lands before our insert.
+            fake.tables.run_checkins.push(scanned);
+            return Promise.resolve({ data: [], error: null }).then(resolve);
+          };
+        }
+        return b;
+      },
+    } as never;
+    const saved = await savePaperEntry(racyDb, {
+      occurrence: run,
+      input: paper(),
+      actor: "owner@example.com",
+      source: "paper",
+      now: new Date("2026-12-05T12:30:00Z"),
+    });
+    expect(saved).toMatchObject({ ok: true, body: { updatedExisting: true } });
+    expect(fake.tables.run_checkins).toHaveLength(1);
+    expect(fake.tables.run_checkins[0]).toMatchObject({
+      name: "Sample Parent",
+      source: "self",
+      checked_in_at: "2026-12-05T11:55:00.000Z",
+      checked_in_by: "qr-scan",
+      first_timer: true,
+      brought_by: "Test Friend",
+    });
   });
 });

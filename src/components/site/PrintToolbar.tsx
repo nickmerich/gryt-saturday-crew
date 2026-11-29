@@ -14,11 +14,14 @@ export function PrintToolbar({
   dates,
   onDate,
   hint,
+  printReady = true,
 }: {
   date: string;
   dates?: string[];
   onDate: (d: string) => void;
   hint: string;
+  /** False while the page is not ready to print (for example the QR has not loaded). */
+  printReady?: boolean;
 }) {
   const options = dates ?? recentRunDates(6);
   return (
@@ -47,10 +50,14 @@ export function PrintToolbar({
       <button
         type="button"
         onClick={() => window.print()}
-        className="bg-blue text-ink border-2 border-ink px-4 py-2.5 text-sm font-semibold uppercase tracking-wider"
+        disabled={!printReady}
+        className="bg-blue text-ink border-2 border-ink px-4 py-2.5 text-sm font-semibold uppercase tracking-wider disabled:opacity-50"
       >
-        Print
+        {printReady ? "Print" : "Not ready to print"}
       </button>
+      <p className="w-full text-xs text-muted-foreground sm:hidden">
+        This page is sized for paper. Scroll sideways to see all of it, or open it on a computer.
+      </p>
       <p className="w-full text-sm text-muted-foreground">{hint}</p>
     </div>
   );

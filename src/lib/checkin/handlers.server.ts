@@ -19,7 +19,9 @@ import {
   writeWithExtrasFallback,
 } from "./schema-fallback";
 import {
+  CREDENTIAL_MAX,
   readJsonObject,
+  validateClaim,
   validHeadcount,
   validatePaperEntry,
   validateSelfCheckin,
@@ -305,10 +307,22 @@ export async function checkinList(request: Request) {
  * ------------------------------------------------------------------------ */
 
 /**
- * Save a paper or walk-in entry. When the same person (same contact key) is
- * already on this run, the existing row is updated, never duplicated: their
+ * Save a paper or walk-in entry.
+ *
+ * Same contact key and same name: that person is already on this run (for
+ * example they scanned), so their row is updated, never duplicated. Their
  * scanned name and time are kept and the paper answers fill in or correct
  * first-time and brought-by.
+ *
+ * Same contact key but a different name (a family sharing one email): nothing
+ * is merged. The owner gets a 409 naming who already holds that contact, and
+ * can resend with `sharedContact: true` to add this person as their own row,
+ * keyed by name, with the contact kept for follow-up, or with
+ * `confirmSame: true` when it is the same person spelled differently.
+ *
+ * New rows are inserted, never upserted, so a QR scan that lands between our
+ * read and write is not overwritten: the insert hits the unique key, we re-read
+ * that row and apply the same update path as above.
  */
 export async function savePaperEntry(
   db: Db,
@@ -320,32 +334,34 @@ export async function savePaperEntry(
     now?: Date;
   },
 ): Promise<
-  { ok: true; body: CheckinMutationResponse } | { ok: false; status: number; error: string }
+  | { ok: true; body: CheckinMutationResponse }
+  | { ok: false; status: number; error: string; sharedContactWith?: string }
 > {
   const { occurrence, input, actor, source } = args;
   const now = (args.now ?? new Date()).toISOString();
-  const personKey = identityKey(input.name, input.contact);
-
-  const { data: rows, error: readError } = await db
-    .from("run_checkins")
-    .select("*")
-    .eq("event_id", occurrence.id);
-  if (readError) return { ok: false, status: 503, error: "That check-in did not save. Try again." };
-
-  const existing = (rows ?? []).find((r: Row) => r.person_key === personKey) as Row | undefined;
-  const similarName =
-    !existing &&
-    (rows ?? []).some(
-      (r: Row) =>
-        r.person_key !== personKey &&
-        normalizeName(String(r.name ?? "")) === normalizeName(input.name),
-    );
+  const failed = {
+    ok: false as const,
+    status: 503,
+    error: "That check-in did not save. Try again.",
+  };
+  const contactKey = identityKey(input.name, input.contact);
+  const personKey = input.sharedContact ? identityKey(input.name, "") : contactKey;
 
   const extras: Row = {};
   if (input.firstTimer !== null) extras.first_timer = input.firstTimer;
   if (input.broughtBy !== null) extras.brought_by = input.broughtBy;
+  const extrasDone = (saved: boolean) => saved || Object.keys(extras).length === 0;
 
-  if (existing) {
+  const readAll = async () => {
+    const { data, error } = await db.from("run_checkins").select("*").eq("event_id", occurrence.id);
+    return error ? null : ((data ?? []) as Row[]);
+  };
+
+  const sameName = (r: Row) => normalizeName(String(r.name ?? "")) === normalizeName(input.name);
+
+  // Returns null to mean "conflict: someone else holds this contact".
+  const updateExisting = async (existing: Row) => {
+    if (!input.sharedContact && !input.confirmSame && !sameName(existing)) return null;
     const wasPresent = existing.status === "present";
     const patch: Row = {
       contact: (existing.contact as string | null) || input.contact || null,
@@ -365,8 +381,7 @@ export async function savePaperEntry(
         .select("id")
         .single(),
     );
-    if (result.error)
-      return { ok: false, status: 503, error: "That check-in did not save. Try again." };
+    if (result.error) return failed;
     await audit(db, {
       checkin_id: (result.data as Row | null)?.id ?? null,
       event_id: occurrence.id,
@@ -376,14 +391,31 @@ export async function savePaperEntry(
       detail: { firstTimer: input.firstTimer, broughtBy: input.broughtBy !== null },
     });
     return {
-      ok: true,
+      ok: true as const,
       body: {
-        ok: true,
-        extrasSaved: result.extrasSaved || Object.keys(extras).length === 0,
+        ok: true as const,
+        extrasSaved: extrasDone(result.extrasSaved),
         updatedExisting: true,
       },
     };
+  };
+
+  const conflict = (holder: Row) => ({
+    ok: false as const,
+    status: 409,
+    error: `That email or phone is already checked in as ${String(holder.name ?? "someone else")}. If they share it, add this person as their own entry.`,
+    sharedContactWith: String(holder.name ?? ""),
+  });
+
+  const rows = await readAll();
+  if (!rows) return failed;
+  const existing = rows.find((r) => r.person_key === personKey);
+  if (existing) return (await updateExisting(existing)) ?? conflict(existing);
+  if (!input.sharedContact) {
+    const holder = rows.find((r) => r.person_key === contactKey);
+    if (holder && !sameName(holder)) return conflict(holder);
   }
+  const similarName = rows.some((r) => r.person_key !== personKey && sameName(r));
 
   const row: Row = {
     event_id: occurrence.id,
@@ -402,17 +434,23 @@ export async function savePaperEntry(
   const result = await writeWithExtrasFallback((withExtras) =>
     db
       .from("run_checkins")
-      .upsert(withExtras ? row : withoutExtras(row), { onConflict: "event_id,person_key" })
+      .insert(withExtras ? row : withoutExtras(row))
       .select("id")
       .single(),
   );
-  if (result.error)
-    return { ok: false, status: 503, error: "That check-in did not save. Try again." };
+  if (result.error?.code === "23505") {
+    // Someone scanned in between our read and this insert. Use their row.
+    const again = await readAll();
+    const raced = again?.find((r) => r.person_key === personKey);
+    if (!raced) return failed;
+    return (await updateExisting(raced)) ?? conflict(raced);
+  }
+  if (result.error) return failed;
   await audit(db, {
     checkin_id: (result.data as Row | null)?.id ?? null,
     event_id: occurrence.id,
     person_key: personKey,
-    action: source,
+    action: input.sharedContact ? `${source}-shared-contact` : source,
     actor,
     detail: { name: input.name, firstTimer: input.firstTimer, broughtBy: input.broughtBy !== null },
   });
@@ -420,7 +458,7 @@ export async function savePaperEntry(
     ok: true,
     body: {
       ok: true,
-      extrasSaved: result.extrasSaved || Object.keys(extras).length === 0,
+      extrasSaved: extrasDone(result.extrasSaved),
       ...(similarName ? { similarName: true } : {}),
     },
   };
@@ -498,7 +536,16 @@ export async function checkinMutate(request: Request) {
       actor,
       source: action === "paper" ? "paper" : "walk-in",
     });
-    if (!result.ok) return json({ error: result.error }, result.status);
+    if (!result.ok)
+      return json(
+        {
+          error: result.error,
+          ...(result.sharedContactWith !== undefined
+            ? { sharedContactWith: result.sharedContactWith }
+            : {}),
+        },
+        result.status,
+      );
     return json(result.body);
   }
 
@@ -675,16 +722,25 @@ export async function authorizeSelfCheckin(
   const { verifyCode, verifyDayCode, verifyTicket } = await import("./rotating-code");
   const today = nyDateKey(now);
   const runToday = Boolean(parseRunDate(today)) && !isCancelledRunDate(today);
-  const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  // Overlong credentials are refused, never cut down to something that might verify.
+  let overlong = false;
+  const str = (v: unknown, max: number) => {
+    if (typeof v !== "string") return "";
+    const t = v.trim();
+    if (t.length > max) overlong = true;
+    return t.length > max ? "" : t;
+  };
+  const ticket = str(creds.ticket, CREDENTIAL_MAX.ticket);
+  const day = str(creds.dayCode, CREDENTIAL_MAX.dayCode);
+  const code = str(creds.code, CREDENTIAL_MAX.code);
+  if (overlong) return { ok: false, reason: "invalid", status: 400 };
 
-  const ticket = str(creds.ticket, 80);
   if (ticket) {
     const t = await verifyTicket(secret, ticket, now.getTime());
     if (t && t.localDate === today && runToday) return { ok: true, localDate: today, mode: t.mode };
     // Fall through: a fresh code in the same request may still be valid.
   }
 
-  const day = str(creds.dayCode, 32);
   if (day) {
     if (!runToday) return { ok: false, reason: "not-run-day", status: 409 };
     if (!(await verifyDayCode(secret, day, today)))
@@ -693,7 +749,6 @@ export async function authorizeSelfCheckin(
     return { ok: true, localDate: today, mode: "d" };
   }
 
-  const code = str(creds.code, 16);
   if (code) {
     if (!(await verifyCode(secret, code, now.getTime())))
       return { ok: false, reason: "expired", status: 403 };
@@ -712,32 +767,58 @@ export async function authorizeSelfCheckin(
  * Save a runner's own check-in. Retries are safe: if they are already on the
  * list, nothing about their row changes except filling in a first-time or
  * brought-by answer that was empty. A row the owner removed stays removed.
+ *
+ * If their email or phone is already on this run under a different name (a
+ * family sharing one email), they are not merged into that person: they get
+ * their own row keyed by name, with the contact kept for follow-up.
+ *
+ * `extrasSaved` is false when the first-time / brought-by answers could not be
+ * stored (database update pending), so the page can say so.
  */
 export async function saveSelfCheckin(
   db: Db,
   args: { occurrence: RunOccurrence; input: SelfCheckinInput; mode: "r" | "d"; now?: Date },
+  attempt = 0,
 ): Promise<{ ok: true; extrasSaved: boolean } | { ok: false }> {
   const { occurrence, input, mode } = args;
   const now = (args.now ?? new Date()).toISOString();
-  const personKey = identityKey(input.name, input.contact);
   const actor = mode === "d" ? "trailhead-sign" : "qr-scan";
 
-  const { data: existing, error: readError } = await db
-    .from("run_checkins")
-    .select("*")
-    .eq("event_id", occurrence.id)
-    .eq("person_key", personKey)
-    .maybeSingle();
-  if (readError) return { ok: false };
+  const find = async (key: string) => {
+    const { data, error } = await db
+      .from("run_checkins")
+      .select("*")
+      .eq("event_id", occurrence.id)
+      .eq("person_key", key)
+      .maybeSingle();
+    return error
+      ? { error: true as const }
+      : { error: false as const, row: (data ?? null) as Row | null };
+  };
 
-  if (existing) {
-    const row = existing as Row;
+  let personKey = identityKey(input.name, input.contact);
+  let found = await find(personKey);
+  if (found.error) return { ok: false };
+  let sharedContact = false;
+  if (
+    found.row &&
+    normalizeName(String(found.row.name ?? "")) !== normalizeName(input.name) &&
+    !personKey.startsWith("n:")
+  ) {
+    sharedContact = true;
+    personKey = identityKey(input.name, "");
+    found = await find(personKey);
+    if (found.error) return { ok: false };
+  }
+
+  if (found.row) {
+    const row = found.row;
+    // Columns missing entirely (migration pending): the answers cannot be stored.
+    if (!("first_timer" in row)) return { ok: true, extrasSaved: false };
     if (row.status !== "present") return { ok: true, extrasSaved: true };
     const patch: Row = {};
     if (row.first_timer === null) patch.first_timer = input.firstTimer;
     if (row.brought_by === null && input.broughtBy) patch.brought_by = input.broughtBy;
-    // Columns missing entirely (migration pending): nothing extra to store.
-    if (!("first_timer" in row)) return { ok: true, extrasSaved: false };
     if (Object.keys(patch).length === 0) return { ok: true, extrasSaved: true };
     const { error } = await db
       .from("run_checkins")
@@ -769,19 +850,36 @@ export async function saveSelfCheckin(
       .single(),
   );
   if (result.error) {
-    // Two taps raced and the other one won: they are checked in.
-    if (result.error.code === "23505") return { ok: true, extrasSaved: result.extrasSaved };
+    // Two taps raced and the other one won. Go through the existing-row path
+    // once so their answers are filled in and the result is honest.
+    if (result.error.code === "23505" && attempt === 0) return saveSelfCheckin(db, args, 1);
     return { ok: false };
   }
   await audit(db, {
     checkin_id: (result.data as Row | null)?.id ?? null,
     event_id: occurrence.id,
     person_key: personKey,
-    action: "self-checkin",
+    action: sharedContact ? "self-checkin-shared-contact" : "self-checkin",
     actor,
     detail: { firstTimer: input.firstTimer, broughtBy: input.broughtBy !== null },
   });
   return { ok: true, extrasSaved: result.extrasSaved };
+}
+
+/** What the runner's phone is told after a successful save. No contact, no other people. */
+export function selfCheckinSuccess(
+  input: SelfCheckinInput,
+  occurrence: RunOccurrence,
+  extrasSaved: boolean,
+) {
+  return {
+    ok: true as const,
+    firstName: input.name.split(" ")[0],
+    runNumber: occurrence.runNumber,
+    firstTimer: input.firstTimer,
+    /** False when attendance saved but the first-time / brought-by answers did not. */
+    answersSaved: extrasSaved,
+  };
 }
 
 /** Public: a runner scanning the rotating QR or the trailhead sign. */
@@ -798,11 +896,10 @@ export async function selfCheckin(request: Request) {
   const { issueTicket } = await import("./rotating-code");
 
   // On arrival the page swaps the scanned code for a 20-minute ticket.
-  if (payload.claim === true) {
-    const access = await authorizeSelfCheckin(secret, {
-      code: payload.code,
-      dayCode: payload.dayCode,
-    });
+  if ("claim" in payload) {
+    const claim = validateClaim(payload);
+    if (!claim.ok) return refuse("invalid", 400);
+    const access = await authorizeSelfCheckin(secret, claim.value);
     if (!access.ok) return refuse(access.reason, access.status);
     const occurrence = occurrenceFor(access.localDate);
     return json({
@@ -835,10 +932,5 @@ export async function selfCheckin(request: Request) {
       503,
     );
 
-  return json({
-    ok: true,
-    firstName: input.value.name.split(" ")[0],
-    runNumber: occurrence.runNumber,
-    firstTimer: input.value.firstTimer,
-  });
+  return json(selfCheckinSuccess(input.value, occurrence, saved.extrasSaved));
 }

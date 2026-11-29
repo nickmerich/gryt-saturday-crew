@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
+  CREDENTIAL_MAX,
   readJsonObject,
+  validateClaim,
   validContact,
   validHeadcount,
   validatePaperEntry,
@@ -67,7 +69,15 @@ describe("paper entry validation", () => {
   test("only name is required; first time may be unanswered", () => {
     expect(validatePaperEntry({ name: "Sample Walker" })).toEqual({
       ok: true,
-      value: { name: "Sample Walker", contact: "", firstTimer: null, broughtBy: null, note: null },
+      value: {
+        name: "Sample Walker",
+        contact: "",
+        firstTimer: null,
+        broughtBy: null,
+        note: null,
+        sharedContact: false,
+        confirmSame: false,
+      },
     });
     expect(validatePaperEntry({ name: "" }).ok).toBe(false);
     expect(validatePaperEntry({ name: "Sample Walker", contact: "zz" }).ok).toBe(false);
@@ -104,5 +114,76 @@ describe("request body", () => {
       ok: true,
       value: { name: "Sample Runner" },
     });
+  });
+});
+
+describe("streamed body cap", () => {
+  test("an undeclared chunked body over the cap is refused and the read is cancelled", async () => {
+    let cancelled = false;
+    let pulled = 0;
+    const chunk = new TextEncoder().encode("x".repeat(1024));
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        controller.enqueue(chunk); // never ends on its own
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const request = new Request("https://example.test/api", {
+      method: "POST",
+      body: stream,
+      // @ts-expect-error duplex is required for stream bodies in fetch implementations
+      duplex: "half",
+    });
+    expect(request.headers.get("content-length")).toBeNull();
+    expect(await readJsonObject(request)).toEqual({ ok: false, status: 413 });
+    expect(cancelled).toBe(true);
+    expect(pulled).toBeLessThan(10);
+  });
+
+  test("a body just under the cap is read", async () => {
+    const value = "a".repeat(4096 - 12);
+    const request = new Request("https://example.test/api", {
+      method: "POST",
+      body: JSON.stringify({ v: value }),
+    });
+    expect(await readJsonObject(request)).toMatchObject({ ok: true });
+  });
+});
+
+describe("claim and submit schemas are separate", () => {
+  test("claim takes only claim:true plus a code", () => {
+    expect(validateClaim({ claim: true, dayCode: "ABCDEFGHJKMNPQRS" })).toEqual({
+      ok: true,
+      value: { dayCode: "ABCDEFGHJKMNPQRS" },
+    });
+    expect(validateClaim({ claim: true, code: "ABCDEFGH" })).toEqual({
+      ok: true,
+      value: { code: "ABCDEFGH" },
+    });
+    expect(validateClaim({ claim: "yes", code: "ABCDEFGH" }).ok).toBe(false);
+    expect(validateClaim({ claim: true }).ok).toBe(false);
+    expect(validateClaim({ claim: true, code: "ABCDEFGH", name: "Sample" }).ok).toBe(false);
+    expect(validateClaim({ claim: true, code: 12345678 }).ok).toBe(false);
+    expect(validateClaim({ claim: true, code: "A".repeat(CREDENTIAL_MAX.code + 1) }).ok).toBe(
+      false,
+    );
+    expect(validateClaim({ claim: true, dayCode: "A".repeat(CREDENTIAL_MAX.dayCode + 1) }).ok).toBe(
+      false,
+    );
+  });
+
+  test("submit refuses a claim field and overlong credentials", () => {
+    expect(validateSelfCheckin({ ...ok, ticket: "t", claim: true }).ok).toBe(false);
+    expect(validateSelfCheckin({ ...ok, claim: false }).ok).toBe(false);
+    expect(validateSelfCheckin({ ...ok, ticket: "t".repeat(CREDENTIAL_MAX.ticket + 1) }).ok).toBe(
+      false,
+    );
+    expect(validateSelfCheckin({ ...ok, code: "c".repeat(CREDENTIAL_MAX.code + 1) }).ok).toBe(
+      false,
+    );
+    expect(validateSelfCheckin({ ...ok, ticket: "t".repeat(CREDENTIAL_MAX.ticket) }).ok).toBe(true);
   });
 });

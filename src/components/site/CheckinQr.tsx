@@ -99,8 +99,8 @@ export function CheckinQr({
             )}
           </div>
           <p className="mt-3 text-xs text-muted-foreground text-center max-w-xs">
-            Hold this up at the trailhead. The code changes every 30 seconds, so it only works for
-            people standing here.
+            Hold this up at the trailhead. The code changes every 30 seconds, so a photo of it stops
+            working quickly.
           </p>
           {info && !info.openToday && (
             <p className="mt-2 text-sm text-foreground bg-amber-50 border-l-4 border-amber-500 px-3 py-2 text-center">

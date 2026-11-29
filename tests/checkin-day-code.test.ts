@@ -55,6 +55,17 @@ describe("trailhead sign day code", () => {
 });
 
 describe("authorizeSelfCheckin", () => {
+  test("an overlong credential is refused, never cut down", async () => {
+    const code = await dayCode(SECRET, "2026-12-05");
+    expect(
+      await authorizeSelfCheckin(SECRET, { dayCode: `${code}${"x".repeat(40)}` }, DEC5_0650),
+    ).toEqual({
+      ok: false,
+      reason: "invalid",
+      status: 400,
+    });
+  });
+
   test("accepts the sign code on its date inside the window", async () => {
     const code = await dayCode(SECRET, "2026-12-05");
     expect(await authorizeSelfCheckin(SECRET, { dayCode: code }, DEC5_0650)).toEqual({

@@ -113,6 +113,7 @@ function SelfCheckin() {
     firstName: string;
     runNumber: number;
     firstTimer: boolean;
+    answersSaved: boolean;
   } | null>(null);
   const [runNumber, setRunNumber] = useState<number | null>(null);
 
@@ -176,8 +177,12 @@ function SelfCheckin() {
     }
     setName("");
     setContact("");
+    setBroughtBy("");
     setRemembered(false);
     setFirstTimer(null);
+    setState("idle");
+    setReason(null);
+    setMessage("");
   }
 
   async function submit(event: React.FormEvent) {
@@ -191,7 +196,6 @@ function SelfCheckin() {
     setState("sending");
     setReason(null);
     setMessage("");
-    remember();
     try {
       const response = await fetch("/api/public/checkin", {
         method: "POST",
@@ -216,6 +220,7 @@ function SelfCheckin() {
         firstName: body.firstName,
         runNumber: body.runNumber,
         firstTimer: Boolean(body.firstTimer),
+        answersSaved: body.answersSaved !== false,
       });
       setState("done");
     } catch {
@@ -240,6 +245,12 @@ function SelfCheckin() {
           ) : (
             <p className="mt-3 text-base text-foreground">
               Go find the crew by the trail map board.
+            </p>
+          )}
+          {!result.answersSaved && (
+            <p className="mt-3 text-base text-foreground">
+              Your attendance is saved, but your first-time answer did not save. Tell the person
+              with the clipboard so they can note it.
             </p>
           )}
         </div>

@@ -75,7 +75,14 @@ async function postCheckin(payload: Record<string, unknown>): Promise<CheckinMut
     body: JSON.stringify(payload),
   });
   const body = await response.json();
-  if (!response.ok) throw new Error(body.error || "That change did not save.");
+  if (!response.ok) {
+    const error = new Error(body.error || "That change did not save.") as Error & {
+      sharedContactWith?: string;
+    };
+    if (typeof body.sharedContactWith === "string")
+      error.sharedContactWith = body.sharedContactWith;
+    throw error;
+  }
   return body;
 }
 
@@ -252,7 +259,7 @@ function CheckinPage() {
                   <li key={p.key} className="py-3 flex items-baseline justify-between gap-3">
                     <span className="text-lg font-semibold break-words min-w-0">{p.name}</span>
                     <span className="text-sm text-muted-foreground text-right shrink-0 max-w-[45%] break-words">
-                      {p.broughtBy ? `with ${p.broughtBy}` : "came solo"}
+                      {p.broughtBy ? `with ${p.broughtBy}` : "No bringer listed"}
                     </span>
                   </li>
                 ))}
@@ -280,17 +287,28 @@ function CheckinPage() {
           {notice}
         </div>
       )}
-      {mutation.isError && (
-        <div role="alert" className="px-5 sm:px-12 py-3 text-sm text-red-700">
-          {(mutation.error as Error).message} Nothing was saved, tap again.
-        </div>
-      )}
+      {mutation.isError &&
+        (mutation.error as Error & { sharedContactWith?: string }).sharedContactWith ===
+          undefined && (
+          <div role="alert" className="px-5 sm:px-12 py-3 text-sm text-red-700">
+            {(mutation.error as Error).message} Nothing was saved, tap again.
+          </div>
+        )}
 
       {data && editable && (
         <PaperEntry
           pending={mutation.isPending}
-          onAdd={(entry, done) =>
-            mutation.mutate({ action: "paper", ...entry }, { onSuccess: done })
+          onAdd={(entry, done, onSharedContact) =>
+            mutation.mutate(
+              { action: "paper", ...entry },
+              {
+                onSuccess: done,
+                onError: (e) => {
+                  const holder = (e as Error & { sharedContactWith?: string }).sharedContactWith;
+                  if (holder !== undefined) onSharedContact(holder);
+                },
+              },
+            )
           }
         />
       )}
@@ -421,6 +439,8 @@ type Entry = {
   contact: string;
   firstTimer: boolean | null;
   broughtBy: string | null;
+  sharedContact?: boolean;
+  confirmSame?: boolean;
 };
 
 /** Fast paper entry: type, Enter, repeat. Focus returns to the name field after each add. */
@@ -429,14 +449,40 @@ function PaperEntry({
   onAdd,
 }: {
   pending: boolean;
-  onAdd: (entry: Entry, done: () => void) => void;
+  onAdd: (entry: Entry, done: () => void, onSharedContact: (holder: string) => void) => void;
 }) {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [firstTimer, setFirstTimer] = useState<boolean | null>(null);
   const [broughtBy, setBroughtBy] = useState("");
   const [added, setAdded] = useState(0);
+  // Set when the email or phone already belongs to a different name on this run.
+  const [sharedWith, setSharedWith] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+
+  const send = (mode: "new" | "shared" | "same") => {
+    if (!name.trim()) return;
+    setSharedWith(null);
+    onAdd(
+      {
+        name,
+        contact,
+        firstTimer,
+        broughtBy: broughtBy.trim() || null,
+        sharedContact: mode === "shared",
+        confirmSame: mode === "same",
+      },
+      () => {
+        setName("");
+        setContact("");
+        setFirstTimer(null);
+        setBroughtBy("");
+        setAdded((n) => n + 1);
+        nameRef.current?.focus();
+      },
+      (holder) => setSharedWith(holder),
+    );
+  };
 
   const choice = (value: boolean) =>
     `min-h-[48px] flex-1 border-2 text-sm font-semibold uppercase tracking-wider ${
@@ -447,15 +493,7 @@ function PaperEntry({
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (!name.trim()) return;
-        onAdd({ name, contact, firstTimer, broughtBy: broughtBy.trim() || null }, () => {
-          setName("");
-          setContact("");
-          setFirstTimer(null);
-          setBroughtBy("");
-          setAdded((n) => n + 1);
-          nameRef.current?.focus();
-        });
+        send("new");
       }}
       className="border-b border-foreground/10 px-5 sm:px-12 py-6"
     >
@@ -544,9 +582,39 @@ function PaperEntry({
           <span className="text-sm text-muted-foreground">{added} added this session</span>
         )}
       </div>
+      {sharedWith !== null && (
+        <div
+          role="alert"
+          className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3 py-3 text-sm text-foreground"
+        >
+          <p>
+            That email or phone is already checked in as <strong>{sharedWith || "someone"}</strong>.
+            Nothing was changed.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={primary} onClick={() => send("shared")}>
+              Different person, add them
+            </button>
+            <button type="button" className={ghost} onClick={() => send("same")}>
+              Same person, update them
+            </button>
+            <button
+              type="button"
+              className={ghost}
+              onClick={() => {
+                setSharedWith(null);
+                nameRef.current?.focus();
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
       <p className="mt-2 text-sm text-muted-foreground">
-        Press Enter to add. Same email or phone as a scan updates that person instead of adding a
-        second row. Everyone still needs a signed waiver before they run.
+        Press Enter to add. Same email or phone and name as a scan updates that person instead of
+        adding a second row. A shared family email asks first. Everyone still needs a signed waiver
+        before they run.
       </p>
     </form>
   );

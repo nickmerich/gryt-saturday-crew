@@ -69,29 +69,81 @@ export function validFirstTimer(value: unknown, required: boolean): FieldResult<
   return { ok: false, error: 'Tap Yes or No for "First time with GRYT?".' };
 }
 
-/** Read a JSON object body with a hard size cap. Arrays, null and junk are refused. */
+/**
+ * Read a JSON object body with a hard size cap. The body is streamed and the
+ * read is cancelled as soon as it passes the cap, so a missing or false
+ * Content-Length cannot make the server buffer more than `maxBytes`.
+ * Arrays, null and junk are refused.
+ */
 export async function readJsonObject(
   request: Request,
   maxBytes = MAX_BODY_BYTES,
 ): Promise<{ ok: true; value: Record<string, unknown> } | { ok: false; status: 400 | 413 }> {
   const declared = Number(request.headers.get("content-length") ?? "0");
   if (declared > maxBytes) return { ok: false, status: 413 };
-  let text: string;
-  try {
-    text = await request.text();
-  } catch {
-    return { ok: false, status: 400 };
+  const bytes: Uint8Array[] = [];
+  let total = 0;
+  if (request.body) {
+    const reader = request.body.getReader();
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > maxBytes) {
+          await reader.cancel().catch(() => {});
+          return { ok: false, status: 413 };
+        }
+        bytes.push(value);
+      }
+    } catch {
+      return { ok: false, status: 400 };
+    }
   }
-  if (new TextEncoder().encode(text).length > maxBytes) return { ok: false, status: 413 };
+  const joined = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of bytes) {
+    joined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(joined));
   } catch {
     return { ok: false, status: 400 };
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
     return { ok: false, status: 400 };
   return { ok: true, value: parsed as Record<string, unknown> };
+}
+
+/** Longest credential of each kind the server will look at. Longer is refused, never cut. */
+export const CREDENTIAL_MAX = { code: 16, dayCode: 32, ticket: 96 } as const;
+type CredentialKey = keyof typeof CREDENTIAL_MAX;
+
+function credentialsOk(body: Record<string, unknown>, keys: readonly CredentialKey[]): boolean {
+  for (const key of keys) {
+    const v = body[key];
+    if (v === undefined || v === null) continue;
+    if (typeof v !== "string" || v.length === 0 || v.length > CREDENTIAL_MAX[key]) return false;
+  }
+  return true;
+}
+
+export type ClaimInput = { code?: string; dayCode?: string };
+
+/** The claim request swaps a scanned code for a ticket. Only these keys, nothing else. */
+export function validateClaim(body: Record<string, unknown>): FieldResult<ClaimInput> {
+  const bad = { ok: false as const, error: "That request could not be read." };
+  for (const key of Object.keys(body)) {
+    if (key !== "claim" && key !== "code" && key !== "dayCode") return bad;
+  }
+  if (body.claim !== true) return bad;
+  if (!credentialsOk(body, ["code", "dayCode"])) return bad;
+  const code = typeof body.code === "string" ? body.code : undefined;
+  const dayCode = typeof body.dayCode === "string" ? body.dayCode : undefined;
+  if (!code && !dayCode) return bad;
+  return { ok: true, value: { ...(code ? { code } : {}), ...(dayCode ? { dayCode } : {}) } };
 }
 
 export type SelfCheckinInput = {
@@ -105,7 +157,6 @@ const SELF_KEYS = new Set([
   "code",
   "dayCode",
   "ticket",
-  "claim",
   "name",
   "contact",
   "firstTimer",
@@ -117,10 +168,8 @@ export function validateSelfCheckin(body: Record<string, unknown>): FieldResult<
   for (const key of Object.keys(body)) {
     if (!SELF_KEYS.has(key)) return { ok: false, error: "That request could not be read." };
   }
-  for (const key of ["code", "dayCode", "ticket"] as const) {
-    if (body[key] !== undefined && body[key] !== null && typeof body[key] !== "string") {
-      return { ok: false, error: "That request could not be read." };
-    }
+  if (!credentialsOk(body, ["code", "dayCode", "ticket"])) {
+    return { ok: false, error: "That request could not be read." };
   }
   const name = validName(body.name);
   if (!name.ok) return name;
@@ -147,6 +196,10 @@ export type PaperEntryInput = {
   firstTimer: boolean | null;
   broughtBy: string | null;
   note: string | null;
+  /** Owner confirmed this is a different person who shares an email or phone. */
+  sharedContact: boolean;
+  /** Owner confirmed this is the same person already on the list under another spelling. */
+  confirmSame: boolean;
 };
 
 /** Validate an owner's paper or walk-in entry. Contact and first-time are optional. */
@@ -169,6 +222,8 @@ export function validatePaperEntry(body: Record<string, unknown>): FieldResult<P
       firstTimer: firstTimer.value,
       broughtBy: broughtBy.value,
       note: note || null,
+      sharedContact: body.sharedContact === true,
+      confirmSame: body.confirmSame === true && body.sharedContact !== true,
     },
   };
 }

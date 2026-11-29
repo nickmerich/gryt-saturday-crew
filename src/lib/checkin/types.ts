@@ -64,3 +64,12 @@ export type CheckinMutationResponse = {
   similarName?: boolean;
   updatedExisting?: boolean;
 };
+
+export type SelfCheckinSuccess = {
+  ok: true;
+  firstName: string;
+  runNumber: number;
+  firstTimer: boolean;
+  /** False when attendance saved but the first-time / brought-by answers did not. */
+  answersSaved: boolean;
+};

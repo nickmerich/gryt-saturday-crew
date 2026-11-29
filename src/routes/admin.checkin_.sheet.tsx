@@ -53,61 +53,65 @@ function SheetPage() {
         onDate={(d) => navigate({ search: { date: d } })}
         hint="Print a few copies in landscape. Bring a pen and a clipboard. Type the names in afterwards from Paper entry."
       />
-      <article
-        className="sheet-page mx-auto my-6 bg-white text-ink border border-foreground/10 shadow-sm"
-        style={{ width: "10.3in", minHeight: "7.8in", padding: "0.25in 0.3in" }}
-      >
-        <header className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <GrytBrand />
-            <div>
-              <h1 className="display-condensed text-3xl leading-none">Saturday sign-in</h1>
-              <p className="text-[13px] mt-1">
-                GRYT Run #{runNumberForDate(date)} · {longFmt.format(new Date(`${date}T12:00:00Z`))}{" "}
-                · 7:00 AM · 212 Valley Brook Road, McMurray
-              </p>
+      {/* Sized for paper; on a phone the preview scrolls sideways instead of breaking the page. */}
+      <div className="overflow-x-auto print:overflow-visible">
+        <article
+          className="sheet-page mx-auto my-6 bg-white text-ink border border-foreground/10 shadow-sm"
+          style={{ width: "10.3in", minHeight: "7.8in", padding: "0.25in 0.3in" }}
+        >
+          <header className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <GrytBrand />
+              <div>
+                <h1 className="display-condensed text-3xl leading-none">Saturday sign-in</h1>
+                <p className="text-[13px] mt-1">
+                  GRYT Run #{runNumberForDate(date)} ·{" "}
+                  {longFmt.format(new Date(`${date}T12:00:00Z`))} · 7:00 AM · 212 Valley Brook Road,
+                  McMurray
+                </p>
+              </div>
             </div>
-          </div>
-          <p className="text-[12px] text-right max-w-[2.6in] leading-snug">
-            Print clearly. Contact is only used to match you to your sign-up and waiver. Never shown
-            publicly.
-          </p>
-        </header>
-        <table className="mt-3 w-full border-collapse text-[12px]">
-          <thead>
-            <tr className="bg-blue-tint">
-              <th className={`${cell} w-[0.35in] py-1.5`}>#</th>
-              <th className={`${cell} text-left w-[2.6in]`}>First and last name</th>
-              <th className={`${cell} text-left w-[2.6in]`}>Email or phone</th>
-              <th className={`${cell} w-[1.15in]`}>First time?</th>
-              <th className={`${cell} text-left`}>Who brought you?</th>
-              <th className={`${cell} w-[0.75in]`}>Waiver signed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Array.from({ length: ROWS }, (_, i) => (
-              <tr key={i} style={{ height: "0.29in" }}>
-                <td className={`${cell} text-center`}>{i + 1}</td>
-                <td className={cell} />
-                <td className={cell} />
-                <td className={`${cell} text-center whitespace-nowrap`}>Yes ☐ &nbsp; No ☐</td>
-                <td className={cell} />
-                <td className={`${cell} text-center`}>☐</td>
+            <p className="text-[12px] text-right max-w-[2.6in] leading-snug">
+              Print clearly. Email or phone is optional and only used to match you to your sign-up
+              and waiver. The run lead keeps this sheet and shreds it after typing it in.
+            </p>
+          </header>
+          <table className="mt-3 w-full border-collapse text-[12px]">
+            <thead>
+              <tr className="bg-blue-tint">
+                <th className={`${cell} w-[0.35in] py-1.5`}>#</th>
+                <th className={`${cell} text-left w-[2.6in]`}>First and last name</th>
+                <th className={`${cell} text-left w-[2.6in]`}>Email or phone (optional)</th>
+                <th className={`${cell} w-[1.15in]`}>First time?</th>
+                <th className={`${cell} text-left`}>Who brought you?</th>
+                <th className={`${cell} w-[0.75in]`}>Waiver signed</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <footer className="mt-3 grid grid-cols-4 gap-3 text-[12px]">
-          <div className="border-2 border-ink px-2 py-1.5">Headcount: ________</div>
-          <div className="border-2 border-ink px-2 py-1.5">Late arrivals: ________</div>
-          <div className="border-2 border-ink px-2 py-1.5">Typed in ☐ &nbsp; Date: ______</div>
-          <div className="border-2 border-ink px-2 py-1.5">Initials: ________</div>
-        </footer>
-        <p className="mt-2 text-[11px]">
-          Owner use: count everyone at 7:00 AM, then type these names into Paper entry the same day.
-          Leave no one behind.
-        </p>
-      </article>
+            </thead>
+            <tbody>
+              {Array.from({ length: ROWS }, (_, i) => (
+                <tr key={i} style={{ height: "0.29in" }}>
+                  <td className={`${cell} text-center`}>{i + 1}</td>
+                  <td className={cell} />
+                  <td className={cell} />
+                  <td className={`${cell} text-center whitespace-nowrap`}>Yes ☐ &nbsp; No ☐</td>
+                  <td className={cell} />
+                  <td className={`${cell} text-center`}>☐</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <footer className="mt-3 grid grid-cols-4 gap-3 text-[12px]">
+            <div className="border-2 border-ink px-2 py-1.5">Headcount: ________</div>
+            <div className="border-2 border-ink px-2 py-1.5">Late arrivals: ________</div>
+            <div className="border-2 border-ink px-2 py-1.5">Typed in ☐ &nbsp; Date: ______</div>
+            <div className="border-2 border-ink px-2 py-1.5">Initials: ________</div>
+          </footer>
+          <p className="mt-2 text-[11px]">
+            Owner use: count everyone at 7:00 AM, then type these names into Paper entry the same
+            day. Leave no one behind.
+          </p>
+        </article>
+      </div>
     </div>
   );
 }
