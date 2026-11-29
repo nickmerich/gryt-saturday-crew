@@ -119,18 +119,17 @@ async function audit(db: Db, entry: Row) {
 /**
  * Who has a signed waiver. Rows are newest first.
  *
- * - Email contact: a signature with the same email and the same name counts.
- *   If the name differs, the email alone only counts for the person who owns
- *   that email on this run (person key `e:<email>`) and only when a single
- *   name has ever signed with it. A family member sharing the email, keyed by
- *   name, never inherits someone else's signature.
+ * - Email contact: a signature with the same email and the same name, or the
+ *   same name under any email. The email alone never counts, so a family
+ *   member sharing an email never inherits someone else's signature. A
+ *   nickname that does not match shows as "no waiver" for the owner to check,
+ *   which is safer than a false "signed".
  * - Phone or no contact: the same name counts, as before.
  */
 export function waiverMatcher(
   rows: Array<{ full_name: unknown; email: unknown; signed_on: unknown }>,
 ) {
   const byEmailName = new Map<string, string>();
-  const byEmail = new Map<string, { signedOn: string; names: Set<string> }>();
   const byName = new Map<string, string>();
   for (const row of rows) {
     const email = normalizeEmail(typeof row.email === "string" ? row.email : "");
@@ -140,72 +139,40 @@ export function waiverMatcher(
     if (email) {
       const both = `${email}|${name}`;
       if (!byEmailName.has(both)) byEmailName.set(both, signedOn);
-      const entry = byEmail.get(email) ?? { signedOn, names: new Set<string>() };
-      entry.names.add(name);
-      byEmail.set(email, entry);
     }
     if (name && !byName.has(name)) byName.set(name, signedOn);
   }
-  return (name: string, contact: string, personKey: string): string | null => {
+  return (name: string, contact: string): string | null => {
     const n = normalizeName(name);
     if (contactKind(contact) === "email") {
-      const email = normalizeEmail(contact);
-      const exact = byEmailName.get(`${email}|${n}`);
-      if (exact) return exact;
-      const owner = byEmail.get(email);
-      if (owner && personKey === `e:${email}` && owner.names.size === 1) return owner.signedOn;
-      if (personKey !== `e:${email}`) return byName.get(n) ?? null;
-      return null;
+      // Email and name together, or the name on its own. Never the email
+      // alone: a family sharing one email must each have signed.
+      return byEmailName.get(`${normalizeEmail(contact)}|${n}`) ?? byName.get(n) ?? null;
     }
     return byName.get(n) ?? null;
   };
 }
 
-export async function checkinList(request: Request) {
-  const access = await gate(request);
-  if ("error" in access) return access.error;
-  const { db } = access;
-
-  const url = new URL(request.url);
-  const now = new Date();
-  const picked = checkAdminReadDate(url.searchParams.get("date"), now);
-  if (!picked.ok) return json({ error: picked.error }, picked.status);
-  const occurrence = occurrenceFor(picked.localDate, now);
+/**
+ * Merge this run's RSVPs and check-in rows into one list. Pure, so the
+ * display rules are tested: a check-in under the same contact as an RSVP but a
+ * different name shows the person who actually checked in, with their waiver.
+ */
+export function mergePeople(args: {
+  occurrence: RunOccurrence;
+  rsvps: Row[];
+  waivers: Array<{ full_name: unknown; email: unknown; signed_on: unknown }>;
+  checkins: Row[];
+}): Map<string, CheckinPerson> {
+  const { occurrence } = args;
   const label = `Run #${occurrence.runNumber}`;
-  const writable = checkAdminWriteDate(picked.localDate, now);
-
   // RSVPs are matched by event label when present, otherwise by the nine days
   // leading into the run — that covers the whole sign-up window for this week.
   const windowStart = new Date(new Date(occurrence.startUtc).getTime() - 9 * 864e5).toISOString();
-
-  const [rsvpResult, waiverResult, checkinResult, tracking] = await Promise.all([
-    db
-      .from("rsvps")
-      .select("id,name,contact,event_label,party_size,first_timer,created_at")
-      .order("created_at", { ascending: false })
-      .limit(1000),
-    db
-      .from("waiver_signatures")
-      .select("full_name,email,signed_on")
-      .order("signed_on", { ascending: false })
-      .limit(2000),
-    db.from("run_checkins").select("*").eq("event_id", occurrence.id),
-    trackingStatus(db),
-  ]);
-
-  if (rsvpResult.error || waiverResult.error || checkinResult.error) {
-    return json({ error: "The check-in list could not be loaded. Please try again." }, 503);
-  }
-
-  const headcount = tracking === "ready" ? await loadHeadcount(db, occurrence.id) : null;
-
-  const waiverFor = waiverMatcher(
-    (waiverResult.data ?? []) as Array<{ full_name: unknown; email: unknown; signed_on: unknown }>,
-  );
-
+  const waiverFor = waiverMatcher(args.waivers);
   const people = new Map<string, CheckinPerson>();
 
-  for (const row of rsvpResult.data ?? []) {
+  for (const row of args.rsvps) {
     const createdAt = row.created_at as string;
     const eventLabel = ((row.event_label as string) ?? "").trim();
     const matchesLabel = eventLabel.includes(label) || eventLabel.includes(occurrence.localDate);
@@ -233,7 +200,7 @@ export async function checkinList(request: Request) {
       firstTimer: Boolean(row.first_timer),
       firstTimeAnswer: null,
       broughtBy: null,
-      waiverSignedOn: waiverFor(name, contact, key),
+      waiverSignedOn: waiverFor(name, contact),
       checkedIn: false,
       checkedInAt: null,
       checkedInBy: null,
@@ -243,7 +210,7 @@ export async function checkinList(request: Request) {
     });
   }
 
-  for (const row of checkinResult.data ?? []) {
+  for (const row of args.checkins) {
     const key = row.person_key as string;
     const present = (row.status as string) === "present";
     const answer = typeof row.first_timer === "boolean" ? (row.first_timer as boolean) : null;
@@ -251,6 +218,13 @@ export async function checkinList(request: Request) {
       typeof row.brought_by === "string" && row.brought_by ? (row.brought_by as string) : null;
     const existing = people.get(key);
     if (existing) {
+      // Same contact as an RSVP but a different person actually checked in
+      // (for example a shared family email): show who is really here.
+      const actualName = ((row.name as string) ?? "").trim();
+      if (actualName && normalizeName(actualName) !== normalizeName(existing.name)) {
+        existing.name = actualName;
+        existing.waiverSignedOn = waiverFor(actualName, existing.contact);
+      }
       existing.checkedIn = present;
       existing.checkedInAt = present ? (row.checked_in_at as string) : null;
       existing.checkedInBy = present ? (row.checked_in_by as string) : null;
@@ -272,7 +246,7 @@ export async function checkinList(request: Request) {
       firstTimer: answer === true,
       firstTimeAnswer: answer,
       broughtBy,
-      waiverSignedOn: waiverFor(name, contact, key),
+      waiverSignedOn: waiverFor(name, contact),
       checkedIn: present,
       checkedInAt: present ? (row.checked_in_at as string) : null,
       checkedInBy: present ? (row.checked_in_by as string) : null,
@@ -281,6 +255,53 @@ export async function checkinList(request: Request) {
       streakLongest: 0,
     });
   }
+  return people;
+}
+
+export async function checkinList(request: Request) {
+  const access = await gate(request);
+  if ("error" in access) return access.error;
+  const { db } = access;
+
+  const url = new URL(request.url);
+  const now = new Date();
+  const picked = checkAdminReadDate(url.searchParams.get("date"), now);
+  if (!picked.ok) return json({ error: picked.error }, picked.status);
+  const occurrence = occurrenceFor(picked.localDate, now);
+  const label = `Run #${occurrence.runNumber}`;
+  const writable = checkAdminWriteDate(picked.localDate, now);
+
+  const [rsvpResult, waiverResult, checkinResult, tracking] = await Promise.all([
+    db
+      .from("rsvps")
+      .select("id,name,contact,event_label,party_size,first_timer,created_at")
+      .order("created_at", { ascending: false })
+      .limit(1000),
+    db
+      .from("waiver_signatures")
+      .select("full_name,email,signed_on")
+      .order("signed_on", { ascending: false })
+      .limit(2000),
+    db.from("run_checkins").select("*").eq("event_id", occurrence.id),
+    trackingStatus(db),
+  ]);
+
+  if (rsvpResult.error || waiverResult.error || checkinResult.error) {
+    return json({ error: "The check-in list could not be loaded. Please try again." }, 503);
+  }
+
+  const headcount = tracking === "ready" ? await loadHeadcount(db, occurrence.id) : null;
+
+  const people = mergePeople({
+    occurrence,
+    rsvps: (rsvpResult.data ?? []) as Row[],
+    waivers: (waiverResult.data ?? []) as Array<{
+      full_name: unknown;
+      email: unknown;
+      signed_on: unknown;
+    }>,
+    checkins: (checkinResult.data ?? []) as Row[],
+  });
 
   // Streaks come from confirmed check-ins at finished runs only, so today's
   // run neither adds to nor breaks anybody's streak while it is still on.
@@ -854,11 +875,11 @@ export async function saveSelfCheckin(
 
   if (found.row) {
     const row = found.row;
-    // Columns missing entirely (migration pending): the answers cannot be stored.
-    if (!("first_timer" in row)) return { ok: true, extrasSaved: false };
     // The owner removed this row. Leave it removed and do not tell the
     // runner they are in: send them to the clipboard instead.
     if (row.status !== "present") return { ok: false, confirm: true };
+    // Columns missing entirely (migration pending): the answers cannot be stored.
+    if (!("first_timer" in row)) return { ok: true, extrasSaved: false };
     const patch: Row = {};
     if (row.first_timer === null) patch.first_timer = input.firstTimer;
     if (row.brought_by === null && input.broughtBy) patch.brought_by = input.broughtBy;

@@ -11,6 +11,7 @@ import {
   selfCheckinSuccess,
   trackingStatus,
   waiverMatcher,
+  mergePeople,
 } from "../src/lib/checkin/handlers.server";
 import { occurrenceFor } from "../src/lib/run-schedule";
 
@@ -574,27 +575,107 @@ describe("waiver matching with shared contacts", () => {
   const waiverFor = waiverMatcher(signatures);
 
   test("email plus name matches", () => {
-    expect(waiverFor("sample parent", "family@example.com", "e:family@example.com")).toBe(
-      "2026-10-01",
-    );
+    expect(waiverFor("sample parent", "family@example.com")).toBe("2026-10-01");
   });
-  test("a family member sharing the email does not inherit the signature", () => {
-    expect(waiverFor("Sample Kid", "family@example.com", "n:sample kid")).toBeNull();
+  test("a family member sharing the email never inherits the signature, whoever checked in first", () => {
+    expect(waiverFor("Sample Kid", "family@example.com")).toBeNull();
   });
-  test("the email owner with a different spelling still matches when only one name signed", () => {
-    expect(waiverFor("Samuel Solo", "solo@example.com", "e:solo@example.com")).toBe("2026-08-01");
-  });
-  test("an email signed by two different names needs the name", () => {
-    const two = waiverMatcher([
-      ...signatures,
-      { full_name: "Sample Kid", email: "family@example.com", signed_on: "2026-10-02" },
-    ]);
-    expect(two("Sample Kid", "family@example.com", "n:sample kid")).toBe("2026-10-02");
-    expect(two("Sample Other", "family@example.com", "e:family@example.com")).toBeNull();
+  test("a nickname under the same email is left unmatched for the owner to check", () => {
+    expect(waiverFor("Samuel Solo", "solo@example.com")).toBeNull();
   });
   test("phone or no contact falls back to name", () => {
-    expect(waiverFor("Sample Walker", "", "n:sample walker")).toBe("2026-09-01");
-    expect(waiverFor("Sample Walker", "412-555-0101", "p:4125550101")).toBe("2026-09-01");
-    expect(waiverFor("Nobody Here", "", "n:nobody here")).toBeNull();
+    expect(waiverFor("Sample Walker", "")).toBe("2026-09-01");
+    expect(waiverFor("Sample Walker", "412-555-0101")).toBe("2026-09-01");
+    expect(waiverFor("Nobody Here", "")).toBeNull();
+  });
+});
+
+describe("removed rows before the update", () => {
+  test("a removed runner is sent to the clipboard even before migration 0017", async () => {
+    const { db, tables } = fakeDb({ migrated: false });
+    await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "r" });
+    tables.run_checkins[0]!.status = "removed";
+    expect(await saveSelfCheckin(db, { occurrence: run, input: runner, mode: "r" })).toEqual({
+      ok: false,
+      confirm: true,
+    });
+    expect(tables.run_checkins[0]!.status).toBe("removed");
+  });
+});
+
+describe("owner list shows who actually checked in", () => {
+  test("a different-name scan under an RSVP's contact shows the scanner and their waiver", () => {
+    const people = mergePeople({
+      occurrence: run,
+      rsvps: [
+        {
+          id: 1,
+          name: "Sample Parent",
+          contact: "family@example.com",
+          event_label: `Run #${run.runNumber}`,
+          party_size: 1,
+          first_timer: false,
+          created_at: "2026-12-03T12:00:00.000Z",
+        },
+      ],
+      waivers: [
+        { full_name: "Sample Parent", email: "family@example.com", signed_on: "2026-10-01" },
+      ],
+      checkins: [
+        {
+          person_key: "e:family@example.com",
+          name: "Sample Kid",
+          contact: "family@example.com",
+          source: "self",
+          status: "present",
+          checked_in_at: "2026-12-05T11:55:00.000Z",
+          checked_in_by: "qr-scan",
+          first_timer: true,
+          brought_by: "Sample Parent",
+          note: null,
+        },
+      ],
+    });
+    const person = people.get("e:family@example.com")!;
+    expect(person.name).toBe("Sample Kid");
+    expect(person.waiverSignedOn).toBeNull();
+    expect(person.checkedIn).toBe(true);
+  });
+
+  test("same name keeps the RSVP and its waiver", () => {
+    const people = mergePeople({
+      occurrence: run,
+      rsvps: [
+        {
+          id: 1,
+          name: "Sample Parent",
+          contact: "family@example.com",
+          event_label: `Run #${run.runNumber}`,
+          party_size: 1,
+          first_timer: false,
+          created_at: "2026-12-03T12:00:00.000Z",
+        },
+      ],
+      waivers: [
+        { full_name: "Sample Parent", email: "family@example.com", signed_on: "2026-10-01" },
+      ],
+      checkins: [
+        {
+          person_key: "e:family@example.com",
+          name: "sample parent",
+          contact: "family@example.com",
+          source: "self",
+          status: "present",
+          checked_in_at: "2026-12-05T11:55:00.000Z",
+          checked_in_by: "qr-scan",
+          first_timer: false,
+          brought_by: null,
+          note: null,
+        },
+      ],
+    });
+    const person = people.get("e:family@example.com")!;
+    expect(person.name).toBe("Sample Parent");
+    expect(person.waiverSignedOn).toBe("2026-10-01");
   });
 });
