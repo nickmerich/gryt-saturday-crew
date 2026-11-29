@@ -1,240 +1,310 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useMemo, useState } from 'react'
-import { supabase } from '@/integrations/supabase/client'
-import { isAdminEmail } from '@/lib/admin/allowlist'
-import type { CheckinResponse } from '@/lib/checkin/types'
-import { CheckinQr } from '@/components/site/CheckinQr'
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo, useRef, useState } from "react";
+import type { CheckinMutationResponse, CheckinPerson, CheckinResponse } from "@/lib/checkin/types";
+import { adminDefaultRunDate, recentRunDates } from "@/lib/checkin/run-dates";
+import {
+  SCORE_TARGET,
+  checkinScore,
+  mondayBringers,
+  mondayFirstTimers,
+  mondayListText,
+} from "@/lib/checkin/monday-list";
+import { runNumberForDate } from "@/lib/run-schedule";
+import { CheckinQr } from "@/components/site/CheckinQr";
+import { CheckinAdminGate } from "@/components/site/CheckinAdminGate";
+import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
 
-export const Route = createFileRoute('/admin/checkin')({
+export const Route = createFileRoute("/admin/checkin")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: 'Admin · Saturday check-in · gryt' },
-      { name: 'robots', content: 'noindex,nofollow' },
+      { title: "Admin · Saturday check-in · gryt" },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
-  component: CheckinPage,
+  component: () => (
+    <CheckinAdminGate>
+      <CheckinPage />
+    </CheckinAdminGate>
+  ),
   errorComponent: ({ error }) => (
     <div className="min-h-screen bg-background text-foreground p-12">
       <h1 className="display-condensed text-3xl">Check-in error</h1>
-      <p className="mt-2 text-sm text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {error instanceof Error ? error.message : String(error)}
+      </p>
     </div>
   ),
   notFoundComponent: () => <div className="p-12 text-foreground">Not found.</div>,
-})
+});
 
-const dayFmt = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  weekday: 'long',
-  month: 'short',
-  day: 'numeric',
-})
+const dayFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+});
+const shortFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  month: "short",
+  day: "numeric",
+});
 
-const timeFmt = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
-  hour: 'numeric',
-  minute: '2-digit',
-})
+const timeFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+});
 
-async function authHeaders() {
-  const { data } = await supabase.auth.getSession()
-  if (!data.session) throw new Error('Sign in to continue.')
-  return { Authorization: `Bearer ${data.session.access_token}` }
+const dateLabel = (localDate: string) => dayFmt.format(new Date(`${localDate}T12:00:00Z`));
+
+async function fetchCheckin(date: string): Promise<CheckinResponse> {
+  const response = await fetch(`/api/admin/checkin?date=${encodeURIComponent(date)}`, {
+    headers: await checkinAuthHeaders(),
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || "Request failed.");
+  return body;
 }
 
-async function fetchCheckin(): Promise<CheckinResponse> {
-  const response = await fetch('/api/admin/checkin', { headers: await authHeaders() })
-  const body = await response.json()
-  if (!response.ok) throw new Error(body.error || 'Request failed.')
-  return body
-}
-
-async function postCheckin(payload: Record<string, unknown>) {
-  const response = await fetch('/api/admin/checkin', {
-    method: 'POST',
-    headers: { ...(await authHeaders()), 'Content-Type': 'application/json' },
+async function postCheckin(payload: Record<string, unknown>): Promise<CheckinMutationResponse> {
+  const response = await fetch("/api/admin/checkin", {
+    method: "POST",
+    headers: { ...(await checkinAuthHeaders()), "Content-Type": "application/json" },
     body: JSON.stringify(payload),
-  })
-  const body = await response.json()
-  if (!response.ok) throw new Error(body.error || 'That change did not save.')
-  return body
-}
-
-function SignIn() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  const [msg, setMsg] = useState('')
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    setStatus('sending')
-    setMsg('')
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim().toLowerCase(),
-      options: { emailRedirectTo: window.location.href },
-    })
-    if (error) {
-      setStatus('error')
-      setMsg(error.message)
-      return
-    }
-    setStatus('sent')
-  }
-
-  return (
-    <div className="max-w-md px-6 sm:px-12 py-16">
-      <p className="eyebrow eyebrow-blue">Admin sign-in</p>
-      <h1 className="display-condensed text-3xl mt-2">Magic link required</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Saturday check-in is private. Sign in with an admin email and we'll send a one-time link.
-      </p>
-      <form onSubmit={submit} className="mt-6 space-y-3">
-        <label htmlFor="checkin-email" className="sr-only">
-          Admin email
-        </label>
-        <input
-          id="checkin-email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@grytrunclub.com"
-          className="w-full bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue"
-        />
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="bg-blue text-ink px-4 py-3 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
-        >
-          {status === 'sending' ? 'Sending…' : 'Send magic link'}
-        </button>
-        {status === 'sent' && <p className="text-xs text-foreground">Check your inbox.</p>}
-        {status === 'error' && <p className="text-xs text-red-400">{msg}</p>}
-      </form>
-    </div>
-  )
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || "That change did not save.");
+  return body;
 }
 
 function Count({ value, label }: { value: number | string; label: string }) {
   return (
     <div className="border border-foreground/15 bg-background px-3 py-3 text-center">
       <div className="display-condensed text-[34px] leading-none text-foreground">{value}</div>
-      <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</div>
+      <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </div>
     </div>
-  )
+  );
+}
+
+const input =
+  "bg-background border-2 border-foreground/20 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ink";
+const primary =
+  "bg-blue text-ink border-2 border-ink px-4 py-3 text-sm font-semibold uppercase tracking-wider disabled:opacity-50";
+const ghost =
+  "border-2 border-foreground/25 px-4 py-3 text-sm font-medium uppercase tracking-wider text-foreground";
+
+function isFirstTimer(p: CheckinPerson) {
+  return p.firstTimeAnswer === true || (p.firstTimeAnswer === null && p.firstTimer);
 }
 
 function CheckinPage() {
-  const [access, setAccess] = useState<'loading' | 'out' | 'denied' | 'admin'>('loading')
-  const [q, setQ] = useState('')
-  const [onlyMissing, setOnlyMissing] = useState(false)
-  const [walkInName, setWalkInName] = useState('')
-  const [walkInContact, setWalkInContact] = useState('')
-  const queryClient = useQueryClient()
-
-  useEffect(() => {
-    let alive = true
-    const update = (email?: string | null) => {
-      if (alive) setAccess(!email ? 'out' : isAdminEmail(email) ? 'admin' : 'denied')
-    }
-    supabase.auth
-      .getUser()
-      .then(({ data }) => update(data.user?.email))
-      .catch(() => update())
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => update(session?.user.email))
-    return () => {
-      alive = false
-      data.subscription.unsubscribe()
-    }
-  }, [])
+  const [date, setDate] = useState(() => adminDefaultRunDate());
+  const dates = useMemo(() => recentRunDates(6), []);
+  const [trailhead, setTrailhead] = useState(false);
+  const [q, setQ] = useState("");
+  const [onlyMissing, setOnlyMissing] = useState(false);
+  const [notice, setNotice] = useState("");
+  const queryClient = useQueryClient();
+  const queryKey = ["admin", "checkin", date];
 
   const { data, isLoading, error, isFetching } = useQuery({
-    queryKey: ['admin', 'checkin'],
-    queryFn: fetchCheckin,
-    enabled: access === 'admin',
+    queryKey,
+    queryFn: () => fetchCheckin(date),
     retry: false,
-    refetchInterval: 30_000,
-  })
+    refetchInterval: trailhead ? 10_000 : 30_000,
+  });
 
   const mutation = useMutation({
-    mutationFn: postCheckin,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin', 'checkin'] }),
-  })
+    // Every write carries the run date shown on screen, so nothing ever lands on another week.
+    mutationFn: (payload: Record<string, unknown>) => postCheckin({ ...payload, date }),
+    onSuccess: (body) => {
+      if (body.extrasSaved === false)
+        setNotice("Saved the name. First-timer tracking needs the database update.");
+      else if (body.similarName)
+        setNotice(
+          "Saved. Someone with the same name is already on the list, check for a duplicate.",
+        );
+      else setNotice("");
+      return queryClient.invalidateQueries({ queryKey });
+    },
+  });
 
   const filtered = useMemo(() => {
-    const rows = data?.people ?? []
-    const query = q.trim().toLowerCase()
+    const rows = data?.people ?? [];
+    const query = q.trim().toLowerCase();
     return rows.filter((row) => {
-      if (onlyMissing && row.checkedIn) return false
-      if (!query) return true
-      return row.name.toLowerCase().includes(query) || row.contact.toLowerCase().includes(query)
-    })
-  }, [data, q, onlyMissing])
+      if (onlyMissing && row.checkedIn) return false;
+      if (!query) return true;
+      return row.name.toLowerCase().includes(query) || row.contact.toLowerCase().includes(query);
+    });
+  }, [data, q, onlyMissing]);
 
-  if (access === 'loading') {
-    return (
-      <main className="min-h-screen bg-background text-foreground px-6 py-16 text-sm text-muted-foreground">
-        Checking access…
-      </main>
-    )
-  }
-  if (access === 'out') {
-    return (
-      <main className="min-h-screen bg-background text-foreground">
-        <SignIn />
-      </main>
-    )
-  }
-  if (access === 'denied') {
-    return (
-      <main className="min-h-screen bg-background text-foreground px-6 py-16">
-        <h1 className="display-condensed text-3xl">No access</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          That account is not on the GRYT admin list.
-        </p>
-        <button
-          type="button"
-          onClick={() => supabase.auth.signOut()}
-          className="mt-6 border border-foreground/20 px-4 py-2 text-sm uppercase tracking-wider"
-        >
-          Sign out
-        </button>
-      </main>
-    )
-  }
-
-  const event = data?.event
+  const event = data?.event;
+  const firstTimersHere = useMemo(
+    () =>
+      (data?.people ?? [])
+        .filter((p) => p.checkedIn && isFirstTimer(p))
+        .sort((a, b) => (b.checkedInAt ?? "").localeCompare(a.checkedInAt ?? "")),
+    [data],
+  );
+  const editable = data?.editable ?? false;
 
   return (
     <main className="min-h-screen bg-background text-foreground pb-24">
       <div className="border-b border-foreground/10 px-5 sm:px-12 py-6">
         <p className="eyebrow eyebrow-blue">Private · admin only</p>
         <h1 className="display-condensed text-3xl sm:text-4xl mt-2">Saturday check-in</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <label htmlFor="run-date" className="text-sm font-semibold uppercase tracking-wider">
+            Run
+          </label>
+          <select
+            id="run-date"
+            value={date}
+            onChange={(e) => {
+              setDate(e.target.value);
+              setNotice("");
+            }}
+            className={`${input} py-2.5 min-w-0 flex-1 max-w-xs`}
+          >
+            {dates.map((d) => (
+              <option key={d} value={d}>
+                Run #{runNumberForDate(d)} · Sat {shortFmt.format(new Date(`${d}T12:00:00Z`))}
+              </option>
+            ))}
+          </select>
+        </div>
         {event && (
           <p className="mt-2 text-sm text-muted-foreground">
-            Run #{event.runNumber} · {dayFmt.format(new Date(`${event.localDate}T12:00:00Z`))} ·{' '}
+            Run #{event.runNumber} · {dateLabel(event.localDate)} ·{" "}
             {timeFmt.format(new Date(event.startUtc))}
-            {event.status !== 'scheduled' ? ` · ${event.status}` : ''}
+            {event.status !== "scheduled" ? ` · ${event.status}` : ""}
           </p>
         )}
-        <Link to="/admin/roster" className="mt-3 inline-block text-xs uppercase tracking-wider text-foreground">
-          Full roster
-        </Link>
+        {data && !editable && data.editableReason && (
+          <p className="mt-2 text-sm text-foreground bg-amber-50 border-l-4 border-amber-500 px-3 py-2">
+            {data.editableReason} You can look, but not add names.
+          </p>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setTrailhead((v) => !v)}
+            aria-pressed={trailhead}
+            className={
+              trailhead
+                ? "bg-ink text-white border-2 border-ink px-4 py-3 text-sm font-semibold uppercase tracking-wider"
+                : primary
+            }
+          >
+            {trailhead ? "Leave trailhead mode" : "Trailhead mode"}
+          </button>
+          <Link to="/admin/checkin/sign" search={{ date }} className={ghost}>
+            Print trailhead sign
+          </Link>
+          <Link to="/admin/checkin/sheet" search={{ date }} className={ghost}>
+            Print paper sheet
+          </Link>
+          <Link
+            to="/admin/roster"
+            className="px-1 py-3 text-sm uppercase tracking-wider text-foreground underline"
+          >
+            Full roster
+          </Link>
+        </div>
       </div>
 
-      <CheckinQr />
-
-      {data && (
-        <div className="px-5 sm:px-12 py-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-foreground/10">
-          <Count value={data.totals.present} label="Here now" />
-          <Count value={data.totals.notYetIn} label="Not in yet" />
-          <Count value={data.totals.walkIns} label="Walk-ins" />
-          <Count value={data.totals.missingWaiver} label="No waiver" />
+      {data?.tracking === "needs-update" && (
+        <div className="px-5 sm:px-12 py-3 text-sm text-foreground bg-amber-50 border-b border-amber-300">
+          First-timer tracking needs the database update. Names still save; first time, brought by
+          and headcount will start saving once it is applied.
+        </div>
+      )}
+      {data?.tracking === "unavailable" && (
+        <div className="px-5 sm:px-12 py-3 text-sm text-foreground bg-amber-50 border-b border-amber-300">
+          Could not check first-timer tracking right now. Names still save.
         </div>
       )}
 
-      <div className="px-5 sm:px-12 py-4 flex flex-wrap items-center gap-3 border-b border-foreground/10">
+      {trailhead && (
+        <section aria-label="Trailhead mode" className="border-b border-foreground/10">
+          <CheckinQr large defaultOpen />
+          {data && (
+            <div className="px-5 sm:px-12 py-4 grid grid-cols-2 gap-3">
+              <Count value={data.totals.present} label="Here now" />
+              <Count value={data.totals.firstTimers} label="First-timers" />
+            </div>
+          )}
+          <div className="px-5 sm:px-12 pb-5">
+            <h2 className="display-condensed text-2xl">First-timers here</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Greet them by name and pair a buddy. Newest first.
+            </p>
+            {firstTimersHere.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">No first-timers checked in yet.</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-foreground/10 border-y border-foreground/10">
+                {firstTimersHere.map((p) => (
+                  <li key={p.key} className="py-3 flex items-baseline justify-between gap-3">
+                    <span className="text-lg font-semibold break-words min-w-0">{p.name}</span>
+                    <span className="text-sm text-muted-foreground text-right shrink-0 max-w-[45%] break-words">
+                      {p.broughtBy ? `with ${p.broughtBy}` : "came solo"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+
+      {data && (
+        <div className="px-5 sm:px-12 py-5 grid grid-cols-2 sm:grid-cols-5 gap-3 border-b border-foreground/10">
+          <Count value={data.totals.present} label="Here now" />
+          <Count value={data.totals.firstTimers} label="First-timers" />
+          <Count value={data.totals.walkIns} label="Walk-in / paper" />
+          <Count value={data.totals.missingWaiver} label="No waiver" />
+          <Count value={data.totals.notYetIn} label="RSVP not in" />
+        </div>
+      )}
+
+      {notice && (
+        <div
+          role="status"
+          className="px-5 sm:px-12 py-3 text-sm text-foreground bg-blue-tint border-b border-blue"
+        >
+          {notice}
+        </div>
+      )}
+      {mutation.isError && (
+        <div role="alert" className="px-5 sm:px-12 py-3 text-sm text-red-700">
+          {(mutation.error as Error).message} Nothing was saved, tap again.
+        </div>
+      )}
+
+      {data && editable && (
+        <PaperEntry
+          pending={mutation.isPending}
+          onAdd={(entry, done) =>
+            mutation.mutate({ action: "paper", ...entry }, { onSuccess: done })
+          }
+        />
+      )}
+
+      {data && (
+        <ScoreAndMonday
+          data={data}
+          editable={editable}
+          pending={mutation.isPending}
+          onHeadcount={(headcount) => mutation.mutate({ action: "headcount", headcount })}
+        />
+      )}
+
+      <div className="px-5 sm:px-12 py-4 flex flex-wrap items-center gap-3 border-y border-foreground/10">
         <label htmlFor="checkin-search" className="sr-only">
           Search runners
         </label>
@@ -243,92 +313,94 @@ function CheckinPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search name or contact…"
-          className="bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[200px] flex-1"
+          className={`${input} min-w-[200px] flex-1`}
         />
         <button
           type="button"
           onClick={() => setOnlyMissing((v) => !v)}
-          className={`px-3 py-3 text-xs uppercase tracking-wider border ${
-            onlyMissing ? 'bg-blue text-ink border-blue' : 'border-foreground/20 text-foreground'
+          className={`px-3 py-3 text-xs uppercase tracking-wider border-2 ${
+            onlyMissing ? "bg-blue text-ink border-ink" : "border-foreground/20 text-foreground"
           }`}
         >
           Not in yet
         </button>
-        {isFetching && <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Syncing…</span>}
+        {isFetching && (
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
+            Syncing…
+          </span>
+        )}
       </div>
 
-      {isLoading && <div className="px-5 sm:px-12 py-10 text-sm text-muted-foreground">Loading the list…</div>}
-      {error && (
-        <div className="px-5 sm:px-12 py-10 text-sm text-red-400">
-          {error instanceof Error ? error.message : "Couldn't load the check-in list."}
-        </div>
+      {isLoading && (
+        <div className="px-5 sm:px-12 py-10 text-sm text-muted-foreground">Loading the list…</div>
       )}
-      {mutation.isError && (
-        <div className="px-5 sm:px-12 py-3 text-sm text-red-400">
-          {(mutation.error as Error).message} Nothing was saved — tap again.
+      {error && (
+        <div className="px-5 sm:px-12 py-10 text-sm text-red-700">
+          {error instanceof Error ? error.message : "Couldn't load the check-in list."}
         </div>
       )}
 
       {data && (
-        <div className="divide-y divide-foreground/5">
+        <div className="divide-y divide-foreground/10">
           {filtered.map((row) => (
             <div key={row.key} className="px-5 sm:px-12 py-3 flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-medium truncate">{row.name}</span>
-                  {row.firstTimer && (
-                    <span className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-blue text-ink">
+                  <span className="font-medium break-words">{row.name}</span>
+                  {isFirstTimer(row) && (
+                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-blue text-ink">
                       First run
                     </span>
                   )}
-                  {row.source === 'walk-in' && (
-                    <span className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-foreground/10">
-                      Walk-in
+                  {(row.source === "walk-in" || row.source === "paper") && (
+                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
+                      {row.source === "paper" ? "Paper" : "Walk-in"}
                     </span>
                   )}
-                  {row.source === 'self' && (
-                    <span className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-foreground/10">
+                  {row.source === "self" && (
+                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
                       Scanned in
                     </span>
                   )}
                   {row.streakCurrent > 1 && (
-                    <span className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider border border-blue/50 text-foreground">
+                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider border border-blue text-foreground">
                       {row.streakCurrent} in a row
                     </span>
                   )}
                   {!row.waiverSignedOn && (
-                    <span className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-amber-500/20 text-amber-200">
+                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-amber-100 text-amber-900">
                       No waiver
                     </span>
                   )}
                 </div>
                 <div className="text-xs text-muted-foreground mt-0.5 break-all">
-                  {row.contact || 'No contact given'}
-                  {row.partySize > 1 ? ` · bringing ${row.partySize}` : ''}
+                  {row.contact || "No contact given"}
+                  {row.partySize > 1 ? ` · bringing ${row.partySize}` : ""}
+                  {row.broughtBy ? ` · brought by ${row.broughtBy}` : ""}
                 </div>
               </div>
               {row.checkedIn ? (
                 <button
                   type="button"
-                  disabled={mutation.isPending}
-                  onClick={() => mutation.mutate({ action: 'undo', personKey: row.key })}
-                  className="shrink-0 border border-green-400/50 bg-green-500/15 text-green-300 px-3 py-3 text-xs uppercase tracking-wider disabled:opacity-50"
+                  disabled={mutation.isPending || !editable}
+                  onClick={() => mutation.mutate({ action: "undo", personKey: row.key })}
+                  className="shrink-0 border-2 border-green-700 bg-green-50 text-green-900 px-3 py-3 text-xs uppercase tracking-wider disabled:opacity-50"
                 >
                   Here · undo
                 </button>
               ) : (
                 <button
                   type="button"
-                  disabled={mutation.isPending}
+                  disabled={mutation.isPending || !editable}
                   onClick={() =>
                     mutation.mutate({
-                      action: 'check-in',
+                      action: "check-in",
                       personKey: row.key,
                       name: row.name,
                       contact: row.contact,
                     })
                   }
-                  className="shrink-0 bg-blue text-ink px-4 py-3 text-xs font-medium uppercase tracking-wider disabled:opacity-50"
+                  className="shrink-0 bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
                 >
                   Check in
                 </button>
@@ -340,58 +412,313 @@ function CheckinPage() {
           )}
         </div>
       )}
+    </main>
+  );
+}
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (!walkInName.trim()) return
-          mutation.mutate(
-            { action: 'walk-in', name: walkInName, contact: walkInContact },
-            {
-              onSuccess: () => {
-                setWalkInName('')
-                setWalkInContact('')
-              },
-            },
-          )
-        }}
-        className="mt-8 border-t border-foreground/10 px-5 sm:px-12 py-6"
-      >
-        <p className="eyebrow eyebrow-blue">Someone showed up unannounced</p>
-        <h2 className="display-condensed text-2xl mt-1">Add a walk-in</h2>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <label htmlFor="walkin-name" className="sr-only">
-            Walk-in name
+type Entry = {
+  name: string;
+  contact: string;
+  firstTimer: boolean | null;
+  broughtBy: string | null;
+};
+
+/** Fast paper entry: type, Enter, repeat. Focus returns to the name field after each add. */
+function PaperEntry({
+  pending,
+  onAdd,
+}: {
+  pending: boolean;
+  onAdd: (entry: Entry, done: () => void) => void;
+}) {
+  const [name, setName] = useState("");
+  const [contact, setContact] = useState("");
+  const [firstTimer, setFirstTimer] = useState<boolean | null>(null);
+  const [broughtBy, setBroughtBy] = useState("");
+  const [added, setAdded] = useState(0);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  const choice = (value: boolean) =>
+    `min-h-[48px] flex-1 border-2 text-sm font-semibold uppercase tracking-wider ${
+      firstTimer === value ? "border-ink bg-ink text-white" : "border-foreground/25 text-foreground"
+    }`;
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        onAdd({ name, contact, firstTimer, broughtBy: broughtBy.trim() || null }, () => {
+          setName("");
+          setContact("");
+          setFirstTimer(null);
+          setBroughtBy("");
+          setAdded((n) => n + 1);
+          nameRef.current?.focus();
+        });
+      }}
+      className="border-b border-foreground/10 px-5 sm:px-12 py-6"
+    >
+      <p className="eyebrow eyebrow-blue">From the clipboard, or someone without a phone</p>
+      <h2 className="display-condensed text-2xl mt-1">Paper entry</h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="paper-name"
+            className="block text-xs font-semibold uppercase tracking-wider mb-1"
+          >
+            Name
           </label>
           <input
-            id="walkin-name"
-            value={walkInName}
-            onChange={(e) => setWalkInName(e.target.value)}
-            placeholder="Name"
-            className="bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[160px] flex-1"
+            id="paper-name"
+            ref={nameRef}
+            value={name}
+            maxLength={80}
+            autoComplete="off"
+            onChange={(e) => setName(e.target.value)}
+            placeholder="First and last name"
+            className={`${input} w-full`}
           />
-          <label htmlFor="walkin-contact" className="sr-only">
-            Walk-in email or phone
+        </div>
+        <div>
+          <label
+            htmlFor="paper-contact"
+            className="block text-xs font-semibold uppercase tracking-wider mb-1"
+          >
+            Email or phone (optional)
           </label>
           <input
-            id="walkin-contact"
-            value={walkInContact}
-            onChange={(e) => setWalkInContact(e.target.value)}
-            placeholder="Email or phone (optional)"
-            className="bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[160px] flex-1"
+            id="paper-contact"
+            value={contact}
+            maxLength={254}
+            autoComplete="off"
+            onChange={(e) => setContact(e.target.value)}
+            className={`${input} w-full`}
           />
+        </div>
+        <fieldset>
+          <legend className="block text-xs font-semibold uppercase tracking-wider mb-1">
+            First time?
+          </legend>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-pressed={firstTimer === true}
+              onClick={() => setFirstTimer(firstTimer === true ? null : true)}
+              className={choice(true)}
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              aria-pressed={firstTimer === false}
+              onClick={() => setFirstTimer(firstTimer === false ? null : false)}
+              className={choice(false)}
+            >
+              No
+            </button>
+          </div>
+        </fieldset>
+        <div>
+          <label
+            htmlFor="paper-brought"
+            className="block text-xs font-semibold uppercase tracking-wider mb-1"
+          >
+            Brought by (optional)
+          </label>
+          <input
+            id="paper-brought"
+            value={broughtBy}
+            maxLength={80}
+            autoComplete="off"
+            onChange={(e) => setBroughtBy(e.target.value)}
+            className={`${input} w-full`}
+          />
+        </div>
+      </div>
+      <div className="mt-4 flex items-center gap-3">
+        <button type="submit" disabled={pending || !name.trim()} className={primary}>
+          Add name
+        </button>
+        {added > 0 && (
+          <span className="text-sm text-muted-foreground">{added} added this session</span>
+        )}
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Press Enter to add. Same email or phone as a scan updates that person instead of adding a
+        second row. Everyone still needs a signed waiver before they run.
+      </p>
+    </form>
+  );
+}
+
+function ScoreAndMonday({
+  data,
+  editable,
+  pending,
+  onHeadcount,
+}: {
+  data: CheckinResponse;
+  editable: boolean;
+  pending: boolean;
+  onHeadcount: (n: number) => void;
+}) {
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const named = data.totals.present;
+  const score = checkinScore(named, data.headcount);
+  const firstTimers = mondayFirstTimers(data.people);
+  const bringers = mondayBringers(data.people);
+  const text = mondayListText({
+    runNumber: data.event.runNumber,
+    dateLabel: dateLabel(data.event.localDate),
+    people: data.people,
+    headcount: data.headcount,
+  });
+  const canSaveHeadcount = editable && data.tracking === "ready";
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("done");
+    } catch {
+      setCopied("failed");
+    }
+  }
+
+  return (
+    <>
+      <section className="border-b border-foreground/10 px-5 sm:px-12 py-6">
+        <p className="eyebrow eyebrow-blue">Did we name everyone?</p>
+        <h2 className="display-condensed text-2xl mt-1">Headcount and score</h2>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const n = Number(draft);
+            if (Number.isInteger(n) && n >= 0) onHeadcount(n);
+          }}
+          className="mt-3 flex flex-wrap items-end gap-3"
+        >
+          <div>
+            <label
+              htmlFor="headcount"
+              className="block text-xs font-semibold uppercase tracking-wider mb-1"
+            >
+              Headcount (people you counted)
+            </label>
+            <input
+              id="headcount"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={1000}
+              value={draft}
+              placeholder={data.headcount !== null ? String(data.headcount) : "e.g. 50"}
+              onChange={(e) => setDraft(e.target.value)}
+              disabled={!canSaveHeadcount}
+              className={`${input} w-40`}
+            />
+          </div>
           <button
             type="submit"
-            disabled={mutation.isPending || !walkInName.trim()}
-            className="bg-blue text-ink px-5 py-3 text-xs font-medium uppercase tracking-wider disabled:opacity-40"
+            disabled={!canSaveHeadcount || pending || draft === ""}
+            className={primary}
           >
-            Add
+            Save headcount
+          </button>
+        </form>
+        <div className="mt-5 border-2 border-foreground/15 px-4 py-4">
+          <div className="flex items-baseline justify-between gap-3 flex-wrap">
+            <div className="display-condensed text-5xl leading-none">
+              {score === null ? "--" : `${score}%`}
+            </div>
+            <div className="text-sm text-foreground">
+              {named} named
+              {data.headcount !== null
+                ? ` of ${data.headcount} counted`
+                : ", headcount not entered"}
+            </div>
+          </div>
+          <div className="relative mt-3 h-3 bg-foreground/10" aria-hidden="true">
+            <div
+              className="absolute inset-y-0 left-0 bg-blue"
+              style={{ width: `${Math.min(100, score ?? 0)}%` }}
+            />
+            <div
+              className="absolute inset-y-[-4px] w-0.5 bg-ink"
+              style={{ left: `${SCORE_TARGET}%` }}
+            />
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Target {SCORE_TARGET}%.{" "}
+            {score === null
+              ? ""
+              : score >= SCORE_TARGET
+                ? "On target."
+                : `${Math.max(0, Math.ceil((data.headcount ?? 0) * 0.9) - named)} more names to hit it.`}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-b border-foreground/10 px-5 sm:px-12 py-6">
+        <p className="eyebrow eyebrow-blue">Follow up within 24 hours</p>
+        <div className="mt-1 flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="display-condensed text-2xl">Monday list</h2>
+          <button type="button" onClick={copy} className={primary}>
+            {copied === "done" ? "Copied" : "Copy list"}
           </button>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Walk-ins count as here. They still need to sign the waiver before they run.
-        </p>
-      </form>
-    </main>
-  )
+        {copied === "failed" && (
+          <p className="mt-2 text-sm text-red-700">
+            Copy did not work. Select the text below instead.
+          </p>
+        )}
+        <h3 className="mt-4 text-sm font-semibold uppercase tracking-wider">
+          First-timers ({firstTimers.length})
+        </h3>
+        {firstTimers.length === 0 ? (
+          <p className="mt-1 text-sm text-muted-foreground">None recorded yet.</p>
+        ) : (
+          <ul className="mt-2 divide-y divide-foreground/10 border-y border-foreground/10">
+            {firstTimers.map((p) => (
+              <li key={p.key} className="py-2.5">
+                <div className="font-medium break-words">{p.name}</div>
+                <div className="text-sm text-muted-foreground break-all">
+                  {p.contact || "No contact given"}
+                  {p.broughtBy ? ` · brought by ${p.broughtBy}` : ""}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wider">
+          Brought someone ({bringers.length})
+        </h3>
+        {bringers.length === 0 ? (
+          <p className="mt-1 text-sm text-muted-foreground">None recorded yet.</p>
+        ) : (
+          <ul className="mt-2 space-y-1.5">
+            {bringers.map((b) => (
+              <li key={b.name} className="text-sm break-words">
+                <span className="font-medium">{b.name}</span> brought {b.brought.join(", ")}
+              </li>
+            ))}
+          </ul>
+        )}
+        <label
+          htmlFor="monday-text"
+          className="mt-5 block text-xs font-semibold uppercase tracking-wider mb-1"
+        >
+          Plain text
+        </label>
+        <textarea
+          id="monday-text"
+          readOnly
+          value={text}
+          rows={8}
+          className="w-full bg-background border-2 border-foreground/15 px-3 py-2 text-sm font-mono text-foreground"
+        />
+      </section>
+    </>
+  );
 }
