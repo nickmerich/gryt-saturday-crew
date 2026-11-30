@@ -76,10 +76,13 @@ import { Route as ShopCheckoutRouteImport } from './routes/shop_.checkout'
 import { Route as TimerResultsRouteImport } from './routes/timer_.results'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AdminCheckinSheetRouteImport } from './routes/admin.checkin_.sheet'
+import { Route as AdminCheckinSignRouteImport } from './routes/admin.checkin_.sign'
 import { Route as AdminStravaConnectRouteImport } from './routes/admin.strava.connect'
 import { Route as AdminStravaEventRouteImport } from './routes/admin.strava.event'
 import { Route as ApiAdminCheckinRouteImport } from './routes/api/admin/checkin'
 import { Route as ApiAdminCheckinCodeRouteImport } from './routes/api/admin/checkin-code'
+import { Route as ApiAdminCheckinSignRouteImport } from './routes/api/admin/checkin-sign'
 import { Route as ApiAdminInquiriesRouteImport } from './routes/api/admin/inquiries'
 import { Route as ApiAdminRosterRouteImport } from './routes/api/admin/roster'
 import { Route as ApiAdminStravaConnectRouteImport } from './routes/api/admin/strava-connect'
@@ -451,6 +454,16 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminCheckinSheetRoute = AdminCheckinSheetRouteImport.update({
+  id: '/admin/checkin_/sheet',
+  path: '/admin/checkin/sheet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCheckinSignRoute = AdminCheckinSignRouteImport.update({
+  id: '/admin/checkin_/sign',
+  path: '/admin/checkin/sign',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminStravaConnectRoute = AdminStravaConnectRouteImport.update({
   id: '/admin/strava/connect',
   path: '/admin/strava/connect',
@@ -469,6 +482,11 @@ const ApiAdminCheckinRoute = ApiAdminCheckinRouteImport.update({
 const ApiAdminCheckinCodeRoute = ApiAdminCheckinCodeRouteImport.update({
   id: '/api/admin/checkin-code',
   path: '/api/admin/checkin-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminCheckinSignRoute = ApiAdminCheckinSignRouteImport.update({
+  id: '/api/admin/checkin-sign',
+  path: '/api/admin/checkin-sign',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminInquiriesRoute = ApiAdminInquiriesRouteImport.update({
@@ -666,10 +684,13 @@ export interface FileRoutesByFullPath {
   '/timer/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/checkin/sheet': typeof AdminCheckinSheetRoute
+  '/admin/checkin/sign': typeof AdminCheckinSignRoute
   '/admin/strava/connect': typeof AdminStravaConnectRoute
   '/admin/strava/event': typeof AdminStravaEventRoute
   '/api/admin/checkin': typeof ApiAdminCheckinRoute
   '/api/admin/checkin-code': typeof ApiAdminCheckinCodeRoute
+  '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
@@ -762,10 +783,13 @@ export interface FileRoutesByTo {
   '/timer/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/checkin/sheet': typeof AdminCheckinSheetRoute
+  '/admin/checkin/sign': typeof AdminCheckinSignRoute
   '/admin/strava/connect': typeof AdminStravaConnectRoute
   '/admin/strava/event': typeof AdminStravaEventRoute
   '/api/admin/checkin': typeof ApiAdminCheckinRoute
   '/api/admin/checkin-code': typeof ApiAdminCheckinCodeRoute
+  '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
@@ -859,10 +883,13 @@ export interface FileRoutesById {
   '/timer_/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/checkin_/sheet': typeof AdminCheckinSheetRoute
+  '/admin/checkin_/sign': typeof AdminCheckinSignRoute
   '/admin/strava/connect': typeof AdminStravaConnectRoute
   '/admin/strava/event': typeof AdminStravaEventRoute
   '/api/admin/checkin': typeof ApiAdminCheckinRoute
   '/api/admin/checkin-code': typeof ApiAdminCheckinCodeRoute
+  '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
@@ -957,10 +984,13 @@ export interface FileRouteTypes {
     | '/timer/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/checkin/sheet'
+    | '/admin/checkin/sign'
     | '/admin/strava/connect'
     | '/admin/strava/event'
     | '/api/admin/checkin'
     | '/api/admin/checkin-code'
+    | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
     | '/api/admin/strava-connect'
@@ -1053,10 +1083,13 @@ export interface FileRouteTypes {
     | '/timer/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/checkin/sheet'
+    | '/admin/checkin/sign'
     | '/admin/strava/connect'
     | '/admin/strava/event'
     | '/api/admin/checkin'
     | '/api/admin/checkin-code'
+    | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
     | '/api/admin/strava-connect'
@@ -1149,10 +1182,13 @@ export interface FileRouteTypes {
     | '/timer_/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/checkin_/sheet'
+    | '/admin/checkin_/sign'
     | '/admin/strava/connect'
     | '/admin/strava/event'
     | '/api/admin/checkin'
     | '/api/admin/checkin-code'
+    | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
     | '/api/admin/strava-connect'
@@ -1245,10 +1281,13 @@ export interface RootRouteChildren {
   TimerResultsRoute: typeof TimerResultsRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  AdminCheckinSheetRoute: typeof AdminCheckinSheetRoute
+  AdminCheckinSignRoute: typeof AdminCheckinSignRoute
   AdminStravaConnectRoute: typeof AdminStravaConnectRoute
   AdminStravaEventRoute: typeof AdminStravaEventRoute
   ApiAdminCheckinRoute: typeof ApiAdminCheckinRoute
   ApiAdminCheckinCodeRoute: typeof ApiAdminCheckinCodeRoute
+  ApiAdminCheckinSignRoute: typeof ApiAdminCheckinSignRoute
   ApiAdminInquiriesRoute: typeof ApiAdminInquiriesRoute
   ApiAdminRosterRoute: typeof ApiAdminRosterRoute
   ApiAdminStravaConnectRoute: typeof ApiAdminStravaConnectRoute
@@ -1745,6 +1784,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/checkin_/sheet': {
+      id: '/admin/checkin_/sheet'
+      path: '/admin/checkin/sheet'
+      fullPath: '/admin/checkin/sheet'
+      preLoaderRoute: typeof AdminCheckinSheetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/checkin_/sign': {
+      id: '/admin/checkin_/sign'
+      path: '/admin/checkin/sign'
+      fullPath: '/admin/checkin/sign'
+      preLoaderRoute: typeof AdminCheckinSignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/strava/connect': {
       id: '/admin/strava/connect'
       path: '/admin/strava/connect'
@@ -1771,6 +1824,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/checkin-code'
       fullPath: '/api/admin/checkin-code'
       preLoaderRoute: typeof ApiAdminCheckinCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/checkin-sign': {
+      id: '/api/admin/checkin-sign'
+      path: '/api/admin/checkin-sign'
+      fullPath: '/api/admin/checkin-sign'
+      preLoaderRoute: typeof ApiAdminCheckinSignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/inquiries': {
@@ -2020,10 +2080,13 @@ const rootRouteChildren: RootRouteChildren = {
   TimerResultsRoute: TimerResultsRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  AdminCheckinSheetRoute: AdminCheckinSheetRoute,
+  AdminCheckinSignRoute: AdminCheckinSignRoute,
   AdminStravaConnectRoute: AdminStravaConnectRoute,
   AdminStravaEventRoute: AdminStravaEventRoute,
   ApiAdminCheckinRoute: ApiAdminCheckinRoute,
   ApiAdminCheckinCodeRoute: ApiAdminCheckinCodeRoute,
+  ApiAdminCheckinSignRoute: ApiAdminCheckinSignRoute,
   ApiAdminInquiriesRoute: ApiAdminInquiriesRoute,
   ApiAdminRosterRoute: ApiAdminRosterRoute,
   ApiAdminStravaConnectRoute: ApiAdminStravaConnectRoute,

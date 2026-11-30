@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { GA_INLINE_SCRIPT } from "@/lib/ga-config";
 import {
   Outlet,
   Link,
@@ -170,12 +171,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-P32BTLV84G"></script>
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-P32BTLV84G');
-            `,
+            __html: GA_INLINE_SCRIPT,
           }}
         />
       </head>
