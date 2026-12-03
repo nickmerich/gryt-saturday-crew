@@ -164,13 +164,19 @@ function ArticlePage() {
             <figure className="mt-10">
               <img
                 src={meta.image}
-                alt="Strava map of the GRYT Saturday route, 4.2 miles and 81 feet on the Montour Trail from Valley Brook Road in McMurray"
+                alt={
+                  meta.slug === "meet-active-people"
+                    ? "Group of runners chatting after a weekly club run in a city park"
+                    : "Strava map of the GRYT Saturday route, 4.2 miles and 81 feet on the Montour Trail from Valley Brook Road in McMurray"
+                }
                 width={1400}
                 height={868}
                 className="w-full border border-foreground/15"
               />
               <figcaption className="mt-3 text-[13px] leading-[1.5] text-foreground/70">
-                The Saturday route, from the map on the homepage. 4.2 miles, 81 feet, out and back.
+                {meta.slug === "meet-active-people"
+                  ? "Find your fitness crowd one weekly group at a time."
+                  : "The Saturday route, from the map on the homepage. 4.2 miles, 81 feet, out and back."}
               </figcaption>
             </figure>
           ) : null}
