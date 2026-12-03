@@ -68,7 +68,6 @@ function ResourcesPage() {
           <Conversations />
           <ManifestoCallout />
           <ShareYourStory />
-          <ArtifactsAndTools />
           <GetInvolved />
         </div>
         <SiteFooter />
