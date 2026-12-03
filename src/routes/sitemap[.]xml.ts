@@ -36,6 +36,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/resources/playbooks", changefreq: "monthly", priority: "0.7" },
           { path: "/resources/conversations", changefreq: "monthly", priority: "0.7" },
           { path: "/resources/more-than-miles", changefreq: "monthly", priority: "0.7" },
+          { path: "/resources/people-who-show-up-hileem", changefreq: "monthly", priority: "0.7" },
           { path: "/resources/running-with-a-group", changefreq: "monthly", priority: "0.7" },
           { path: "/resources/eqt-pittsburgh-10-miler-2026", changefreq: "monthly", priority: "0.7" },
           { path: "/resources/what-to-eat-before-a-run", changefreq: "monthly", priority: "0.7" },

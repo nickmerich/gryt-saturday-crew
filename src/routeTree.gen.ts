@@ -63,6 +63,7 @@ import { Route as ResourcesIncreaseRunningMileageWithoutInjuryRouteImport } from
 import { Route as ResourcesManifestoRouteImport } from './routes/resources_.manifesto'
 import { Route as ResourcesMoreThanMilesRouteImport } from './routes/resources_.more-than-miles'
 import { Route as ResourcesPaceCalculatorRouteImport } from './routes/resources_.pace-calculator'
+import { Route as ResourcesPeopleWhoShowUpHileemRouteImport } from './routes/resources_.people-who-show-up-hileem'
 import { Route as ResourcesPlaybooksRouteImport } from './routes/resources_.playbooks'
 import { Route as ResourcesRecapRouteImport } from './routes/resources_.recap'
 import { Route as ResourcesRunningAtNightSafetyPittsburghRouteImport } from './routes/resources_.running-at-night-safety-pittsburgh'
@@ -383,6 +384,12 @@ const ResourcesPaceCalculatorRoute = ResourcesPaceCalculatorRouteImport.update({
   path: '/resources/pace-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesPeopleWhoShowUpHileemRoute =
+  ResourcesPeopleWhoShowUpHileemRouteImport.update({
+    id: '/resources_/people-who-show-up-hileem',
+    path: '/resources/people-who-show-up-hileem',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResourcesPlaybooksRoute = ResourcesPlaybooksRouteImport.update({
   id: '/resources_/playbooks',
   path: '/resources/playbooks',
@@ -671,6 +678,7 @@ export interface FileRoutesByFullPath {
   '/resources/manifesto': typeof ResourcesManifestoRoute
   '/resources/more-than-miles': typeof ResourcesMoreThanMilesRoute
   '/resources/pace-calculator': typeof ResourcesPaceCalculatorRoute
+  '/resources/people-who-show-up-hileem': typeof ResourcesPeopleWhoShowUpHileemRoute
   '/resources/playbooks': typeof ResourcesPlaybooksRoute
   '/resources/recap': typeof ResourcesRecapRoute
   '/resources/running-at-night-safety-pittsburgh': typeof ResourcesRunningAtNightSafetyPittsburghRoute
@@ -770,6 +778,7 @@ export interface FileRoutesByTo {
   '/resources/manifesto': typeof ResourcesManifestoRoute
   '/resources/more-than-miles': typeof ResourcesMoreThanMilesRoute
   '/resources/pace-calculator': typeof ResourcesPaceCalculatorRoute
+  '/resources/people-who-show-up-hileem': typeof ResourcesPeopleWhoShowUpHileemRoute
   '/resources/playbooks': typeof ResourcesPlaybooksRoute
   '/resources/recap': typeof ResourcesRecapRoute
   '/resources/running-at-night-safety-pittsburgh': typeof ResourcesRunningAtNightSafetyPittsburghRoute
@@ -870,6 +879,7 @@ export interface FileRoutesById {
   '/resources_/manifesto': typeof ResourcesManifestoRoute
   '/resources_/more-than-miles': typeof ResourcesMoreThanMilesRoute
   '/resources_/pace-calculator': typeof ResourcesPaceCalculatorRoute
+  '/resources_/people-who-show-up-hileem': typeof ResourcesPeopleWhoShowUpHileemRoute
   '/resources_/playbooks': typeof ResourcesPlaybooksRoute
   '/resources_/recap': typeof ResourcesRecapRoute
   '/resources_/running-at-night-safety-pittsburgh': typeof ResourcesRunningAtNightSafetyPittsburghRoute
@@ -971,6 +981,7 @@ export interface FileRouteTypes {
     | '/resources/manifesto'
     | '/resources/more-than-miles'
     | '/resources/pace-calculator'
+    | '/resources/people-who-show-up-hileem'
     | '/resources/playbooks'
     | '/resources/recap'
     | '/resources/running-at-night-safety-pittsburgh'
@@ -1070,6 +1081,7 @@ export interface FileRouteTypes {
     | '/resources/manifesto'
     | '/resources/more-than-miles'
     | '/resources/pace-calculator'
+    | '/resources/people-who-show-up-hileem'
     | '/resources/playbooks'
     | '/resources/recap'
     | '/resources/running-at-night-safety-pittsburgh'
@@ -1169,6 +1181,7 @@ export interface FileRouteTypes {
     | '/resources_/manifesto'
     | '/resources_/more-than-miles'
     | '/resources_/pace-calculator'
+    | '/resources_/people-who-show-up-hileem'
     | '/resources_/playbooks'
     | '/resources_/recap'
     | '/resources_/running-at-night-safety-pittsburgh'
@@ -1268,6 +1281,7 @@ export interface RootRouteChildren {
   ResourcesManifestoRoute: typeof ResourcesManifestoRoute
   ResourcesMoreThanMilesRoute: typeof ResourcesMoreThanMilesRoute
   ResourcesPaceCalculatorRoute: typeof ResourcesPaceCalculatorRoute
+  ResourcesPeopleWhoShowUpHileemRoute: typeof ResourcesPeopleWhoShowUpHileemRoute
   ResourcesPlaybooksRoute: typeof ResourcesPlaybooksRoute
   ResourcesRecapRoute: typeof ResourcesRecapRoute
   ResourcesRunningAtNightSafetyPittsburghRoute: typeof ResourcesRunningAtNightSafetyPittsburghRoute
@@ -1693,6 +1707,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesPaceCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources_/people-who-show-up-hileem': {
+      id: '/resources_/people-who-show-up-hileem'
+      path: '/resources/people-who-show-up-hileem'
+      fullPath: '/resources/people-who-show-up-hileem'
+      preLoaderRoute: typeof ResourcesPeopleWhoShowUpHileemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources_/playbooks': {
       id: '/resources_/playbooks'
       path: '/resources/playbooks'
@@ -2065,6 +2086,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesManifestoRoute: ResourcesManifestoRoute,
   ResourcesMoreThanMilesRoute: ResourcesMoreThanMilesRoute,
   ResourcesPaceCalculatorRoute: ResourcesPaceCalculatorRoute,
+  ResourcesPeopleWhoShowUpHileemRoute: ResourcesPeopleWhoShowUpHileemRoute,
   ResourcesPlaybooksRoute: ResourcesPlaybooksRoute,
   ResourcesRecapRoute: ResourcesRecapRoute,
   ResourcesRunningAtNightSafetyPittsburghRoute:

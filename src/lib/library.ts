@@ -291,6 +291,17 @@ export const LIBRARY: LibraryEntry[] = [
 
   // ── Community & local ──────────────────────────────────
   {
+    id: "people-who-show-up-hileem",
+    title: "Hileem: Running Toward Something Bigger",
+    summary:
+      "Day 026 of 100. From football to a first marathon finished on a dislocated ankle, and a community he is building with The Playas Club.",
+    to: "/resources/people-who-show-up-hileem",
+    topic: "community",
+    kind: "story",
+    minutes: 4,
+    updated: "2026-12-03",
+  },
+  {
     id: "more-than-miles",
     title: "More Than Miles: 5 Things You Wouldn't Guess From the Parking Lot",
     summary:
