@@ -17,11 +17,11 @@ type P = Parameters<typeof partnerLogo>[0] & { name: string }
 function Item({ p, dup }: { p: P; dup?: boolean }) {
   const logo = partnerLogo(p)
   const [failed, setFailed] = useState(false)
-  return <li aria-hidden={dup || undefined} className={`${dup ? 'motion-reduce:hidden ' : ''}flex w-60 shrink-0 flex-col items-center gap-4 border-r border-ink/15 px-6 md:w-72 md:px-8`}>
-    <span className="flex h-28 w-full items-center justify-center bg-paper px-5 py-4 md:h-32">
-      {logo && !failed ? <img src={logo} alt="" width={200} height={96} loading="eager" decoding="async" onError={() => setFailed(true)} className={`max-h-full max-w-full object-scale-down${p.name.trim().toLowerCase() === 'perplexity' ? ' translate-y-[2.7%]' : ''}`} /> : <span className="text-center font-condensed text-3xl font-semibold uppercase leading-tight text-ink">{p.name}</span>}
+  return <li aria-hidden={dup || undefined} className={`${dup ? 'motion-reduce:hidden ' : ''}flex w-48 shrink-0 flex-col items-center gap-3 border-r border-ink/15 px-4 sm:w-60 sm:gap-4 sm:px-6 md:w-72 md:px-8`}>
+    <span className="flex h-24 w-full items-center justify-center bg-paper p-3 sm:h-28 sm:px-5 sm:py-4 md:h-32">
+      {logo && !failed ? <img src={logo} alt="" width={200} height={96} loading="eager" decoding="async" onError={() => setFailed(true)} className={`h-full w-full [object-fit:contain]${p.name.trim().toLowerCase() === 'perplexity' ? ' translate-y-[2.7%]' : ''}`} /> : <span className="text-center font-condensed text-2xl font-semibold uppercase leading-tight text-ink sm:text-3xl">{p.name}</span>}
     </span>
-    <span className="flex min-h-10 items-center justify-center text-center font-body text-sm font-semibold uppercase leading-snug tracking-normal text-ink">{p.name}</span>
+    <span className="flex min-h-10 items-center justify-center text-center font-body text-xs sm:text-sm font-semibold uppercase leading-snug tracking-normal text-ink">{p.name}</span>
   </li>
 }
 

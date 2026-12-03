@@ -25,8 +25,8 @@ export const Route = createFileRoute('/partners')({
 const inputClass = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-3 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-blue'
 function PartnerCard({ partner: p }: { partner: PublicPartner }) {
   const content = <>
-    <div className="flex h-28 items-center justify-center border-b border-foreground/10 px-4">
-      {partnerLogo(p) ? <img src={partnerLogo(p)} alt={`${p.name} logo`} className="max-h-20 max-w-full bg-paper p-2" loading="lazy" /> : <span className="font-condensed text-2xl uppercase text-center break-words">{p.name}</span>}
+    <div className="flex h-28 items-center justify-center border-b border-foreground/10 bg-paper p-3 sm:h-36 sm:p-5">
+      {partnerLogo(p) ? <img src={partnerLogo(p)} alt={`${p.name} logo`} className="h-full w-full [object-fit:contain]" loading="lazy" /> : <span className="font-condensed text-2xl uppercase text-center break-words">{p.name}</span>}
     </div>
     <div className="p-4"><div className="flex items-start justify-between gap-2"><h3 className="font-semibold break-words">{p.name}</h3>{p.website_url && <ArrowUpRight size={16} className="shrink-0 text-foreground" aria-hidden />}</div>
       <p className="mt-1 text-sm text-foreground/70">{p.role}</p>{p.city && <p className="mt-1 text-xs text-foreground/70">{p.city}</p>}
