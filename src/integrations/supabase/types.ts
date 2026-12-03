@@ -21,6 +21,7 @@ export type Database = {
           id: string
           product: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -46,6 +47,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -78,6 +80,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -106,6 +109,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -141,6 +145,7 @@ export type Database = {
           share_consent_version: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge_status: string
           company?: string | null
@@ -191,6 +196,7 @@ export type Database = {
           partner_name: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount_cents: number
@@ -236,6 +242,7 @@ export type Database = {
           stripe_subscription_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           attendee_name?: string
@@ -288,6 +295,7 @@ export type Database = {
           name: string
           sku: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount_cents: number
@@ -321,6 +329,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount_cents: number
@@ -361,6 +370,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           created_at?: string
@@ -404,6 +414,7 @@ export type Database = {
           stripe_session_id: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -450,6 +461,7 @@ export type Database = {
           ip_hash: string | null
           message: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -488,6 +500,7 @@ export type Database = {
           source: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           contact: string
           created_at?: string
@@ -543,6 +556,7 @@ export type Database = {
           id: string
           person_key: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor: string
@@ -567,13 +581,11 @@ export type Database = {
       }
       run_checkins: {
         Row: {
-          brought_by: string | null
           checked_in_at: string
           checked_in_by: string
           contact: string | null
           event_date: string
           event_id: string
-          first_timer: boolean | null
           id: string
           name: string
           note: string | null
@@ -582,14 +594,13 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          brought_by?: string | null
           checked_in_at?: string
           checked_in_by: string
           contact?: string | null
           event_date: string
           event_id: string
-          first_timer?: boolean | null
           id?: string
           name: string
           note?: string | null
@@ -599,13 +610,11 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          brought_by?: string | null
           checked_in_at?: string
           checked_in_by?: string
           contact?: string | null
           event_date?: string
           event_id?: string
-          first_timer?: boolean | null
           id?: string
           name?: string
           note?: string | null
@@ -613,30 +622,6 @@ export type Database = {
           source?: string
           status?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      run_headcounts: {
-        Row: {
-          event_date: string
-          event_id: string
-          headcount: number
-          updated_at: string
-          updated_by: string
-        }
-        Insert: {
-          event_date: string
-          event_id: string
-          headcount: number
-          updated_at?: string
-          updated_by: string
-        }
-        Update: {
-          event_date?: string
-          event_id?: string
-          headcount?: number
-          updated_at?: string
-          updated_by?: string
         }
         Relationships: []
       }
@@ -653,6 +638,7 @@ export type Database = {
           reviewed_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           consent_at: string
@@ -693,6 +679,7 @@ export type Database = {
           waiver_id: string | null
           waiver_signed_on: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           created_at?: string
@@ -739,6 +726,7 @@ export type Database = {
           updated_at: string
           website_url: string
         }
+        ComputedFields: never
         Insert: {
           approved_to_show?: boolean
           category: string
@@ -788,6 +776,7 @@ export type Database = {
           story: string
           why_interview: string
         }
+        ComputedFields: never
         Insert: {
           consent_contact?: boolean
           created_at?: string
@@ -822,6 +811,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -858,6 +848,7 @@ export type Database = {
           user_agent: string | null
           waiver_version: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_of_birth: string
