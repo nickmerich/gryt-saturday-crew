@@ -32,6 +32,16 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "allegheny-run-guide",
+    "title": "Allegheny Run Guide: Routes, Trails and Where to Start",
+    "description": "Plan your Allegheny run with this guide to Pittsburgh riverfront paths, the Allegheny River Trail and national forest routes, plus where to start.",
+    "topic": "community",
+    "minutes": 10,
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "image": "/articles/allegheny-run-guide.webp"
+  },
+  {
     "slug": "beginner-10k-training-plan",
     "title": "8-Week 10K Training Plan for Nervous Beginners",
     "description": "A beginner 10K training plan: eight weeks of run/walk workouts, easy long runs, rest days, and race day tips to get you from nervous newbie to 6.2 miles.",
