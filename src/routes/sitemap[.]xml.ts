@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { ARTICLES } from "@/lib/articles-index";
+import { NEWSLETTER_ISSUES } from "@/lib/newsletter";
 import { PLAYBOOK_LASTMOD } from "@/lib/sitemap-dates";
 
 const BASE_URL = "https://grytrunclub.com";
@@ -67,6 +68,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly" as const,
             priority: "0.6",
             lastmod: a.updated,
+          })),
+          { path: "/newsletter", changefreq: "weekly", priority: "0.8" },
+          ...NEWSLETTER_ISSUES.map((issue) => ({
+            path: `/newsletter/${issue.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
           })),
           // /register is retired (paid run entry removed) and is noindex — not listed here.
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
