@@ -6,7 +6,7 @@ const SITE = "https://grytrunclub.com";
 const URL = `${SITE}/races`;
 const TITLE = "Pittsburgh Races 2026-2027: Dates & Training | GRYT";
 const DESCRIPTION =
-  "Verified dates for Pittsburgh races in 2026-2027: EQT 10 Miler, Thanksgiving 5Ks, the 2027 Pittsburgh Marathon, and more. Pick a goal and train with GRYT.";
+  "Verified dates for 2027 Pittsburgh races: Just A Short Run, the Pittsburgh Marathon, the Great Race, and more. Pick a goal and train with GRYT.";
 
 type Race = {
   name: string;
@@ -109,11 +109,11 @@ const RACES: Race[] = [
 const FAQS = [
   {
     q: "What's the next big Pittsburgh race?",
-    a: "The EQT Pittsburgh 10 Miler & 10K is Sunday, November 8, 2026. Thanksgiving morning, November 26, brings the Gratitude Run in Peters Township and the YMCA Turkey Trot in the city. The 2027 DICK'S Sporting Goods Pittsburgh Marathon is Sunday, May 2, 2027.",
+    a: "Just A Short Run in North Park is Saturday, March 27, 2027, with 30K, half, 8.1 mile, and 5K options. The DICK'S Sporting Goods Pittsburgh Marathon is Sunday, May 2, 2027. The Great Race is the weekend of September 25 to 26, 2027.",
   },
   {
     q: "What's a good first race in the South Hills?",
-    a: "The Gratitude Run on Thanksgiving morning is a 5K at Peterswood Park, the same park GRYT starts from on Saturdays. If you've been coming on Saturdays, you already know the area.",
+    a: "The Gratitude Run is an annual Thanksgiving morning 5K at Peterswood Park, the same park GRYT starts from on Saturdays. If you want one sooner, Just A Short Run on Saturday, March 27, 2027 has a 5K option. If you've been coming on Saturdays, you already know the area.",
   },
   {
     q: "How should I train for the Pittsburgh Marathon?",
@@ -238,7 +238,7 @@ function RacesPage() {
             Pittsburgh Races<br />2026-2027
           </h1>
           <p className="mt-7 max-w-[720px] text-foreground/75 text-lg md:text-xl leading-[1.55]">
-            Pick a goal. Then show up Saturday at 7 AM at Peterswood Park and train for it with people
+            Pick a goal. Then show up Saturday at 7 AM at Peterswood Park, 212 Valley Brook Road, McMurray, and train for it with people
             who'll notice if you don't come back.
           </p>
           <p className="mt-4 text-[12px] tracking-[0.2em] uppercase text-foreground/70 font-mono">
@@ -364,7 +364,7 @@ function RacesPage() {
               Marathon in May, this is where the miles happen.
             </p>
             <p>
-              GRYT Run Club runs it every Saturday at 7 AM from the Peterswood Park lot in McMurray. No
+              GRYT Run Club runs it every Saturday at 7 AM from the Peterswood Park lot at 212 Valley Brook Road, McMurray. No
               cost, no pace requirement, no one gets dropped. Coffee after.
             </p>
           </div>
