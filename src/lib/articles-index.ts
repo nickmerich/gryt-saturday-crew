@@ -284,6 +284,16 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "meet-active-people",
+    "title": "Meet Active People: 6 Easy Ways to Find Your Fitness Crowd",
+    "description": "Want to meet active people? Learn 6 easy ways, from local clubs and Strava to adult leagues and race volunteering, to build your fitness crowd.",
+    "topic": "community",
+    "minutes": 10,
+    "updated": "2026-12-03",
+    "published": "2026-12-03",
+    "image": "/articles/meet-active-people.webp"
+  },
+  {
     "slug": "montour-trail-running-groups",
     "title": "Montour Trail Running Groups: Pittsburgh 2026 Guide",
     "description": "Which running groups meet on the Montour Trail in 2026: GRYT's free Saturday 7 AM run in McMurray, nearby South Hills clubs, trail races, and how to pick.",
