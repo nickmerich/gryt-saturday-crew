@@ -1,5 +1,5 @@
 import { GrytBear, GrytBrand } from "./BrandMarks";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { submitRecommendation } from "@/lib/recommendations.functions";
@@ -61,7 +61,19 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("");
+  const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => setHere(window.location.pathname), []);
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
   const isCurrent = (href: string) =>
     !href.includes("#") && (here === href || (href !== "/" && here.startsWith(`${href}/`)));
   return (
@@ -90,9 +102,10 @@ export function SiteNav() {
             className="bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            {Date.now() < Date.UTC(2026, 10, 20, 2) ? "RSVP This Thursday" : "RSVP Saturday"}
+            RSVP Saturday
           </a>
           <button
+            ref={toggleRef}
             type="button"
             className="lg:hidden inline-flex items-center justify-center h-11 w-11 border border-foreground/30 text-foreground hover:border-blue"
             aria-expanded={open}
@@ -170,7 +183,7 @@ function RecommendationsBar() {
   if (done) {
     return (
       <div className="border-t border-foreground/15 pt-10 pb-2">
-        <p className="eyebrow text-foreground">THANKS — WE GOT IT.</p>
+        <p className="eyebrow text-foreground">THANKS. WE GOT IT.</p>
         <p className="text-sm text-foreground/70 mt-2">
           Nick and Laura read every suggestion.
         </p>
@@ -243,7 +256,7 @@ export function SiteFooter() {
               <a
                 href={STRAVA_CLUB}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
               >
                 Strava
@@ -267,6 +280,18 @@ export function SiteFooter() {
                 Calendar
               </a>
               <a
+                href="/races"
+                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+              >
+                Races
+              </a>
+              <a
+                href="/runs"
+                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+              >
+                Run Reports
+              </a>
+              <a
                 href="/resources"
                 className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
               >
@@ -275,7 +300,7 @@ export function SiteFooter() {
               <a
                 href="https://www.instagram.com/grytrunclub/"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
               >
                 Instagram
@@ -369,7 +394,7 @@ export function SiteFooter() {
           <a
             href="https://www.musicnerd.xyz/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="underline underline-offset-4 hover:text-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
           >
             Music Nerd
