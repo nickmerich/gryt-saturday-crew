@@ -32,6 +32,15 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "7am-run-club-what-to-expect",
+    "title": "7am Run Club: What to Expect Before Your First Morning Run",
+    "description": "Thinking of joining a 7am run club? Learn what happens at your first group run, from pace groups and no-drop routes to post-run coffee and first-timer tips",
+    "topic": "community",
+    "minutes": 11,
+    "updated": "2026-12-10",
+    "published": "2026-12-10"
+  },
+  {
     "slug": "beginner-10k-training-plan",
     "title": "8-Week 10K Training Plan for Nervous Beginners",
     "description": "A beginner 10K training plan: eight weeks of run/walk workouts, easy long runs, rest days, and race day tips to get you from nervous newbie to 6.2 miles.",
