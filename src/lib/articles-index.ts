@@ -10,6 +10,7 @@ export type ArticleMeta = {
   updated: string;
   published: string;
   image?: string;
+  imageAlt?: string;
 };
 
 export const ARTICLES: ArticleMeta[] = [
@@ -430,12 +431,14 @@ export const ARTICLES: ArticleMeta[] = [
   },
   {
     "slug": "start-running-again-after-a-long-break",
-    "title": "How to Start Running Again After a Long Break (With a Group)",
-    "description": "Start running again after a long break: a 6-week walk-run plan, which aches are OK, and how to find a no-drop group that won't judge your pace.",
+    "title": "How to Start Running Again at 40: A Gentle 6-Week Plan",
+    "description": "Learn how to start running again at 40 with a gentle 6-week run/walk plan, readiness checks, strength tips and injury-smart pacing for a safe comeback.",
     "topic": "first-run",
-    "minutes": 9,
-    "updated": "2026-11-16",
-    "published": "2026-11-10"
+    "minutes": 10,
+    "updated": "2026-12-11",
+    "published": "2026-11-10",
+    "image": "/articles/start-running-again-after-a-long-break.webp",
+    "imageAlt": "Woman in her forties jogging gently along a tree-lined path in morning light on a run/walk comeback"
   },
   {
     "slug": "strava-review-casual-runners",
