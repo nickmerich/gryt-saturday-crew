@@ -366,6 +366,16 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "running-routes-5-mile-loop",
+    "title": "7 Running Routes With a 5 Mile Loop Worth Your Weekend",
+    "description": "We recommend running routes with a 5 mile loop in 7 US spots, from Central Park to Chicago's Lakefront, plus tips to build your own loop near home.",
+    "topic": "community",
+    "minutes": 10,
+    "updated": "2026-12-12",
+    "published": "2026-12-12",
+    "image": "/articles/running-routes-5-mile-loop.webp"
+  },
+  {
     "slug": "running-shoes-for-wide-feet",
     "title": "Running Shoes for Wide Feet: Finding the Right Fit in 2026",
     "description": "How to find running shoes for wide feet: what width codes like 2E and 4E mean, why toe box shape matters, fit tests to try in the store, and lacing tricks.",
