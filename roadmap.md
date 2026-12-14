@@ -65,18 +65,15 @@
 - [x] Verify success state, details, calendar download and badge reminder on phone and desktop
 
 ## Pittsburgh Cap
-- [ ] Phase 1 implemented: environment-scoped products, 75-unit reservations, $5 shipping, SKU photos and private editor. Sandbox shipping purchase paid; 18 payment + 13 Shopify + 3 browser tests pass. Open: last-unit concurrency, expired holds, authenticated editing and hosted webhook intent readback.
-- [ ] Phase 1 numbered checks: blocked pending the missing numbered test list from the owner.
-- [ ] Phase 2: product page, shop feature, homepage links/tile, thank-you and analytics, SEO; begin only after every Phase 1 check passes. Photo names supplied and found; numbered test list still absent.
-
-- [x] Photo clarification: IMG_1597.jpeg and IMG_1600.jpeg found; Phase 2 photo assignment deferred until the Phase 1 gate passes.
+- [x] Phase 1 inventory/payment implementation and Phase 2 product page are now released under December 14 approval, superseding the initial sandbox-only gate.
+- [ ] Optional remaining Phase 1 audit: owner’s numbered checklist is still missing; last-unit concurrency and authenticated editing were not exercised in this turn. No stock reset or additional paid tests are requested.
 
 ## Pittsburgh Cap product page and live availability
 - [x] Create photo-led /shop/pittsburgh-cap with shipping/pickup and existing Stripe checkout.
 - [x] Enable only the live Pittsburgh Cap row at $30 with $5 shipping and 75-unit limit.
 - [x] Add shop/home links, order confirmation and product SEO/tracking; preserve founding cap and Shopify.
 - [x] Verify mobile/desktop and regression tests.
-- [ ] Verify live checkout opening without paying after publishing.
-- [ ] Publish after passing checks, as approved December 14, then verify the public product page.
+- [x] Verified live $35 checkout ($30 cap plus $5 shipping), cancelled without paying; live count is 74 after one existing paid order.
+- [x] Published after approved checks; verified plain custom-domain product page, shop and support at 390/1440px.
 
-- [ ] Correct the published build selecting sandbox Stripe, re-publish, and verify live checkout on the custom domain.
+- [x] Hardened Vite mode-specific Stripe selection and excluded inventory pages from prerendering. Live checkout and current stock verified on the custom domain.

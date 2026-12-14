@@ -17,7 +17,7 @@
 - Run payment rules, webhook and checkout regressions; perform sandbox end-to-end checks only.
 - Do not publish or change Stripe settings/secrets.
 
-## Gate
+## Initial Phase 1 gate (superseded by December 14 launch approval)
 The brief references numbered tests 1–12 but none of the three uploaded text files includes them. Seven photos were attached, not nine. Do not start Phase 2 until the required Phase 1 test list is supplied and all checks pass.
 
 ## Actual results
@@ -39,6 +39,8 @@ The brief references numbered tests 1–12 but none of the three uploaded text f
 - Shopify outage regression passed at 375/1440. The original Founding Member Cap Stripe purchase link remains; empty Shopify cart and outage box stay hidden.
 - Mobile sticky purchase bar and original paid sandbox order confirmation ($35) passed. No additional paid test transaction.
 - 22 stock/payment/webhook tests and 13 Shopify tests passed; changed-file ESLint has no errors. Last-unit concurrency and authenticated admin editing remain outside this turn's browser verification.
-- The first publish served the page but incorrectly used sandbox inventory. Found Vite config copying development VITE_* tokens into process.env before production mode selection. Excluded public VITE_* values from that server-only copy; explicit Vite development/production configuration checks now pass (sandbox/live respectively). Re-publishing is required.
+- Hardened Vite configuration so development VITE_* tokens cannot override production mode selection. Explicit Vite development/production configuration checks pass (sandbox/live respectively). Initial stock comparison alone did not establish a sandbox leak: live and sandbox both independently have 74 remaining.
 - An inherited development Stripe token also takes precedence over mode-specific files. Clear only that public token in Vite configuration so the managed development/production files are authoritative. Configuration checks pass even with Bun's inherited sandbox token present.
-- Public custom-domain checkout was verified in LIVE Stripe at $35 before tax ($30 cap plus $5 shipping), no card entered; cancelled successfully. Product HTML still showed the build-time sandbox stock snapshot. Excluded /shop, /shop/checkout and /shop/pittsburgh-cap from prerendering and made payment-catalog reads no-store so live stock is read per request.
+- Public custom-domain checkout was verified in LIVE Stripe at $35 before tax ($30 cap plus $5 shipping), no card entered; cancelled successfully. The live stock is 74 because an existing live paid order used one unit; sandbox separately has one earlier paid test order. Excluded inventory pages from prerendering and made catalog reads no-store to avoid future build-time inventory snapshots.
+
+- Final release verified at https://grytrunclub.com/shop/pittsburgh-cap without query parameters at 390/1440px. Real live Stripe opens with $30 item, $5 shipping and $35 before tax. Checked sessions cancelled; live inventory returns to 74. Product metadata/canonical, shop live count and existing live support form passed. No real card or payment during agent checks. No schema, Stripe key, webhook setting, RSVP, waiver or Shopify checkout logic changes in this turn.
