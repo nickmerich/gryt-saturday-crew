@@ -281,8 +281,7 @@ function Page() {
           <section className="border-t border-foreground/20 py-12">
             <h2 className="font-condensed text-5xl">75 made</h2>
             <p className="my-6 max-w-2xl text-lg leading-relaxed">
-              We ordered 75. The count on this page is the real number left. The run is free and
-              always will be. This is just kit. You do not need the gear to be part of the crew.
+              We ordered 75. The count on this page is the real number left.
             </p>
             <div className="max-w-sm">{button()}</div>
           </section>

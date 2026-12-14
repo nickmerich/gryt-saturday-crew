@@ -319,9 +319,11 @@ export function TestPaymentForm({
           Opening secure Stripe checkout...
         </p>
       )}
-      <p className="text-sm text-foreground/70">
-        Saturday runs are always free. This payment is separate from RSVP and the waiver.
-      </p>
+      {type !== "merch" && (
+        <p className="text-sm text-foreground/70">
+          Saturday runs are always free. This payment is separate from RSVP and the waiver.
+        </p>
+      )}
     </form>
   );
 }

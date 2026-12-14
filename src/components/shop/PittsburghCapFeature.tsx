@@ -55,7 +55,6 @@ export function PittsburghCapFeature({
         >
           {homepage ? "Shop the hat" : "See the cap"}
         </Link>
-        <p className="mt-5 text-sm">The run stays free. Gear is optional.</p>
       </div>
     </section>
   );
