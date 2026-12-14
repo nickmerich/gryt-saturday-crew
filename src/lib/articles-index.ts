@@ -10,6 +10,9 @@ export type ArticleMeta = {
   updated: string;
   published: string;
   image?: string;
+  imageAlt?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 };
 
 export const ARTICLES: ArticleMeta[] = [
@@ -436,6 +439,19 @@ export const ARTICLES: ArticleMeta[] = [
     "minutes": 9,
     "updated": "2026-11-16",
     "published": "2026-11-10"
+  },
+  {
+    "slug": "start-running-again-reddit",
+    "title": "How to Start Running Again Reddit Runners Swear By",
+    "description": "Learn how to start running again reddit style: build a walking base, use run walk intervals, go slower than your ego wants, and stay consistent.",
+    "topic": "first-run",
+    "minutes": 10,
+    "updated": "2026-12-14",
+    "published": "2026-12-14",
+    "image": "/articles/start-running-again-reddit.webp",
+    "imageAlt": "Runner jogging on a quiet trail at sunrise during a gentle run walk session",
+    "ogTitle": "How to Start Running Again: The Reddit Runner Approach to a Restart",
+    "ogDescription": "Reddit runners agree on the formula: walk 30 to 45 minutes first, add short run walk intervals two to three days a week, go slower than you want, and follow a plan."
   },
   {
     "slug": "strava-review-casual-runners",
