@@ -38,7 +38,6 @@ export function PittsburghCapFeature({
         >
           The Pittsburgh GRYT Hat
         </h2>
-        <p className="mt-4 text-lg">Black on black. Gold where it counts.</p>
         <p className="mt-6 font-mono text-3xl">$30</p>
         <p className="mt-2 text-base text-foreground/80">
           $5 US shipping per order, or free Saturday pickup.

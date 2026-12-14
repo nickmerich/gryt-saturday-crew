@@ -207,7 +207,6 @@ function Page() {
               <h1 className="my-5 font-display text-5xl font-bold leading-[1.05] tracking-tight lg:text-6xl">
                 The Pittsburgh GRYT Hat
               </h1>
-              <p className="text-lg">Black on black. Gold where it counts.</p>
               <p className="mt-7 font-display text-4xl font-bold">$30</p>
               <p className="mt-2 text-sm leading-relaxed">
                 + $5 US shipping, or free pickup at a Saturday run
