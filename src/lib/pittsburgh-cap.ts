@@ -14,7 +14,7 @@ export function publicCapProducts<T extends { sku: string }>(products: T[], requ
 export const CAP_GALLERY = [
   {
     url: overview.url,
-    alt: "The Pittsburgh Cap with gold brim edge, bear crest and Pittsburgh script",
+    alt: "The Pittsburgh GRYT Hat with gold brim edge, bear crest and Pittsburgh script",
   },
   { url: crest.url, alt: "Black-on-black bear crest with gold GRYT CLUB embroidery" },
   { url: brim.url, alt: "Single gold line along the black Pittsburgh Cap brim" },

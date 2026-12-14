@@ -19,7 +19,7 @@ export const Route = createFileRoute("/shop_/checkout")({
   head: () =>
     paymentHead(
       "Hat checkout",
-      "The Pittsburgh Cap checkout. $30 plus $5 US shipping per order, or free Saturday pickup.",
+      "The Pittsburgh GRYT Hat checkout. $30 plus $5 US shipping per order, or free Saturday pickup.",
     ),
   loader: () => getTestCatalog({ data: { slug: "" } }),
   component: Page,
@@ -31,7 +31,7 @@ function Page() {
   return (
     <PaymentFrame title="Hat checkout">
       <p className="text-foreground/75">
-        The Pittsburgh Cap. $5 US shipping per order, or free Saturday pickup.
+        The Pittsburgh GRYT Hat. $5 US shipping per order, or free Saturday pickup.
       </p>
       {selectedProducts.length === 0 ? (
         <p className="mt-8">No products are available.</p>
@@ -48,7 +48,9 @@ function Page() {
                 style={{ filter: "none" }}
               />
             )}
-            <h2 className="mt-5 font-condensed text-3xl uppercase">{product.name}</h2>
+            <h2 className="mt-5 font-condensed text-3xl uppercase">
+              {paymentProductMedia(product.sku)?.stripeName ?? product.name}
+            </h2>
             <p className="mt-2 text-xl text-foreground">{usd(product.amount_cents)}</p>
             <p className="mt-2 text-sm text-foreground/70">{product.sku}</p>
             {product.remaining !== null && (
@@ -66,7 +68,7 @@ function Page() {
               shippingCents={product.shipping_cents}
               initialQuantity={search.quantity ?? 1}
               initialFulfillment={search.fulfillment ?? "pickup"}
-              itemName={product.name}
+              itemName={paymentProductMedia(product.sku)?.stripeName ?? product.name}
               sku={product.sku}
             />
           </section>

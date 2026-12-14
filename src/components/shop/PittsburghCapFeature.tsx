@@ -10,17 +10,17 @@ export function PittsburghCapFeature({
 }) {
   return (
     <section
-      aria-label="Pittsburgh Cap"
+      aria-label="The Pittsburgh GRYT Hat"
       className={`grid gap-8 border-y border-foreground/20 py-8 sm:py-10 ${compact ? "sm:grid-cols-[240px_1fr]" : "md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14"}`}
     >
       <Link
         to="/shop/pittsburgh-cap"
-        aria-label="See the Pittsburgh Cap"
+        aria-label="See The Pittsburgh GRYT Hat"
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
       >
         <img
           src={overview.url}
-          alt="Black Pittsburgh Cap with gold GRYT embroidery and a gold brim edge"
+          alt="Black Pittsburgh GRYT Hat with gold GRYT embroidery and a gold brim edge"
           width={1440}
           height={1920}
           loading={compact ? "lazy" : "eager"}
@@ -34,7 +34,7 @@ export function PittsburghCapFeature({
         <h2
           className={`mt-4 font-condensed font-bold uppercase leading-[0.98] ${compact ? "text-4xl" : "text-5xl sm:text-6xl"}`}
         >
-          The Pittsburgh Cap
+          The Pittsburgh GRYT Hat
         </h2>
         <p className="mt-4 text-lg">Black on black. Gold where it counts.</p>
         <p className="mt-6 font-mono text-3xl">$30</p>

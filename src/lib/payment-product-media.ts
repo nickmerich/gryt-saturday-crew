@@ -5,8 +5,8 @@ export function paymentProductMedia(sku: string) {
   if (sku === "GRYT-PGH-CAP-01")
     return {
       url: pittsburgh.url,
-      alt: "Black Pittsburgh Cap with black bear crest, gold GRYT CLUB embroidery and gold brim edge",
-      stripeName: "GRYT Pittsburgh Cap",
+      alt: "Black Pittsburgh GRYT Hat with black bear crest, gold GRYT CLUB embroidery and gold brim edge",
+      stripeName: "The Pittsburgh GRYT Hat",
     };
   if (sku === "GRYT-FM-CAP-01")
     return {

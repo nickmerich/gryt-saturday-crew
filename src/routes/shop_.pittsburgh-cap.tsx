@@ -5,7 +5,7 @@ import { getTestCatalog } from "@/lib/test-payments.functions";
 import { CAP_GALLERY, PITTSBURGH_SKU, capStockLabel } from "@/lib/pittsburgh-cap";
 import { siteUrl } from "@/lib/site";
 import { track } from "@/lib/analytics";
-import social from "@/assets/pittsburgh-cap/social.jpeg.asset.json";
+import social from "@/assets/pittsburgh-cap/pittsburgh-gryt-hat-preview.jpg.asset.json";
 
 const description =
   "Black GRYT running cap with a gold crest, gold brim edge and Pittsburgh script. 75 made. $30.";
@@ -25,12 +25,18 @@ export const Route = createFileRoute("/shop_/pittsburgh-cap")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: "The Pittsburgh Cap | GRYT Run Club" },
+      { title: "The Pittsburgh GRYT Hat | GRYT Run Club" },
       { name: "description", content: description },
-      { property: "og:title", content: "The Pittsburgh Cap | GRYT Run Club" },
+      { property: "og:title", content: "The Pittsburgh GRYT Hat | GRYT Run Club" },
       { property: "og:description", content: description },
       { property: "og:type", content: "product" },
       { property: "og:image", content: siteUrl(social.url) },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "The Pittsburgh GRYT Hat with embroidered bear crest and gold GRYT CLUB lettering",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: siteUrl(social.url) },
     ],
@@ -41,7 +47,7 @@ export const Route = createFileRoute("/shop_/pittsburgh-cap")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Product",
-          name: "The Pittsburgh Cap",
+          name: "The Pittsburgh GRYT Hat",
           description,
           image: CAP_GALLERY.map((p) => siteUrl(p.url)),
           sku: PITTSBURGH_SKU,
@@ -95,7 +101,9 @@ function Page() {
     track("view_item", {
       currency: "USD",
       value: 30,
-      items: [{ item_id: PITTSBURGH_SKU, item_name: "The Pittsburgh Cap", price: 30, quantity: 1 }],
+      items: [
+        { item_id: PITTSBURGH_SKU, item_name: "The Pittsburgh GRYT Hat", price: 30, quantity: 1 },
+      ],
     });
     const observer = new IntersectionObserver(([entry]) =>
       setShowBar(Boolean(entry && !entry.isIntersecting && entry.boundingClientRect.top < 0)),
@@ -144,7 +152,7 @@ function Page() {
     <div className="bg-background text-foreground">
       <SiteNav />
       <main>
-        <section className="bg-ink text-white" aria-label="The Pittsburgh Cap">
+        <section className="bg-ink text-white" aria-label="The Pittsburgh GRYT Hat">
           <div className="mx-auto grid max-w-6xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <div
@@ -197,7 +205,7 @@ function Page() {
                 GRYT · PITTSBURGH · 75 MADE
               </p>
               <h1 className="my-5 font-display text-5xl font-bold leading-[1.05] tracking-tight lg:text-6xl">
-                The Pittsburgh Cap
+                The Pittsburgh GRYT Hat
               </h1>
               <p className="text-lg">Black on black. Gold where it counts.</p>
               <p className="mt-7 font-display text-4xl font-bold">$30</p>

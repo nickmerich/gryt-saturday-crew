@@ -3,27 +3,28 @@ import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
 import { getTestCatalog } from "@/lib/test-payments.functions";
 import { PITTSBURGH_SKU } from "@/lib/pittsburgh-cap";
-import overview from "@/assets/pittsburgh-cap/overview.jpeg.asset.json";
+import social from "@/assets/pittsburgh-cap/pittsburgh-gryt-hat-preview.jpg.asset.json";
+import { siteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop The Pittsburgh Cap · GRYT Run Club" },
+      { title: "Shop The Pittsburgh GRYT Hat · GRYT Run Club" },
       {
         name: "description",
         content:
-          "The Pittsburgh Cap. Black and gold. 75 made. $30 plus $5 US shipping per order, or free Saturday pickup. Runs stay free.",
+          "The Pittsburgh GRYT Hat. Black and gold. 75 made. $30 plus $5 US shipping per order, or free Saturday pickup. Runs stay free.",
       },
-      { property: "og:title", content: "Shop The Pittsburgh Cap · GRYT Run Club" },
+      { property: "og:title", content: "Shop The Pittsburgh GRYT Hat · GRYT Run Club" },
       {
         property: "og:description",
         content:
           "One cap. Pittsburgh roots. $30 plus $5 US shipping per order, or free Saturday pickup.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: overview.url },
+      { property: "og:image", content: siteUrl(social.url) },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: overview.url },
+      { name: "twitter:image", content: siteUrl(social.url) },
       { name: "robots", content: "noindex" },
     ],
   }),

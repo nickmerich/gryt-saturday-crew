@@ -32,3 +32,5 @@
 - Product analytics carry item arrays without contact information; confirmed purchase events are deduplicated by session ID without storing order data in browser storage.
 - Vite config may load server-only variables into process.env, never VITE_* values; Vite's actual build mode must select managed sandbox/live client tokens without development overrides.
 - Shop/product/checkout pages are excluded from prerendering and payment-catalog reads are no-store, because real inventory must never be frozen at build time.
+
+- Hat share images are orientation-normalized 1200×630 copies of original photography with fresh asset URLs, so social clients do not rotate photos or reuse stale crops.
