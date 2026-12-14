@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { capStockLabel } from "../src/lib/pittsburgh-cap";
+import { capStockLabel, publicCapProducts } from "../src/lib/pittsburgh-cap";
+describe("Single-hat public catalog", () => {
+  const products = [{ sku: "GRYT-FM-CAP-01" }, { sku: "GRYT-PGH-CAP-01" }];
+  it("lists only Pittsburgh when checkout has no SKU", () =>
+    expect(publicCapProducts(products)).toEqual([{ sku: "GRYT-PGH-CAP-01" }]));
+  it("keeps Pittsburgh product links selectable", () =>
+    expect(publicCapProducts(products, "GRYT-PGH-CAP-01")).toEqual([{ sku: "GRYT-PGH-CAP-01" }]));
+  it("does not list the retired founding hat from an old link", () =>
+    expect(publicCapProducts(products, "GRYT-FM-CAP-01")).toEqual([]));
+});
 describe("Pittsburgh Cap stock labels", () => {
   it("shows the exact edition count", () => expect(capStockLabel(75)).toBe("75 of 75 left"));
   it("marks ten or fewer as low stock", () => {

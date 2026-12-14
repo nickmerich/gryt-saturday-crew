@@ -1,33 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
-import { useState } from "react";
-import { CapDrop } from "@/components/shop/CapDrop";
 import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
-import { CartDrawer } from "@/components/shop/CartDrawer";
-import { useCartSync } from "@/hooks/useCartSync";
-import { Toaster } from "@/components/ui/sonner";
 import { getTestCatalog } from "@/lib/test-payments.functions";
-import { useQuery } from "@tanstack/react-query";
-import { fetchCapVariant } from "@/lib/shopify-storefront";
-import { CAP_BINDING } from "@/lib/shopify-cap";
+import { PITTSBURGH_SKU } from "@/lib/pittsburgh-cap";
+import overview from "@/assets/pittsburgh-cap/overview.jpeg.asset.json";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Cap · GRYT Run Club" },
+      { title: "Shop The Pittsburgh Cap · GRYT Run Club" },
       {
         name: "description",
         content:
-          "Shop the Pittsburgh Cap for $30 plus $5 US shipping or free Saturday pickup. The Founding Member Cap keeps free US shipping. Runs stay free.",
+          "The Pittsburgh Cap. Black and gold. 75 made. $30 plus $5 US shipping per order, or free Saturday pickup. Runs stay free.",
       },
-      { property: "og:title", content: "Cap · GRYT Run Club" },
+      { property: "og:title", content: "Shop The Pittsburgh Cap · GRYT Run Club" },
       {
         property: "og:description",
         content:
-          "The Pittsburgh Cap: $30, $5 US shipping or free Saturday pickup. Founding Member Cap: $30 with free US shipping. Runs stay free.",
+          "One cap. Pittsburgh roots. $30 plus $5 US shipping per order, or free Saturday pickup.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: overview.url },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: overview.url },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -43,38 +39,22 @@ export const Route = createFileRoute("/shop")({
 
 function ShopPage() {
   const { products } = Route.useLoaderData();
-  const { data: shopify } = useQuery({
-    queryKey: ["gryt-cap-variant", CAP_BINDING.releaseApproved],
-    queryFn: fetchCapVariant,
-    enabled: CAP_BINDING.releaseApproved,
-    staleTime: 60000,
-    retry: 1,
-  });
-  useCartSync();
-  const [cartOpen, setCartOpen] = useState(false);
   return (
     <div className="bg-background text-foreground min-h-screen">
       <SiteNav />
       <main className="px-5 sm:px-8 md:px-12 py-14 md:py-20 max-w-[1180px] mx-auto">
-        <div className="flex items-start justify-between gap-4 mb-3">
-          <p className="eyebrow text-foreground">GRYT · SHOP</p>
-          {shopify && <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />}
-        </div>
+        <p className="eyebrow text-foreground mb-4">GRYT · SHOP</p>
         <h1 className="display-condensed uppercase text-[clamp(38px,6.4vw,76px)] leading-[0.92] mb-4">
           Wear the work.
         </h1>
-        <p className="text-foreground/70 max-w-[520px] mb-10">
-          The run is free and always will be. This is just kit.
+        <p className="text-foreground/75 max-w-[520px] mb-10 text-base sm:text-lg">
+          One cap. Pittsburgh roots. The run is free and always will be.
         </p>
         <PittsburghCapFeature
-          remaining={products.find((p) => p.sku === "GRYT-PGH-CAP-01")?.remaining}
+          remaining={products.find((p) => p.sku === PITTSBURGH_SKU)?.remaining}
         />
-        <div className="mt-14">
-          <CapDrop onAdded={() => setCartOpen(true)} />
-        </div>
       </main>
       <SiteFooter />
-      <Toaster position="top-center" />
     </div>
   );
 }

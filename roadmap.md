@@ -22,7 +22,7 @@
 
 ## Founding member hat
 - [x] Verify Shopify price $30 and active status; update renamed product handle, current API and automatic inventory display out of 100.
-- [ ] Set remaining inventory to 5 and make product available to website checkout. Blocked: Shopify shows 10 and returns no product to the website; available tools cannot change inventory or sales-channel publication. Owner must update these in Shopify.
+- [x] Superseded by the owner’s single-product shop request: Founding Member Hat public listing is removed; Shopify and historical records remain untouched.
 
 ## Recap graphic page
 - [x] Tested touch editing at 320/360/375/390/414/430px; fixed 36px sharing/reset buttons to 48px, stacked mobile actions and enlarged consent checkbox. Photo adjustments, download and reset pass at all six widths without overflow or runtime errors. Build OK; external sharing untested. Preview only.
@@ -77,3 +77,8 @@
 - [x] Published after approved checks; verified plain custom-domain product page, shop and support at 390/1440px.
 
 - [x] Hardened Vite mode-specific Stripe selection and excluded inventory pages from prerendering. Live checkout and current stock verified on the custom domain.
+
+## Single-product shop polish
+- [x] Remove the Founding Member Hat listing and public waitlist promotion; preserve private records and Shopify.
+- [x] Polish the Pittsburgh Cap shop feature and restrict public hat checkout listings to that SKU.
+- [x] Verified 375/390/1440px shop, loaded photo, price/shipping, product/gallery navigation, default checkout and retired SKU exclusion without overflow or page errors. 25 cap/payment/webhook tests and 13 Shopify tests passed, changed-file lint passed and preview build OK. No payments created; preview only.

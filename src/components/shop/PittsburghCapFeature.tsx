@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import overview from "@/assets/pittsburgh-cap/overview.jpeg.asset.json";
+import { capStockLabel } from "@/lib/pittsburgh-cap";
 export function PittsburghCapFeature({
   compact = false,
   remaining,
@@ -10,7 +11,7 @@ export function PittsburghCapFeature({
   return (
     <section
       aria-label="Pittsburgh Cap"
-      className={`grid gap-8 border-y border-foreground/20 py-10 ${compact ? "sm:grid-cols-[240px_1fr]" : "md:grid-cols-2"}`}
+      className={`grid gap-8 border-y border-foreground/20 py-8 sm:py-10 ${compact ? "sm:grid-cols-[240px_1fr]" : "md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14"}`}
     >
       <Link
         to="/shop/pittsburgh-cap"
@@ -22,25 +23,33 @@ export function PittsburghCapFeature({
           alt="Black Pittsburgh Cap with gold GRYT embroidery and a gold brim edge"
           width={1440}
           height={1920}
-          loading="lazy"
-          className="aspect-[3/4] w-full object-cover"
+          loading={compact ? "lazy" : "eager"}
+          fetchPriority={compact ? "auto" : "high"}
+          className={`w-full object-cover ${compact ? "aspect-[3/4]" : "aspect-[4/5]"}`}
           style={{ filter: "none" }}
         />
       </Link>
-      <div className="self-center">
+      <div className="min-w-0 self-center">
         <p className="eyebrow">GRYT · 75 MADE</p>
-        <h2 className="mt-4 font-display text-4xl font-bold">The Pittsburgh Cap</h2>
+        <h2
+          className={`mt-4 font-condensed font-bold uppercase leading-[0.98] ${compact ? "text-4xl" : "text-5xl sm:text-6xl"}`}
+        >
+          The Pittsburgh Cap
+        </h2>
         <p className="mt-4 text-lg">Black on black. Gold where it counts.</p>
-        <p className="mt-5 font-mono text-xl">$30</p>
-        <p className="mt-2 text-sm">$5 US shipping, or free Saturday pickup.</p>
-        {remaining !== undefined && remaining !== null && (
-          <p className="mt-3 font-mono">
-            {remaining === 0 ? "All 75 are gone." : `${remaining} of 75 left`}
-          </p>
+        <p className="mt-6 font-mono text-3xl">$30</p>
+        <p className="mt-2 text-base text-foreground/80">
+          $5 US shipping per order, or free Saturday pickup.
+        </p>
+        {!compact && (
+          <div className="mt-6 border-y border-foreground/15 py-5">
+            <p className="font-mono text-sm">{capStockLabel(remaining)}</p>
+            <p className="mt-2 text-sm text-foreground/75">One size. Adjustable. Limited to 75.</p>
+          </div>
         )}
         <Link
           to="/shop/pittsburgh-cap"
-          className="mt-7 inline-flex min-h-12 items-center bg-blue px-6 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          className="mt-7 inline-flex min-h-14 w-full items-center justify-center bg-blue px-6 font-semibold text-ink transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-auto"
         >
           See the cap
         </Link>

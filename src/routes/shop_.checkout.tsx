@@ -3,6 +3,7 @@ import { PaymentFrame, TestPaymentForm } from "@/components/payments/TestPayment
 import { getTestCatalog } from "@/lib/test-payments.functions";
 import { paymentHead, usd } from "@/lib/test-payment-rules";
 import { paymentProductMedia } from "@/lib/payment-product-media";
+import { publicCapProducts } from "@/lib/pittsburgh-cap";
 export const Route = createFileRoute("/shop_/checkout")({
   validateSearch: (
     search: Record<string, unknown>,
@@ -16,19 +17,22 @@ export const Route = createFileRoute("/shop_/checkout")({
       : {}),
   }),
   head: () =>
-    paymentHead("Hat checkout", "Separate checkout for GRYT hats. Shopify remains unchanged."),
+    paymentHead(
+      "Hat checkout",
+      "The Pittsburgh Cap checkout. $30 plus $5 US shipping per order, or free Saturday pickup.",
+    ),
   loader: () => getTestCatalog({ data: { slug: "" } }),
   component: Page,
 });
 function Page() {
   const { products } = Route.useLoaderData();
   const search = Route.useSearch();
-  const selectedProducts = search.sku
-    ? products.filter((product) => product.sku === search.sku)
-    : products;
+  const selectedProducts = publicCapProducts(products, search.sku);
   return (
     <PaymentFrame title="Hat checkout">
-      <p className="text-foreground/75">Separate checkout. Your Shopify cart is unchanged.</p>
+      <p className="text-foreground/75">
+        The Pittsburgh Cap. $5 US shipping per order, or free Saturday pickup.
+      </p>
       {selectedProducts.length === 0 ? (
         <p className="mt-8">No products are available.</p>
       ) : (

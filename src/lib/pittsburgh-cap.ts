@@ -6,6 +6,11 @@ import script from "@/assets/pittsburgh-cap/script.jpeg.asset.json";
 import vents from "@/assets/pittsburgh-cap/vents.jpeg.asset.json";
 import boco from "@/assets/pittsburgh-cap/boco.jpeg.asset.json";
 export const PITTSBURGH_SKU = "GRYT-PGH-CAP-01";
+export function publicCapProducts<T extends { sku: string }>(products: T[], requestedSku?: string) {
+  return products.filter(
+    (product) => product.sku === PITTSBURGH_SKU && (!requestedSku || requestedSku === product.sku),
+  );
+}
 export const CAP_GALLERY = [
   {
     url: overview.url,

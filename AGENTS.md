@@ -26,6 +26,7 @@
 - The site theme is light: page surfaces use bg-background/text-foreground tokens and baby blue is reserved for fills, borders and highlights; never use it for small essential text on white.
 
 ## Merch inventory
+- Public shop and hat-checkout listings share the Pittsburgh-only SKU selector; preserve historical orders, private waitlist records and Shopify integration rather than deleting retired catalog data.
 - Merch products use environment-scoped atomic database reservations and per-product shipping fees; SKU-keyed imported media supplies checkout photos so sandbox stock and product artwork cannot leak across products or live inventory.
 - Product pages use the existing environment-scoped catalog and checkout; SKU/quantity/fulfillment search values are convenience inputs only, with all prices and inventory enforced server-side.
 - Product analytics carry item arrays without contact information; confirmed purchase events are deduplicated by session ID without storing order data in browser storage.
