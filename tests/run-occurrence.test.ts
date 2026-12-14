@@ -120,13 +120,16 @@ describe("run numbering and identity", () => {
     expect(nextSaturdayISOs(1, now)[0]).toBe(occ.startUtc);
   });
 
-  test("the next 12 schema dates are all 7 AM local and weekly", () => {
+  test("the next 12 schema dates are 7 AM local and skip the cancelled Nov 21 run", () => {
     const isos = nextSaturdayISOs(12, new Date("2026-09-25T18:00:00Z"));
     expect(isos).toHaveLength(12);
     for (const iso of isos) expect(nyHour(iso)).toBe("07:00");
     for (let i = 1; i < isos.length; i++) {
       const days = (Date.parse(isos[i]!) - Date.parse(isos[i - 1]!)) / 86400000;
-      expect(Math.round(days)).toBe(7);
+      const previousDate = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+      }).format(new Date(isos[i - 1]!));
+      expect(Math.round(days)).toBe(previousDate === "2026-11-14" ? 14 : 7);
     }
   });
 });
