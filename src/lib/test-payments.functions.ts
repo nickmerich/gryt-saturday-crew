@@ -270,7 +270,7 @@ export const createTestCheckout = createServerFn({ method: "POST" })
                                   new URL(paymentProductMedia(sku)?.url || "", imageOrigin).href,
                                 ],
                               }),
-                            ...(data.type === "merch" && { tax_code: "txcd_20030000" }),
+                            ...(data.type === "merch" && { tax_code: "txcd_30011000" }),
                           },
                         }),
                     unit_amount: cents,
