@@ -74,6 +74,7 @@ import { Route as ResourcesWhatToEatBeforeARunRouteImport } from './routes/resou
 import { Route as ResourcesWhatToWearRunningRouteImport } from './routes/resources_.what-to-wear-running'
 import { Route as RunsNumberRouteImport } from './routes/runs_.$number'
 import { Route as ShopCheckoutRouteImport } from './routes/shop_.checkout'
+import { Route as ShopPittsburghCapRouteImport } from './routes/shop_.pittsburgh-cap'
 import { Route as TimerResultsRouteImport } from './routes/timer_.results'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
@@ -445,6 +446,11 @@ const ShopCheckoutRoute = ShopCheckoutRouteImport.update({
   path: '/shop/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopPittsburghCapRoute = ShopPittsburghCapRouteImport.update({
+  id: '/shop_/pittsburgh-cap',
+  path: '/shop/pittsburgh-cap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimerResultsRoute = TimerResultsRouteImport.update({
   id: '/timer_/results',
   path: '/timer/results',
@@ -689,6 +695,7 @@ export interface FileRoutesByFullPath {
   '/resources/what-to-wear-running': typeof ResourcesWhatToWearRunningRoute
   '/runs/$number': typeof RunsNumberRoute
   '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/pittsburgh-cap': typeof ShopPittsburghCapRoute
   '/timer/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -789,6 +796,7 @@ export interface FileRoutesByTo {
   '/resources/what-to-wear-running': typeof ResourcesWhatToWearRunningRoute
   '/runs/$number': typeof RunsNumberRoute
   '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/pittsburgh-cap': typeof ShopPittsburghCapRoute
   '/timer/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -890,6 +898,7 @@ export interface FileRoutesById {
   '/resources_/what-to-wear-running': typeof ResourcesWhatToWearRunningRoute
   '/runs_/$number': typeof RunsNumberRoute
   '/shop_/checkout': typeof ShopCheckoutRoute
+  '/shop_/pittsburgh-cap': typeof ShopPittsburghCapRoute
   '/timer_/results': typeof TimerResultsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -992,6 +1001,7 @@ export interface FileRouteTypes {
     | '/resources/what-to-wear-running'
     | '/runs/$number'
     | '/shop/checkout'
+    | '/shop/pittsburgh-cap'
     | '/timer/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | '/resources/what-to-wear-running'
     | '/runs/$number'
     | '/shop/checkout'
+    | '/shop/pittsburgh-cap'
     | '/timer/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1192,6 +1203,7 @@ export interface FileRouteTypes {
     | '/resources_/what-to-wear-running'
     | '/runs_/$number'
     | '/shop_/checkout'
+    | '/shop_/pittsburgh-cap'
     | '/timer_/results'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -1292,6 +1304,7 @@ export interface RootRouteChildren {
   ResourcesWhatToWearRunningRoute: typeof ResourcesWhatToWearRunningRoute
   RunsNumberRoute: typeof RunsNumberRoute
   ShopCheckoutRoute: typeof ShopCheckoutRoute
+  ShopPittsburghCapRoute: typeof ShopPittsburghCapRoute
   TimerResultsRoute: typeof TimerResultsRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -1784,6 +1797,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop_/pittsburgh-cap': {
+      id: '/shop_/pittsburgh-cap'
+      path: '/shop/pittsburgh-cap'
+      fullPath: '/shop/pittsburgh-cap'
+      preLoaderRoute: typeof ShopPittsburghCapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timer_/results': {
       id: '/timer_/results'
       path: '/timer/results'
@@ -2099,6 +2119,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesWhatToWearRunningRoute: ResourcesWhatToWearRunningRoute,
   RunsNumberRoute: RunsNumberRoute,
   ShopCheckoutRoute: ShopCheckoutRoute,
+  ShopPittsburghCapRoute: ShopPittsburghCapRoute,
   TimerResultsRoute: TimerResultsRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,

@@ -29,3 +29,13 @@ The brief references numbered tests 1–12 but none of the three uploaded text f
 - Webhook unit test confirms payment-intent persistence. The paid sandbox row delivered through the existing hosted webhook still has a null intent reference, so hosted-webhook deployment/readback is not verified for the new field.
 - Last-unit concurrency, failed/expired reservation counting and authenticated admin editing are not yet verified end to end. The numbered Phase 1 checklist was not supplied. Phase 2 was not started, as required by the brief.
 - No publishing, no real payment, no keys/settings/webhook endpoint changes. Saturday RSVP, waiver, Shopify and other payment journeys are unchanged.
+
+## December 14 product page and live launch
+- The owner superseded the sandbox-only hold and requested the product page with live $30/$5 shipping, then explicitly approved publishing after testing.
+- The live Pittsburgh row is enabled with the existing 75-unit cap; Founding Member Cap and sandbox records remain separate and unchanged.
+- Product gallery, SKU-selected checkout, quantity/shipping handoff, real stock labels, product metadata/sitemap, shop feature, small homepage tile and order confirmation are added. No new checkout form or payment provider.
+- 375/390/768/1440px product/gallery checks passed without horizontal overflow. Preview correctly uses sandbox stock, not the live count.
+- Two-cap sandbox checkout displayed $65 ($60 items plus one $5 shipping fee), was opened without paying, then cancelled. Free pickup selection carries through.
+- Shopify outage regression passed at 375/1440. The original Founding Member Cap Stripe purchase link remains; empty Shopify cart and outage box stay hidden.
+- Mobile sticky purchase bar and original paid sandbox order confirmation ($35) passed. No additional paid test transaction.
+- 22 stock/payment/webhook tests and 13 Shopify tests passed; changed-file ESLint has no errors. Last-unit concurrency and authenticated admin editing remain outside this turn's browser verification.

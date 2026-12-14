@@ -154,7 +154,7 @@ export const createTestCheckout = createServerFn({ method: "POST" })
         itemId = row.data.id;
         sku = row.data.sku;
         shippingCents = row.data.shipping_cents;
-        returnPath = "/shop/checkout";
+        returnPath = sku === "GRYT-PGH-CAP-01" ? "/shop/pittsburgh-cap" : "/shop/checkout";
       } else if (data.type === "ticket") {
         if (!data.name.trim()) throw new Error("Attendee name is required.");
         const row = await db
@@ -382,7 +382,7 @@ export const readTestResult = createServerFn({ method: "POST" })
       const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
       const order = await db
         .from("gryt_payment_orders")
-        .select("return_path,status")
+        .select("return_path,status,type,item,quantity,fulfillment,amount_cents,item_id")
         .eq("stripe_session_id", session.id)
         .eq("environment", sessionEnvironment(session.id))
         .maybeSingle();
@@ -395,6 +395,17 @@ export const readTestResult = createServerFn({ method: "POST" })
             : session.status,
         returnPath: order.data?.return_path || "/support",
         recorded: order.data?.status === "paid",
+        order: order.data
+          ? {
+              type: order.data.type,
+              item: order.data.item,
+              quantity: order.data.quantity,
+              fulfillment: order.data.fulfillment,
+              unitPrice: order.data.amount_cents / order.data.quantity / 100,
+              itemId: order.data.item_id,
+              amountTotal: session.amount_total,
+            }
+          : null,
       };
     } catch (error) {
       return { error: getStripeErrorMessage(error) };

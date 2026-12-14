@@ -14,7 +14,7 @@ for (const width of [1280, 375]) {
     await expect(stripe).toHaveAttribute("href", "/shop/checkout");
     await expect(
       page.getByText("Shopify checkout is currently unavailable.", { exact: false }),
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(
       page.getByText("Online checkout is not available yet.", { exact: false }),
     ).toHaveCount(0);
@@ -23,10 +23,7 @@ for (const width of [1280, 375]) {
       "aria-pressed",
       "true",
     );
-    await page.getByRole("button", { name: /Cart, 0 items/ }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Cart, 0 items/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );

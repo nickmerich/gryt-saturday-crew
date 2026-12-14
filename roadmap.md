@@ -70,3 +70,11 @@
 - [ ] Phase 2: product page, shop feature, homepage links/tile, thank-you and analytics, SEO; begin only after every Phase 1 check passes. Photo names supplied and found; numbered test list still absent.
 
 - [x] Photo clarification: IMG_1597.jpeg and IMG_1600.jpeg found; Phase 2 photo assignment deferred until the Phase 1 gate passes.
+
+## Pittsburgh Cap product page and live availability
+- [x] Create photo-led /shop/pittsburgh-cap with shipping/pickup and existing Stripe checkout.
+- [x] Enable only the live Pittsburgh Cap row at $30 with $5 shipping and 75-unit limit.
+- [x] Add shop/home links, order confirmation and product SEO/tracking; preserve founding cap and Shopify.
+- [x] Verify mobile/desktop and regression tests.
+- [ ] Verify live checkout opening without paying after publishing.
+- [ ] Publish after passing checks, as approved December 14, then verify the public product page.

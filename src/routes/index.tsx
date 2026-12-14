@@ -59,6 +59,7 @@ import { LearnDoorway } from "@/components/site/LearnDoorway";
 import { BringAFriend } from "@/components/site/BringAFriend";
 import { LastRunStrip } from "@/components/site/LastRunStrip";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
 
 const heroImgAsset = photo1;
 // Crew photo from the latest Saturday run. The upload is a 1 MB JPEG, so the page
@@ -425,6 +426,7 @@ function Nav() {
     ["/races", "Races"],
     ["/about", "About"],
     ["/faq", "FAQ"],
+    ["/shop", "Shop"],
   ];
   return (
     <nav className="sticky top-0 z-50 bg-background border-b border-foreground/15">
@@ -2682,6 +2684,7 @@ function Footer() {
                 Privacy
               </Link>
               <Link to="/partners" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Partners</Link>
+              <Link to="/shop" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Shop</Link>
               <Link to="/review" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Leave a review</Link>
               <Link
                 to="/terms"
@@ -4003,6 +4006,7 @@ function Landing() {
       <LearnDoorway />
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
+        <div className="mx-auto mb-8 max-w-[1180px]"><PittsburghCapFeature compact /></div>
         <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-4">
           <Link to="/about" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Meet Laura & Nick →</Link>
           <Link to="/faq" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run questions →</Link>

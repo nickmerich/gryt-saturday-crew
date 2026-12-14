@@ -3,7 +3,14 @@
 // SSR). Also mirrors to console in dev so you can validate events without
 // opening the GA DebugView.
 
-type Params = Record<string, string | number | boolean | null | undefined>;
+type AnalyticsItem = {
+  item_id: string;
+  item_name: string;
+  price: number;
+  quantity: number;
+  fulfillment?: string;
+};
+type Params = Record<string, string | number | boolean | null | undefined | AnalyticsItem[]>;
 
 declare global {
   interface Window {

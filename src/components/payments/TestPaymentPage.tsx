@@ -8,6 +8,7 @@ import { createTestCheckout, cancelTestCheckout } from "@/lib/test-payments.func
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 import { usd } from "@/lib/test-payment-rules";
 import crew from "@/assets/photos/manifesto/crew-trail.jpg.asset.json";
+import { track } from "@/lib/analytics";
 
 export function PaymentFrame({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -38,6 +39,8 @@ export function TestPaymentForm({
   shippingCents = 0,
   initialQuantity = 1,
   initialFulfillment = "pickup",
+  itemName,
+  sku,
 }: {
   type: "support" | "merch" | "ticket" | "partner";
   itemId?: string;
@@ -47,6 +50,8 @@ export function TestPaymentForm({
   shippingCents?: number;
   initialQuantity?: number;
   initialFulfillment?: "shipping" | "pickup";
+  itemName?: string;
+  sku?: string;
 }) {
   const create = useServerFn(createTestCheckout);
   const cancel = useServerFn(cancelTestCheckout);
@@ -135,6 +140,21 @@ export function TestPaymentForm({
           if (!result.clientSecret) throw new Error("Checkout did not return a payment form.");
           setClientSecret(result.clientSecret);
           setSessionId(result.sessionId);
+          if (type === "merch")
+            track("begin_checkout", {
+              currency: "USD",
+              value: (amount * quantity) / 100,
+              fulfillment,
+              items: [
+                {
+                  item_id: sku || itemId || "",
+                  item_name: itemName || "GRYT cap",
+                  price: amount / 100,
+                  quantity,
+                  fulfillment,
+                },
+              ],
+            });
         } catch (e) {
           setError(e instanceof Error ? e.message : "Checkout could not start.");
         } finally {

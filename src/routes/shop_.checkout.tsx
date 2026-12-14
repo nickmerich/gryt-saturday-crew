@@ -4,6 +4,17 @@ import { getTestCatalog } from "@/lib/test-payments.functions";
 import { paymentHead, usd } from "@/lib/test-payment-rules";
 import { paymentProductMedia } from "@/lib/payment-product-media";
 export const Route = createFileRoute("/shop_/checkout")({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { sku?: string; quantity?: number; fulfillment?: "shipping" | "pickup" } => ({
+    ...(typeof search["sku"] === "string" && { sku: search["sku"] }),
+    ...(Number.isFinite(Number(search["quantity"])) && {
+      quantity: Math.max(1, Math.min(10, Math.floor(Number(search["quantity"])))),
+    }),
+    ...(search["fulfillment"] === "shipping" || search["fulfillment"] === "pickup"
+      ? { fulfillment: search["fulfillment"] }
+      : {}),
+  }),
   head: () =>
     paymentHead("Hat checkout", "Separate checkout for GRYT hats. Shopify remains unchanged."),
   loader: () => getTestCatalog({ data: { slug: "" } }),
@@ -11,13 +22,17 @@ export const Route = createFileRoute("/shop_/checkout")({
 });
 function Page() {
   const { products } = Route.useLoaderData();
+  const search = Route.useSearch();
+  const selectedProducts = search.sku
+    ? products.filter((product) => product.sku === search.sku)
+    : products;
   return (
     <PaymentFrame title="Hat checkout">
       <p className="text-foreground/75">Separate checkout. Your Shopify cart is unchanged.</p>
-      {products.length === 0 ? (
+      {selectedProducts.length === 0 ? (
         <p className="mt-8">No products are available.</p>
       ) : (
-        products.map((product) => (
+        selectedProducts.map((product) => (
           <section key={product.id} className="mt-8 border-t border-foreground/25 pt-8">
             {paymentProductMedia(product.sku) && (
               <img
@@ -45,6 +60,10 @@ function Page() {
               amount={product.amount_cents}
               remaining={product.remaining}
               shippingCents={product.shipping_cents}
+              initialQuantity={search.quantity ?? 1}
+              initialFulfillment={search.fulfillment ?? "pickup"}
+              itemName={product.name}
+              sku={product.sku}
             />
           </section>
         ))

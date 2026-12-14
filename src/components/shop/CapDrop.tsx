@@ -122,6 +122,7 @@ export function CapDrop({ onAdded }: { onAdded?: () => void }) {
           ))}
 
           <div className="space-y-3" aria-label="Stripe cap checkout">
+            <p className="display-condensed text-3xl">$30</p>
             <a
               href="/shop/checkout"
               className="inline-flex min-h-12 items-center justify-center bg-blue text-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] hover:bg-foreground hover:text-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
@@ -179,16 +180,12 @@ export function CapDrop({ onAdded }: { onAdded?: () => void }) {
                   </button>
                 </div>
               ) : (
-                <p className="border border-foreground/20 px-4 py-3 text-sm text-foreground/75">Sold out.</p>
+                <p className="border border-foreground/20 px-4 py-3 text-sm text-foreground/75">
+                  Sold out.
+                </p>
               )}
             </>
-          ) : (
-            <div>
-              <p className="border border-foreground/20 px-4 py-3 text-sm text-foreground/75">
-                Shopify checkout is currently unavailable. You can buy the cap with Stripe above.
-              </p>
-            </div>
-          )}
+          ) : null}
 
           <a
             href="/#join"
