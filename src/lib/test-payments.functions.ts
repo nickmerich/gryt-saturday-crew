@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
+import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
@@ -31,6 +31,7 @@ export const getTestCatalog = createServerFn({ method: "GET" })
     z.object({ slug: z.string().max(120).default("") }).parse(input),
   )
   .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "no-store");
     const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
     const db = createClient(process.env["SUPABASE_URL"]!, key, {
       auth: { persistSession: false },

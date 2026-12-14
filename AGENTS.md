@@ -30,3 +30,4 @@
 - Product pages use the existing environment-scoped catalog and checkout; SKU/quantity/fulfillment search values are convenience inputs only, with all prices and inventory enforced server-side.
 - Product analytics carry item arrays without contact information; confirmed purchase events are deduplicated by session ID without storing order data in browser storage.
 - Vite config may load server-only variables into process.env, never VITE_* values; Vite's actual build mode must select managed sandbox/live client tokens without development overrides.
+- Shop/product/checkout pages are excluded from prerendering and payment-catalog reads are no-store, because real inventory must never be frozen at build time.

@@ -27,6 +27,11 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Inventory is request-time data, not a snapshot taken during the build.
+    prerender: {
+      filter: ({ path }: { path: string }) =>
+        !["/shop", "/shop/checkout", "/shop/pittsburgh-cap"].includes(path),
+    },
   },
   vite: {
     plugins: [mcpPlugin()],
