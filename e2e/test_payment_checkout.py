@@ -28,8 +28,9 @@ class PaymentCheckoutTests(unittest.IsolatedAsyncioTestCase):
         for path in ("/support", "/shop/checkout"):
             with self.subTest(path=path):
                 await self.page.goto("http://localhost:8080" + path, wait_until="domcontentloaded")
-                await self.page.get_by_label("Full name", exact=True).fill("GRYT Regression Test")
-                await self.page.get_by_label("Email", exact=True).fill("checkout-regression@example.com")
+                form = self.page.locator("form").first
+                await form.get_by_label("Full name", exact=True).fill("GRYT Regression Test")
+                await form.get_by_label("Email", exact=True).fill("checkout-regression@example.com")
                 requests = []
 
                 async def fail_checkout(route):
@@ -41,7 +42,7 @@ class PaymentCheckoutTests(unittest.IsolatedAsyncioTestCase):
                         await route.continue_()
 
                 await self.page.route("**/_serverFn/**", fail_checkout)
-                button = self.page.get_by_role("button", name="Continue")
+                button = form.get_by_role("button", name="Continue")
                 await button.click()
                 await self.page.get_by_role("status").filter(has_text="Opening secure").wait_for()
                 self.assertTrue(await self.page.get_by_role("button", name="Opening checkout").is_disabled())

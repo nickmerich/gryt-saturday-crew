@@ -291,9 +291,13 @@ export type Database = {
           amount_cents: number
           created_at: string
           description: string
+          edition_size: number | null
+          environment: string
           id: string
           name: string
+          shipping_cents: number
           sku: string
+          units_for_sale: number | null
         }
         ComputedFields: never
         Insert: {
@@ -301,18 +305,26 @@ export type Database = {
           amount_cents: number
           created_at?: string
           description?: string
+          edition_size?: number | null
+          environment?: string
           id?: string
           name: string
+          shipping_cents?: number
           sku: string
+          units_for_sale?: number | null
         }
         Update: {
           active?: boolean
           amount_cents?: number
           created_at?: string
           description?: string
+          edition_size?: number | null
+          environment?: string
           id?: string
           name?: string
+          shipping_cents?: number
           sku?: string
+          units_for_sale?: number | null
         }
         Relationships: []
       }
@@ -411,6 +423,7 @@ export type Database = {
           status: string
           stripe_event_id: string
           stripe_invoice_id: string | null
+          stripe_payment_intent_id: string | null
           stripe_session_id: string | null
           type: string
         }
@@ -426,6 +439,7 @@ export type Database = {
           status: string
           stripe_event_id: string
           stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
           type: string
         }
@@ -440,6 +454,7 @@ export type Database = {
           status?: string
           stripe_event_id?: string
           stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
           type?: string
         }
@@ -581,11 +596,13 @@ export type Database = {
       }
       run_checkins: {
         Row: {
+          brought_by: string | null
           checked_in_at: string
           checked_in_by: string
           contact: string | null
           event_date: string
           event_id: string
+          first_timer: boolean | null
           id: string
           name: string
           note: string | null
@@ -596,11 +613,13 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          brought_by?: string | null
           checked_in_at?: string
           checked_in_by: string
           contact?: string | null
           event_date: string
           event_id: string
+          first_timer?: boolean | null
           id?: string
           name: string
           note?: string | null
@@ -610,11 +629,13 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          brought_by?: string | null
           checked_in_at?: string
           checked_in_by?: string
           contact?: string | null
           event_date?: string
           event_id?: string
+          first_timer?: boolean | null
           id?: string
           name?: string
           note?: string | null
@@ -622,6 +643,31 @@ export type Database = {
           source?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      run_headcounts: {
+        Row: {
+          event_date: string
+          event_id: string
+          headcount: number
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_date: string
+          event_id: string
+          headcount: number
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          event_date?: string
+          event_id?: string
+          headcount?: number
+          updated_at?: string
+          updated_by?: string
         }
         Relationships: []
       }

@@ -35,12 +35,18 @@ export function TestPaymentForm({
   token,
   amount = 3000,
   remaining = 10,
+  shippingCents = 0,
+  initialQuantity = 1,
+  initialFulfillment = "pickup",
 }: {
   type: "support" | "merch" | "ticket" | "partner";
   itemId?: string;
   token?: string;
   amount?: number;
-  remaining?: number;
+  remaining?: number | null;
+  shippingCents?: number;
+  initialQuantity?: number;
+  initialFulfillment?: "shipping" | "pickup";
 }) {
   const create = useServerFn(createTestCheckout);
   const cancel = useServerFn(cancelTestCheckout);
@@ -54,8 +60,10 @@ export function TestPaymentForm({
   const formRef = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
   useEffect(() => setReady(true), []);
-  const [fulfillment, setFulfillment] = useState<"shipping" | "pickup">("pickup");
-  const [quantity, setQuantity] = useState(1);
+  const [fulfillment, setFulfillment] = useState<"shipping" | "pickup">(initialFulfillment);
+  const [quantity, setQuantity] = useState(
+    Math.max(1, Math.min(10, remaining ?? 10, initialQuantity)),
+  );
   const inputClass =
     "mt-2 min-h-12 w-full border border-foreground/40 bg-background px-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-blue";
   if (clientSecret)
@@ -209,7 +217,7 @@ export function TestPaymentForm({
               aria-label="Quantity"
               type="number"
               min={1}
-              max={Math.min(10, remaining)}
+              max={Math.min(10, remaining ?? 10)}
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
               required
@@ -231,7 +239,9 @@ export function TestPaymentForm({
                   onChange={() => setFulfillment(value)}
                   className="size-5 accent-blue"
                 />
-                {value === "pickup" ? "Pick up at Saturday run · Free" : "US shipping · Free"}
+                {value === "pickup"
+                  ? "Pick up at a Saturday run · Free"
+                  : `US shipping · ${shippingCents === 0 ? "Free" : usd(shippingCents)}`}
               </label>
             ))}
             <p className="mt-2 text-sm text-foreground/70">
@@ -240,6 +250,12 @@ export function TestPaymentForm({
           </fieldset>
         )}
       </fieldset>
+      {type === "merch" && (
+        <p className="font-semibold">
+          Total before tax:{" "}
+          {usd(amount * quantity + (fulfillment === "shipping" ? shippingCents : 0))}
+        </p>
+      )}
       {error && (
         <div role="alert" className="border-l-4 border-blue py-3 pl-4 text-foreground">
           <p className="break-words">{error}</p>
@@ -276,7 +292,7 @@ export function TestPaymentForm({
             ? "Opening checkout..."
             : remaining === 0
               ? "Sold out"
-              : `${monthly && type === "support" ? "Subscribe" : "Continue"} · ${usd((type === "support" ? cents : amount) * quantity)}${monthly && type === "support" ? " / month" : ""}`}
+              : `${monthly && type === "support" ? "Subscribe" : "Continue"} · ${usd((type === "support" ? cents : amount) * quantity + (type === "merch" && fulfillment === "shipping" ? shippingCents : 0))}${monthly && type === "support" ? " / month" : ""}`}
       </Button>
       {busy && (
         <p role="status" className="text-sm text-foreground/85">

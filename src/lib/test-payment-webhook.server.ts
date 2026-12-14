@@ -50,6 +50,10 @@ export async function recordTestPayment(event: Stripe.Event, environment: "sandb
           item: order.item,
           stripe_session_id: session.id,
           stripe_event_id: event.id,
+          stripe_payment_intent_id:
+            typeof session.payment_intent === "string"
+              ? session.payment_intent
+              : session.payment_intent?.id || null,
           order_id: id,
           status: order.status === "paid" ? "paid" : status,
           environment: environment,

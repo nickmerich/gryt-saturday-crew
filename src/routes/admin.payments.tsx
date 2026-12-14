@@ -70,7 +70,11 @@ function Page() {
       {q.error && (
         <p role="alert" className="mt-6">
           Admin sign-in required.{" "}
-          <Link to="/auth" search={{ next: "/admin/payments" }} className="text-foreground underline">
+          <Link
+            to="/auth"
+            search={{ next: "/admin/payments" }}
+            className="text-foreground underline"
+          >
             Sign in
           </Link>
         </p>
@@ -105,7 +109,17 @@ function Page() {
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr>
-                      {["Date", "Type", "Item", "Amount", "Email", "Status"].map((v) => (
+                      {[
+                        "Date",
+                        "Type",
+                        "Item",
+                        "Amount",
+                        "Email",
+                        "Status",
+                        "Quantity",
+                        "Delivery",
+                        "Stripe",
+                      ].map((v) => (
                         <th key={v} className="border-b border-foreground/30 p-3">
                           {v}
                         </th>
@@ -127,6 +141,24 @@ function Page() {
                             {v}
                           </td>
                         ))}
+                        <td className="border-b border-foreground/15 p-3">
+                          {row.type === "merch" ? row.gryt_payment_orders?.quantity : ""}
+                        </td>
+                        <td className="border-b border-foreground/15 p-3">
+                          {row.type === "merch" ? row.gryt_payment_orders?.fulfillment : ""}
+                        </td>
+                        <td className="border-b border-foreground/15 p-3">
+                          {row.stripe_payment_intent_id && (
+                            <a
+                              className="underline focus-visible:outline-2 focus-visible:outline-blue"
+                              href={`https://dashboard.stripe.com/${environment === "sandbox" ? "test/" : ""}payments/${row.stripe_payment_intent_id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              View payment
+                            </a>
+                          )}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -185,12 +217,29 @@ function Page() {
                     <span>
                       {record.name} · {usd(record.amount_cents)} ·{" "}
                       {record.active ? "Active" : "Inactive"}
+                      {"sold" in record && (
+                        <span className="mt-2 block text-sm">
+                          Sold {record.sold} · Held {record.held} · Remaining{" "}
+                          {record.remaining ?? "Unlimited"}
+                        </span>
+                      )}
                     </span>
                     {tab !== "package" && (
                       <Button
                         variant="outline"
                         className="min-h-12 border-foreground/40"
-                        onClick={() => setEditing(record)}
+                        onClick={() =>
+                          setEditing(
+                            Object.fromEntries(
+                              Object.entries(record).filter(
+                                (entry): entry is [string, string | number | boolean] =>
+                                  typeof entry[1] === "string" ||
+                                  typeof entry[1] === "number" ||
+                                  typeof entry[1] === "boolean",
+                              ),
+                            ),
+                          )
+                        }
                       >
                         Edit
                       </Button>
@@ -248,6 +297,13 @@ function Page() {
                                 sku: String(fields.get("sku")),
                                 description: String(fields.get("description")),
                                 active: fields.get("active") === "on",
+                                shipping_cents: Math.round(Number(fields.get("shipping")) * 100),
+                                edition_size: String(fields.get("edition") || "")
+                                  ? Number(fields.get("edition"))
+                                  : null,
+                                units_for_sale: String(fields.get("units") || "")
+                                  ? Number(fields.get("units"))
+                                  : null,
                               },
                             },
                           })
@@ -383,6 +439,52 @@ function Page() {
                     </p>
                   </>
                 )}
+                {tab === "product" && (
+                  <>
+                    <label className="block">
+                      US shipping fee (USD)
+                      <input
+                        className={input}
+                        name="shipping"
+                        type="number"
+                        min="0"
+                        max="1000"
+                        step="0.01"
+                        defaultValue={Number(editing.shipping_cents || 0) / 100}
+                        required
+                      />
+                    </label>
+                    <label className="block">
+                      Edition size
+                      <input
+                        className={input}
+                        name="edition"
+                        type="number"
+                        min="1"
+                        defaultValue={
+                          editing.edition_size === undefined ? "" : Number(editing.edition_size)
+                        }
+                      />
+                    </label>
+                    <label className="block">
+                      Units for sale (blank means unlimited)
+                      <input
+                        className={input}
+                        name="units"
+                        type="number"
+                        min="0"
+                        max={
+                          editing.edition_size === undefined
+                            ? undefined
+                            : Number(editing.edition_size)
+                        }
+                        defaultValue={
+                          editing.units_for_sale === undefined ? "" : Number(editing.units_for_sale)
+                        }
+                      />
+                    </label>
+                  </>
+                )}
                 {tab !== "event" && (
                   <label className="block">
                     Description
@@ -412,7 +514,10 @@ function Page() {
             </>
           )}
           {message && (
-            <div role="status" className="mt-7 break-all border-l-4 border-blue p-4 text-foreground">
+            <div
+              role="status"
+              className="mt-7 break-all border-l-4 border-blue p-4 text-foreground"
+            >
               {message}
               {message.startsWith("http") && (
                 <Button

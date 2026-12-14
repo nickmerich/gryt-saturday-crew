@@ -63,3 +63,10 @@
 ## Music Tectonics event page
 - [x] /music-tectonics page, RSVP form, success state (announced to screen readers, focus moves to it), admin view + consent-only CSV
 - [x] Verify success state, details, calendar download and badge reminder on phone and desktop
+
+## Pittsburgh Cap
+- [ ] Phase 1 implemented: environment-scoped products, 75-unit reservations, $5 shipping, SKU photos and private editor. Sandbox shipping purchase paid; 18 payment + 13 Shopify + 3 browser tests pass. Open: last-unit concurrency, expired holds, authenticated editing and hosted webhook intent readback.
+- [ ] Phase 1 numbered checks: blocked pending the missing numbered test list from the owner.
+- [ ] Phase 2: product page, shop feature, homepage links/tile, thank-you and analytics, SEO; begin only after every Phase 1 check passes. Photo names supplied and found; numbered test list still absent.
+
+- [x] Photo clarification: IMG_1597.jpeg and IMG_1600.jpeg found; Phase 2 photo assignment deferred until the Phase 1 gate passes.

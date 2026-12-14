@@ -13,6 +13,8 @@ import {
 } from "@/lib/test-payment-rules";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isAdminEmail } from "@/lib/admin/allowlist";
+import { paymentProductMedia } from "@/lib/payment-product-media";
+import { SITE_ORIGIN } from "@/lib/site";
 
 function buildEnvironment() {
   return environmentFromToken(import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN);
@@ -53,6 +55,9 @@ export const getTestCatalog = createServerFn({ method: "GET" })
         sku: string;
         amount_cents: number;
         description: string;
+        shipping_cents: number;
+        edition_size: number | null;
+        remaining: number | null;
       }>;
       event: null | {
         id: string;
@@ -133,11 +138,13 @@ export const createTestCheckout = createServerFn({ method: "POST" })
         itemId: string | undefined,
         sku: string | undefined,
         returnPath = "/support";
+      let shippingCents = 0;
       const quantity = data.type === "ticket" || data.type === "merch" ? data.quantity : 1;
       if (data.type === "merch") {
         const row = await db
           .from("gryt_payment_products")
           .select("*")
+          .eq("environment", environment)
           .eq("id", data.itemId || "")
           .eq("active", true)
           .single();
@@ -146,6 +153,7 @@ export const createTestCheckout = createServerFn({ method: "POST" })
         cents = row.data.amount_cents;
         itemId = row.data.id;
         sku = row.data.sku;
+        shippingCents = row.data.shipping_cents;
         returnPath = "/shop/checkout";
       } else if (data.type === "ticket") {
         if (!data.name.trim()) throw new Error("Attendee name is required.");
@@ -197,6 +205,8 @@ export const createTestCheckout = createServerFn({ method: "POST" })
       orderId = reserved.data;
       const request = getRequest();
       const origin = new URL(request.url).origin;
+      // Stripe fetches images outside the local preview; always supply an HTTPS asset host.
+      const imageOrigin = origin.startsWith("https://") ? origin : SITE_ORIGIN;
       // Identity is optional. Never accept user IDs from checkout input.
       let userId: string | undefined;
       const authHeader = request.headers.get("Authorization");
@@ -252,7 +262,13 @@ export const createTestCheckout = createServerFn({ method: "POST" })
                       ? { product: supportProduct }
                       : {
                           product_data: {
-                            name: item,
+                            name: sku ? paymentProductMedia(sku)?.stripeName || item : item,
+                            ...(sku &&
+                              paymentProductMedia(sku) && {
+                                images: [
+                                  new URL(paymentProductMedia(sku)?.url || "", imageOrigin).href,
+                                ],
+                              }),
                             ...(data.type === "merch" && { tax_code: "txcd_20030000" }),
                           },
                         }),
@@ -278,7 +294,7 @@ export const createTestCheckout = createServerFn({ method: "POST" })
                   cents > 100000 && { statement_descriptor: "GRYT RUN CLUB" }),
               },
             }),
-        ...(data.type === "merch" && hatCheckoutOptions(data.fulfillment)),
+        ...(data.type === "merch" && hatCheckoutOptions(data.fulfillment, shippingCents)),
       });
       if (session.livemode !== (environment === "live") || !session.client_secret)
         throw new Error("Checkout was not created in the expected environment.");
@@ -385,14 +401,29 @@ export const readTestResult = createServerFn({ method: "POST" })
     }
   });
 
-const productSchema = z.object({
-  id: z.uuid().optional(),
-  name: z.string().min(1).max(120),
-  sku: z.string().min(1).max(80),
-  amount_cents: z.number().int().min(500).max(10000000),
-  description: z.string().max(2000),
-  active: z.boolean(),
-});
+const productSchema = z
+  .object({
+    id: z.uuid().optional(),
+    name: z.string().min(1).max(120),
+    sku: z.string().min(1).max(80),
+    amount_cents: z.number().int().min(500).max(10000000),
+    shipping_cents: z.number().int().min(0).max(100000).default(0),
+    edition_size: z.number().int().positive().nullable().default(null),
+    units_for_sale: z.number().int().min(0).nullable().default(null),
+    description: z.string().max(2000),
+    active: z.boolean(),
+  })
+  .refine(
+    (p) =>
+      p.edition_size === null || p.units_for_sale === null || p.units_for_sale <= p.edition_size,
+    "Units for sale cannot exceed the edition size.",
+  )
+  .refine(
+    (p) =>
+      p.sku !== "GRYT-PGH-CAP-01" ||
+      (p.edition_size === 75 && p.units_for_sale !== null && p.units_for_sale <= 75),
+    "The Pittsburgh Cap edition is limited to 75 units.",
+  );
 const eventSchema = z.object({
   id: z.uuid().optional(),
   slug: z
@@ -439,11 +470,11 @@ export const manageTestPayments = createServerFn({ method: "POST" })
       const [payments, products, events, packages, orders] = await Promise.all([
         db
           .from("payments")
-          .select("*")
+          .select("*,gryt_payment_orders(quantity,fulfillment)")
           .eq("environment", data.environment)
           .order("created_at", { ascending: false })
           .limit(500),
-        db.from("gryt_payment_products").select("*"),
+        db.from("gryt_payment_products").select("*").eq("environment", data.environment),
         db.from("gryt_ticket_events").select("*").eq("environment", data.environment),
         db
           .from("gryt_partner_packages")
@@ -451,18 +482,42 @@ export const manageTestPayments = createServerFn({ method: "POST" })
           .eq("environment", data.environment),
         db
           .from("gryt_payment_orders")
-          .select("id,item,email,monthly,status,stripe_subscription_id")
-          .eq("environment", data.environment)
-          .eq("monthly", true),
+          .select(
+            "id,item_id,type,quantity,expires_at,item,email,monthly,status,stripe_subscription_id",
+          )
+          .eq("environment", data.environment),
       ]);
       if ([payments, products, events, packages, orders].some((r) => r.error))
         throw new Error("Payment desk could not load.");
       return {
         payments: payments.data || [],
-        products: products.data || [],
+        products: (products.data || []).map((product) => {
+          const productOrders = (orders.data || []).filter(
+            (order) => order.type === "merch" && order.item_id === product.id,
+          );
+          const sold = productOrders
+            .filter((order) => order.status === "paid")
+            .reduce((sum, order) => sum + order.quantity, 0);
+          const held = productOrders
+            .filter(
+              (order) =>
+                order.status === "pending" ||
+                (order.status === "reserved" && Date.parse(order.expires_at) > Date.now()),
+            )
+            .reduce((sum, order) => sum + order.quantity, 0);
+          return {
+            ...product,
+            sold,
+            held,
+            remaining:
+              product.units_for_sale === null
+                ? null
+                : Math.max(0, product.units_for_sale - sold - held),
+          };
+        }),
         events: events.data || [],
         packages: packages.data || [],
-        orders: orders.data || [],
+        orders: (orders.data || []).filter((order) => order.monthly),
         link: "",
       };
     }
@@ -511,8 +566,14 @@ export const manageTestPayments = createServerFn({ method: "POST" })
     if (data.action === "product") {
       const { id, ...fields } = data.record;
       result = id
-        ? await db.from("gryt_payment_products").update(fields).eq("id", id)
-        : await db.from("gryt_payment_products").insert(fields);
+        ? await db
+            .from("gryt_payment_products")
+            .update(fields)
+            .eq("id", id)
+            .eq("environment", data.environment)
+        : await db
+            .from("gryt_payment_products")
+            .insert({ ...fields, environment: data.environment });
     } else {
       const { id, ...fields } = data.record;
       result = id

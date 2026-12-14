@@ -36,7 +36,9 @@ export const checkoutInput = z
 export function partnerMethods(cents: number): Array<"card" | "us_bank_account"> {
   return cents > 100000 ? ["card", "us_bank_account"] : ["card"];
 }
-export function hatCheckoutOptions(fulfillment: "shipping" | "pickup") {
+export function hatCheckoutOptions(fulfillment: "shipping" | "pickup", shippingCents = 0) {
+  if (!Number.isSafeInteger(shippingCents) || shippingCents < 0)
+    throw new Error("Invalid shipping fee.");
   return {
     automatic_tax: { enabled: true },
     billing_address_collection: "required" as const,
@@ -49,9 +51,9 @@ export function hatCheckoutOptions(fulfillment: "shipping" | "pickup") {
       shipping_options: [
         {
           shipping_rate_data: {
-            display_name: "Free US shipping",
+            display_name: shippingCents === 0 ? "Free US shipping" : "US shipping",
             type: "fixed_amount" as const,
-            fixed_amount: { amount: 0, currency: "usd" },
+            fixed_amount: { amount: shippingCents, currency: "usd" },
           },
         },
       ],

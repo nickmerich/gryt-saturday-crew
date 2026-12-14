@@ -75,6 +75,19 @@ describe("Separate payment rules", () => {
     expect(options.shipping_address_collection).toBeUndefined();
     expect(options.shipping_options).toBeUndefined();
   });
+  it("charges Pittsburgh Cap US shipping $5 once per order", () => {
+    const options = hatCheckoutOptions("shipping", 500);
+    expect(options.shipping_options).toHaveLength(1);
+    expect(options.shipping_options?.[0]?.shipping_rate_data.fixed_amount.amount).toBe(500);
+    expect(options.shipping_options?.[0]?.shipping_rate_data.display_name).toBe("US shipping");
+  });
+  it("does not charge Pittsburgh Cap shipping for Saturday pickup", () => {
+    expect(hatCheckoutOptions("pickup", 500).shipping_options).toBeUndefined();
+  });
+  it("rejects invalid shipping fees", () => {
+    expect(() => hatCheckoutOptions("shipping", -1)).toThrow("Invalid shipping fee.");
+    expect(() => hatCheckoutOptions("shipping", 0.5)).toThrow("Invalid shipping fee.");
+  });
   it("calculates applicable hat tax for both delivery choices", () => {
     expect(hatCheckoutOptions("pickup").automatic_tax.enabled).toBe(true);
     expect(hatCheckoutOptions("shipping").automatic_tax.enabled).toBe(true);

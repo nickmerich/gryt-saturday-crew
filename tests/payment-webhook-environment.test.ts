@@ -61,6 +61,7 @@ describe("Payment webhook environment isolation", () => {
             amount_total: 1000,
             currency: "usd",
             payment_status: "paid",
+            payment_intent: "pi_live_example",
           },
         },
       } as unknown as Stripe.Event,
@@ -68,5 +69,6 @@ describe("Payment webhook environment isolation", () => {
     );
     expect(state.filters).toContainEqual(["environment", "live"]);
     expect(state.receipts[0]).toMatchObject({ environment: "live", status: "paid", amount: 1000 });
+    expect(state.receipts[0]?.["stripe_payment_intent_id"]).toBe("pi_live_example");
   });
 });
