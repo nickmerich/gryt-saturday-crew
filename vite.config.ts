@@ -11,6 +11,9 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 // Load all env vars (no prefix) into process.env so server routes can read
 // non-VITE_ secrets like SUPABASE_SERVICE_ROLE_KEY.
+// The managed mode-specific files, not an inherited development process token,
+// are authoritative for this public Stripe key in both browser and server builds.
+delete process.env["VITE_PAYMENTS_CLIENT_TOKEN"];
 const serverEnv = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
 // Vite selects public tokens using its actual build mode. Copying development
 // VITE_* values into process.env here overrides .env.production during publish.
