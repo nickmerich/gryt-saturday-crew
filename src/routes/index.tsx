@@ -3999,6 +3999,11 @@ function Landing() {
       <PartnersStrip />
       <FeaturedEvent />
       <RSVP />
+      <div className="px-6 py-12 sm:px-12 sm:py-16 lg:px-24">
+        <div className="mx-auto max-w-[1180px]">
+          <PittsburghCapFeature homepage />
+        </div>
+      </div>
       <LastRunStrip />
       <RunnerHighlights />
       <SaturdayWeather />
@@ -4006,7 +4011,6 @@ function Landing() {
       <LearnDoorway />
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
-        <div className="mx-auto mb-8 max-w-[1180px]"><PittsburghCapFeature compact /></div>
         <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-4">
           <Link to="/about" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Meet Laura & Nick →</Link>
           <Link to="/faq" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run questions →</Link>
