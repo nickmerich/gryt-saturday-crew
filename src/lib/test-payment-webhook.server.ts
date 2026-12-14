@@ -40,6 +40,21 @@ export async function recordTestPayment(event: Stripe.Event, environment: "sandb
         .eq("id", id)
         .eq("environment", environment);
       if (saved.error) throw new Error("Payment status was not saved.");
+      if (status === "paid") {
+        const { isPittsburghHatOrder, notifyHatSale } = await import("@/lib/hat-sale-notify.server");
+        if (isPittsburghHatOrder(order)) {
+          await notifyHatSale({
+            orderId: id,
+            item: order.item,
+            quantity: order.quantity ?? 1,
+            amountCents: session.amount_total ?? order.amount_cents,
+            buyerEmail: session.customer_details?.email || order.email,
+            buyerName: session.customer_details?.name || order.attendee_name,
+            fulfillment: order.fulfillment,
+            test: environment !== "live",
+          });
+        }
+      }
     }
     if (event.type !== "checkout.session.expired") {
       const payment = await db.from("payments").upsert(
