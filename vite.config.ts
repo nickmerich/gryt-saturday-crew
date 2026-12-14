@@ -12,7 +12,12 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 // Load all env vars (no prefix) into process.env so server routes can read
 // non-VITE_ secrets like SUPABASE_SERVICE_ROLE_KEY.
 const serverEnv = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
-Object.assign(process.env, serverEnv);
+// Vite selects public tokens using its actual build mode. Copying development
+// VITE_* values into process.env here overrides .env.production during publish.
+Object.assign(
+  process.env,
+  Object.fromEntries(Object.entries(serverEnv).filter(([key]) => !key.startsWith("VITE_"))),
+);
 
 export default defineConfig({
   tanstackStart: {

@@ -29,3 +29,4 @@
 - Merch products use environment-scoped atomic database reservations and per-product shipping fees; SKU-keyed imported media supplies checkout photos so sandbox stock and product artwork cannot leak across products or live inventory.
 - Product pages use the existing environment-scoped catalog and checkout; SKU/quantity/fulfillment search values are convenience inputs only, with all prices and inventory enforced server-side.
 - Product analytics carry item arrays without contact information; confirmed purchase events are deduplicated by session ID without storing order data in browser storage.
+- Vite config may load server-only variables into process.env, never VITE_* values; Vite's actual build mode must select managed sandbox/live client tokens without development overrides.

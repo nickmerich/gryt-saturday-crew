@@ -39,3 +39,4 @@ The brief references numbered tests 1–12 but none of the three uploaded text f
 - Shopify outage regression passed at 375/1440. The original Founding Member Cap Stripe purchase link remains; empty Shopify cart and outage box stay hidden.
 - Mobile sticky purchase bar and original paid sandbox order confirmation ($35) passed. No additional paid test transaction.
 - 22 stock/payment/webhook tests and 13 Shopify tests passed; changed-file ESLint has no errors. Last-unit concurrency and authenticated admin editing remain outside this turn's browser verification.
+- The first publish served the page but incorrectly used sandbox inventory. Found Vite config copying development VITE_* tokens into process.env before production mode selection. Excluded public VITE_* values from that server-only copy; explicit Vite development/production configuration checks now pass (sandbox/live respectively). Re-publishing is required.

@@ -78,3 +78,5 @@
 - [x] Verify mobile/desktop and regression tests.
 - [ ] Verify live checkout opening without paying after publishing.
 - [ ] Publish after passing checks, as approved December 14, then verify the public product page.
+
+- [ ] Correct the published build selecting sandbox Stripe, re-publish, and verify live checkout on the custom domain.
