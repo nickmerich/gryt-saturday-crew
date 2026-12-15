@@ -326,3 +326,15 @@ body.photos-color .photo-hover:hover {
     .faq-item[open]::details-content { block-size: auto; }
   }
 }
+
+/* Dark bands (hero, RSVP): the default near-black focus ring would vanish. */
+.on-dark :focus-visible { outline-color: var(--blue); }
+
+/* Scroll-in for homepage blocks. Classes are added by useScrollReveal only
+   after the page is interactive, so content is never hidden without scripts. */
+.reveal-init {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity 480ms ease-out, translate 480ms ease-out;
+}
+.reveal-init.reveal-in { opacity: 1; translate: 0 0; }

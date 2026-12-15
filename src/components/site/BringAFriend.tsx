@@ -53,14 +53,14 @@ export function BringAFriend({ dateLabel }: { dateLabel?: string }) {
         <button
           type="button"
           onClick={share}
-          className="text-[12px] font-bold tracking-[0.1em] uppercase py-3 bg-blue text-ink hover:bg-blue hover:text-ink transition-colors"
+          className="min-h-12 text-[12px] font-bold tracking-[0.1em] uppercase py-3 bg-blue text-ink hover:bg-blue hover:text-ink transition-colors"
         >
           Send invite
         </button>
         <a
           href={`sms:?&body=${encodeURIComponent(message)}`}
           onClick={() => track("friend_invite_click", { method: "sms" })}
-          className="text-[12px] font-bold tracking-[0.1em] uppercase py-3 border-[1.5px] border-ink text-ink text-center hover:bg-background hover:text-foreground transition-colors"
+          className="flex min-h-12 items-center justify-center text-[12px] font-bold tracking-[0.1em] uppercase py-3 border-[1.5px] border-ink text-ink text-center hover:bg-background hover:text-foreground transition-colors"
         >
           Text it
         </a>
@@ -68,7 +68,7 @@ export function BringAFriend({ dateLabel }: { dateLabel?: string }) {
       <button
         type="button"
         onClick={copy}
-        className="mt-2 w-full text-[12px] font-semibold text-ink/75 underline underline-offset-4"
+        className="mt-2 min-h-11 w-full text-[13px] font-semibold text-ink/75 underline underline-offset-4"
         aria-live="polite"
       >
         {copied ? "Copied. Paste it anywhere." : "Copy message"}

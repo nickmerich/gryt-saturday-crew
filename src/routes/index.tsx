@@ -37,7 +37,6 @@ import {
   nextSaturdayIcsFilename,
   SKIPPED_RUN_DATES,
   upcomingRunSaturday,
-  upcomingRunLabel,
   getOccurrence,
   upcomingOccurrences,
 
@@ -60,6 +59,7 @@ import { BringAFriend } from "@/components/site/BringAFriend";
 import { LastRunStrip } from "@/components/site/LastRunStrip";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
+import { FirstSaturday, Reveal, SocialProofBar, StickyRsvpBar, useScrollReveal } from "@/components/site/HomeSections";
 
 const heroImgAsset = photo1;
 // Crew photo from the latest Saturday run. The upload is a 1 MB JPEG, so the page
@@ -67,7 +67,7 @@ const heroImgAsset = photo1;
 const heroImg = heroPhoto1536;
 const HERO_SRCSET = `${heroPhoto640} 640w, ${heroPhoto768} 768w, ${heroPhoto1100} 1100w, ${heroPhoto1536} 1536w`;
 // The photo column is 613 px wide on desktop; below that it spans the viewport minus the section padding.
-const HERO_SIZES = "(min-width: 1024px) 613px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)";
+const HERO_SIZES = "100vw";
 const circleImg = photo6.url;
 const foundersImg = nickLauraImg;
 
@@ -307,9 +307,7 @@ function RunCountdown({ className = "" }: { className?: string }) {
 
   // Reserve height on SSR/first paint to avoid layout shift.
   if (ms === null) {
-    return (
-      <div className={className} aria-hidden="true" style={{ minHeight: 92 }} />
-    );
+    return <div className={className} aria-hidden="true" style={{ minHeight: 148 }} />;
   }
 
   const live = ms === 0;
@@ -319,31 +317,27 @@ function RunCountdown({ className = "" }: { className?: string }) {
   const minutes = Math.floor((totalSec % 3600) / 60);
   const seconds = totalSec % 60;
   const pad = (n: number) => n.toString().padStart(2, "0");
-
-  const label = live
-    ? "We're running right now"
-    : `UNTIL ${upcomingRunLabel(new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }))).toUpperCase()}`;
+  const dateLabel = new Date(canonicalOccurrence().startUtc).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    timeZone: "America/New_York",
+  });
 
   return (
-    <div
-      className={`border border-foreground/15 bg-foreground/[0.03] px-5 py-4 ${className}`}
-      role="timer"
-      aria-live="off"
-      aria-label={
-        live
-          ? "The Saturday run is happening now"
-          : `Countdown to next Saturday 7 AM: ${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`
-      }
-    >
-      <div className="eyebrow eyebrow-blue mb-2">{label}</div>
+    <div className={`border border-paper/25 bg-ink/60 px-4 py-4 sm:px-5 ${className}`} style={{ minHeight: 148 }}>
+      <div className="eyebrow mb-1.5 text-blue">{live ? "We're running right now" : "Next run"}</div>
+      <p className="text-[17px] font-semibold leading-snug text-paper">{dateLabel} · 7:00 AM</p>
+      <p className="mt-0.5 text-[15px] leading-snug text-paper/85">212 Valley Brook Road, McMurray</p>
       {live ? (
-        <div className="display-condensed text-foreground text-[clamp(28px,5vw,44px)] leading-none tracking-[0.01em]">
-          Live now · trailhead
-        </div>
+        <div className="display-condensed mt-3 text-[32px] leading-none text-paper">Live now · trailhead</div>
       ) : (
         <div
-          className="flex items-end gap-4 sm:gap-6 tabular-nums text-foreground"
+          className="mt-3 flex items-end gap-5 tabular-nums text-paper sm:gap-7"
           style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
+          role="timer"
+          aria-live="off"
+          aria-label={`Countdown to the next run: ${days} days, ${hours} hours, ${minutes} minutes`}
         >
           {[
             [days, "DAYS"],
@@ -352,12 +346,8 @@ function RunCountdown({ className = "" }: { className?: string }) {
             [seconds, "SEC"],
           ].map(([n, u]) => (
             <div key={u as string} className="flex flex-col items-start">
-              <span className="text-[clamp(28px,5vw,44px)] leading-none font-bold">
-                {pad(n as number)}
-              </span>
-              <span className="text-[10px] tracking-[0.18em] text-foreground/70 mt-1">
-                {u}
-              </span>
+              <span className="text-[clamp(28px,8vw,40px)] font-bold leading-none">{pad(n as number)}</span>
+              <span className="mt-1 text-[11px] tracking-[0.18em] text-paper/80">{u}</span>
             </div>
           ))}
         </div>
@@ -444,7 +434,7 @@ function Nav() {
         <div className="flex items-center gap-2">
           <a
             href="#join"
-            className="bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
+            className="hidden md:inline-flex bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
@@ -485,30 +475,43 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="bg-background text-foreground px-6 pt-10 pb-14 sm:px-12 md:pt-16 md:pb-20 lg:px-24">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
-        <div className="min-w-0">
-          {Date.now() < Date.UTC(2026, 10, 20, 2) ? (
-            <div className="mb-6 border-2 border-foreground bg-blue/20 px-4 py-3 text-[15px] leading-[1.5] text-foreground">
-              <span className="eyebrow block mb-1">This week only · No Saturday run</span>
-              <strong>Thursday, Nov 19 · 6:00 PM · Fleet Feet South Hills.</strong> 3-mile run, all paces. First 20 runners get $10 off from GRYT, plus 15% off from Fleet Feet. Saturday runs return Nov 28.
-            </div>
-          ) : null}
-          <p className="eyebrow text-foreground mb-5">McMurray · Saturdays · 7 AM</p>
-          <h1 className="display-condensed text-[72px] leading-[0.92] sm:text-[104px] lg:text-[120px]">GRYT Run Club</h1>
-          <p className="display-condensed mt-4 text-[28px] leading-[1.05] md:text-[40px]"><span className="hl">Do hard things together.</span></p>
-          <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-foreground/85">Free Saturday miles on the Montour / Peters Trail. Walk, jog, or run. Come as you are.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a href="#join" className="btn-primary">RSVP This Saturday →</a>
-            <a href="#first" className="text-sm font-medium text-foreground underline underline-offset-4 decoration-blue decoration-2 hover:text-foreground/70">First time?</a>
-          </div>
-          <p className="mt-6 text-sm text-foreground/75">Next: {nextSaturdayLabelLong()}</p>
+    <section id="top" className="on-dark relative isolate flex min-h-[calc(100svh-68px)] items-end overflow-hidden bg-ink text-paper">
+      <img
+        src={heroImg}
+        srcSet={HERO_SRCSET}
+        sizes={HERO_SIZES}
+        width={1536}
+        height={1152}
+        alt="GRYT runners gathered for a group photo on the autumn trail after a Saturday run"
+        className="absolute inset-x-0 top-0 -z-10 h-[60%] w-full object-cover object-bottom md:h-full md:object-[50%_70%]"
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-40% via-ink/65 via-60% to-ink/15 md:from-0% md:via-ink/75 md:via-50% md:to-ink/30" />
+      <div className="w-full px-5 pb-10 pt-24 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
+        <p className="eyebrow mb-4 text-paper">GRYT Run Club · Saturdays · 7 AM</p>
+        <h1 className="display-condensed text-[clamp(64px,19vw,136px)] text-paper">
+          Do hard things <span className="text-blue md:block">together.</span>
+        </h1>
+        <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-paper md:text-[20px]">
+          Free Saturday group run in Pittsburgh's South Hills. All paces welcome.
+        </p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <a
+            href="#join"
+            className="inline-flex min-h-14 items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px"
+          >
+            RSVP for Saturday
+          </a>
+          <a
+            href="#first"
+            className="inline-flex min-h-12 items-center justify-center border-2 border-paper/80 px-6 font-condensed text-lg font-bold uppercase tracking-[0.04em] text-paper transition-colors hover:border-blue hover:text-blue active:translate-y-px"
+          >
+            First time? Start here
+          </a>
         </div>
-        <figure className="relative min-w-0">
-          <div aria-hidden="true" className="absolute -right-3 -bottom-3 h-full w-full bg-blue" />
-          <img src={heroImg} srcSet={HERO_SRCSET} sizes={HERO_SIZES} width={1536} height={1152} alt="GRYT runners gathered for a group photo on the autumn trail after a Saturday run" className="relative block aspect-[2/1] w-full object-cover object-bottom" fetchPriority="high" decoding="async" />
-        </figure>
-      </div>
+        <RunCountdown className="mt-7 max-w-[520px]" />
+      </div></div>
     </section>
   );
 }
@@ -814,89 +817,42 @@ function RSVP() {
   return (
     <section
       id="join"
-      className="relative overflow-hidden bg-background text-foreground py-14 md:py-20 px-6 sm:px-12 lg:px-24 border-b border-foreground/10"
+      className="on-dark relative overflow-hidden bg-ink text-paper py-16 md:py-24 px-5 sm:px-12 lg:px-24 scroll-mt-[68px]"
     >
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(137,207,240,0.12) 1.5px, transparent 2px)",
+            "radial-gradient(rgba(137,207,240,0.22) 1.5px, transparent 2px)",
           backgroundSize: "12px 12px",
           maskImage: "radial-gradient(ellipse at 85% 10%, #000, transparent 60%)",
           WebkitMaskImage: "radial-gradient(ellipse at 85% 10%, #000, transparent 60%)",
         }}
       />
-      <div className="relative max-w-[1080px] mx-auto flex flex-wrap gap-10 lg:gap-16 items-start">
-        <div className="flex-1 min-w-[300px] basis-[380px]">
-          <div className="eyebrow eyebrow-blue mb-4">Save your spot</div>
+      <div className="relative mx-auto grid max-w-[1080px] items-start gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
+        <div className="min-w-0">
+          <div className="eyebrow text-blue mb-4">Save your spot</div>
           {skippedThisWeek() ? (
-            <div className="mb-5 border border-brand/60 bg-brand/10 px-4 py-3 text-[15px] leading-[1.5] text-foreground">
-              <span className="eyebrow eyebrow-blue block mb-1">Run cancelled</span>
+            <div className="mb-5 border border-brand/60 bg-brand/10 px-4 py-3 text-[15px] leading-[1.5] text-paper">
+              <span className="eyebrow text-blue block mb-1">Run cancelled</span>
               {skippedThisWeek()!.note ?? "This Saturday's run is off."} Next run:{" "}
               {new Date(canonicalOccurrence().localDate + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" })}, 7:00 AM.
             </div>
           ) : null}
 
-          <h2 className="display-condensed text-foreground text-[clamp(38px,5vw,68px)] mb-5">
+          <h2 className="display-condensed text-paper text-[clamp(52px,14vw,84px)] mb-5">
             RSVP for this Saturday.
           </h2>
-          <p className="text-[17px] leading-[1.6] text-foreground/80 max-w-[440px] mb-6">
+          <p className="text-[17px] leading-[1.6] text-paper/80 max-w-[440px]">
             Tell us you're coming and we'll send one nudge Friday and a wave Saturday morning.
             That's it. No spam, no funnel — just a standing invite to the trailhead.
           </p>
-          <RunCountdown className="mb-6 max-w-[440px]" />
-          <div id="details" className="scroll-mt-24 border-t-2 border-foreground/70 max-w-[440px]">
-            {([
-              ["When", <>Every Saturday · 7:00 AM<span className="block text-[13px] font-normal text-foreground/75 mt-0.5">Next: Saturday, {new Date(canonicalOccurrence().startUtc).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}</span></>],
-              ["Where", <>212 Valley Brook Road, McMurray · <a href="https://www.google.com/maps/dir/?api=1&destination=212%20Valley%20Brook%20Road%2C%20McMurray%2C%20PA" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">Get directions</a></>],
-              ["Route", "Montour / Peters Trail · Peters Township & Upper St. Clair"],
-              ["Distance", "About 4 miles · out and back"],
-              ["Pace", "Walk, jog, run · all welcome"],
-              ["Cost", "Free, always"],
-              ["After", "Coffee, water, sometimes fruit in the lot"],
-              ["First?", "Most people come alone. Show up 10 min early."],
-            ] as [string, ReactNode][]).map(([k, v], i, arr) => (
-              <div
-                key={k}
-                className={`flex justify-between gap-5 py-3.5 ${
-                  i !== arr.length - 1 ? "border-b border-foreground/15" : ""
-                }`}
-              >
-                <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-foreground/80 shrink-0 basis-[78px] pt-1">
-                  {k}
-                </span>
-                <span className="text-[15px] md:text-[16px] font-semibold text-right text-foreground/90">
-                  {v}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 max-w-[440px]">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.16em] uppercase text-foreground/80">Add to calendar</p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={nextSaturdayIcsDataUrl()}
-                download={nextSaturdayIcsFilename()}
-                className="inline-flex items-center border border-foreground px-4 py-2.5 text-[15px] font-semibold text-foreground transition-colors hover:border-blue"
-              >
-                Apple or Outlook
-              </a>
-              <a
-                href={SAT_CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center border border-foreground px-4 py-2.5 text-[15px] font-semibold text-foreground transition-colors hover:border-blue"
-              >
-                Google Calendar
-              </a>
-            </div>
-          </div>
         </div>
 
-        <div className="flex-1 min-w-[300px] basis-[360px] bg-blue-tint border border-foreground/15 text-ink p-7 md:p-9">
+        <div className="min-w-0 scroll-mt-24 bg-paper text-ink p-5 sm:p-7 md:p-9 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
           {!submitted ? (
             <div>
-              <div className="display-condensed text-ink text-[26px] mb-5">
+              <div className="display-condensed text-ink text-[32px] mb-5">
                 I'm in this week
               </div>
               <label className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-2">
@@ -904,7 +860,7 @@ function RSVP() {
               </label>
               <div className="flex flex-col gap-2 mb-4">
                 <div className="flex items-center gap-3 border-[1.5px] border-ink bg-white px-3.5 py-3">
-                  <span className="w-4 h-4 flex items-center justify-center bg-background text-foreground text-[10px]">✓</span>
+                  <span className="w-5 h-5 flex items-center justify-center bg-ink text-paper text-[11px]">✓</span>
                   <span className="text-sm font-semibold text-ink">Saturday · GRYT Run</span>
                   <span className="text-xs text-ink/55 ml-auto">7:00 AM</span>
                 </div>
@@ -933,7 +889,7 @@ function RSVP() {
                     value={f.value}
                     onChange={(e) => f.set(e.target.value)}
                     placeholder={f.placeholder}
-                    className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] px-3.5 py-3 mb-4 outline-none focus:border-ink"
+                    className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-4 outline-none focus:border-ink"
                   />
                 </div>
               ))}
@@ -947,7 +903,7 @@ function RSVP() {
                     type="button"
                     onClick={() => setPartySize(n)}
                     aria-pressed={partySize === n}
-                    className={`flex-1 border-[1.5px] py-3 text-sm font-bold transition-colors ${
+                    className={`flex-1 min-h-12 border-[1.5px] py-3 text-base font-bold transition-colors ${
                       partySize === n
                         ? "border-ink bg-blue text-ink"
                         : "border-[#cfcabe] bg-white text-ink hover:border-ink"
@@ -961,7 +917,7 @@ function RSVP() {
                 type="button"
                 onClick={() => setFirstTimer((v) => !v)}
                 aria-pressed={firstTimer}
-                className={`w-full flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
+                className={`w-full min-h-12 flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
                   firstTimer ? "border-ink bg-white" : "border-[#cfcabe] bg-white hover:border-ink"
                 }`}
               >
@@ -988,7 +944,7 @@ function RSVP() {
                 autoComplete="off"
                 placeholder="Song and artist, like Dreams - Fleetwood Mac"
                 aria-describedby="rsvp-song-help"
-                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] px-3.5 py-3 mb-1.5 outline-none focus:border-ink"
+                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-1.5 outline-none focus:border-ink"
               />
               <p id="rsvp-song-help" className="text-xs leading-[1.5] text-ink/60 mb-3">
                 It goes on this week's GRYT Run #{canonicalOccurrence().runNumber} playlist.
@@ -998,7 +954,7 @@ function RSVP() {
                   type="button"
                   onClick={() => setSongCreditOk((v) => !v)}
                   aria-pressed={songCreditOk}
-                  className={`w-full flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
+                  className={`w-full min-h-12 flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
                     songCreditOk ? "border-ink bg-white" : "border-[#cfcabe] bg-white hover:border-ink"
                   }`}
                 >
@@ -1023,7 +979,7 @@ function RSVP() {
                 id="rsvp-source"
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] px-3.5 py-3 mb-4 outline-none focus:border-ink"
+                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-4 outline-none focus:border-ink"
               >
                 <option value="">Pick one</option>
                 <option value="Friend">A friend</option>
@@ -1043,7 +999,7 @@ function RSVP() {
               <button
                 onClick={submit}
                 disabled={submitting}
-                className="w-full text-sm font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 {submitting ? "Sending…" : "Lock it in →"}
@@ -1085,6 +1041,55 @@ function RSVP() {
             />
           )}
 
+        </div>
+
+        <div className="min-w-0">
+          <div id="details" className="scroll-mt-24 border-t-2 border-paper/70 max-w-[440px]">
+            {([
+              ["When", <>Every Saturday · 7:00 AM<span className="block text-[13px] font-normal text-paper/75 mt-0.5">Next: Saturday, {new Date(canonicalOccurrence().startUtc).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}</span></>],
+              ["Where", <>212 Valley Brook Road, McMurray · <a href="https://www.google.com/maps/dir/?api=1&destination=212%20Valley%20Brook%20Road%2C%20McMurray%2C%20PA" target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">Get directions</a></>],
+              ["Route", "Montour / Peters Trail · Peters Township & Upper St. Clair"],
+              ["Distance", "About 4 miles · out and back"],
+              ["Pace", "Walk, jog, run · all welcome"],
+              ["Cost", "Free, always"],
+              ["After", "Coffee, water, sometimes fruit in the lot"],
+              ["First?", "Most people come alone. Show up 10 min early."],
+            ] as [string, ReactNode][]).map(([k, v], i, arr) => (
+              <div
+                key={k}
+                className={`flex justify-between gap-5 py-3.5 ${
+                  i !== arr.length - 1 ? "border-b border-paper/15" : ""
+                }`}
+              >
+                <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-paper/80 shrink-0 basis-[78px] pt-1">
+                  {k}
+                </span>
+                <span className="text-[15px] md:text-[16px] font-semibold text-right text-paper/90">
+                  {v}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 max-w-[440px]">
+            <p className="mb-2 text-[11px] font-bold tracking-[0.16em] uppercase text-paper/80">Add to calendar</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={nextSaturdayIcsDataUrl()}
+                download={nextSaturdayIcsFilename()}
+                className="inline-flex items-center border border-paper min-h-12 px-4 py-2.5 text-[15px] font-semibold text-paper transition-colors hover:border-blue"
+              >
+                Apple or Outlook
+              </a>
+              <a
+                href={SAT_CAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center border border-paper min-h-12 px-4 py-2.5 text-[15px] font-semibold text-paper transition-colors hover:border-blue"
+              >
+                Google Calendar
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1199,7 +1204,7 @@ function RSVPConfirmation({
               href={DAY_CAL[d]}
               target="_blank"
               rel="noopener"
-              className="flex items-center justify-between gap-3 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-background hover:text-foreground transition-colors"
+              className="flex items-center justify-between gap-3 min-h-12 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-background hover:text-foreground transition-colors"
             >
               <span>Add {DAY_LABEL[d]}</span>
               <span className="text-xs tracking-[0.1em] uppercase opacity-70">7:00 AM</span>
@@ -1208,7 +1213,7 @@ function RSVPConfirmation({
           <a
             href={nextSaturdayIcsDataUrl()}
             download={nextSaturdayIcsFilename()}
-            className="flex items-center justify-between gap-3 border border-[#d8d4cb] px-3.5 py-2.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
+            className="flex items-center justify-between gap-3 min-h-12 border border-[#d8d4cb] px-3.5 py-2.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
           >
             <span>Download .ics (Apple, Outlook)</span>
             <span className="text-xs tracking-[0.1em] uppercase opacity-70">One run</span>
@@ -1252,7 +1257,7 @@ function RSVPConfirmation({
       </a>
       <button
         onClick={onReset}
-        className="mt-4 w-full bg-transparent text-xs font-semibold text-ink/55 underline"
+        className="mt-4 min-h-12 w-full bg-transparent text-sm font-semibold text-ink/70 underline"
       >
         RSVP someone else
       </button>
@@ -1408,7 +1413,7 @@ function RunnerHighlights() {
     { name: "Nick Merich", label: "Consistency pays off", headline: "64 minutes faster. One season together.", detail: "Nick went from 5:18:15 at Pittsburgh to 4:13:33 at Columbus in 23 weeks. His story is about coming back to running and no longer training alone.", stat: "23 weeks", statLabel: "Pittsburgh to Columbus", anchor: "sixty-four" },
   ];
   return (
-    <section id="first" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-6 py-12 sm:px-12 md:py-16 lg:px-24">
+    <section id="gryt-100" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-6 py-12 sm:px-12 md:py-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
         <p className="eyebrow text-foreground mb-4">Runner highlights</p>
         <h2 id="runner-highlights-title" className="display-condensed text-6xl leading-none tracking-normal md:text-8xl">GRYT 100</h2>
@@ -2658,107 +2663,60 @@ function RecommendationsBar() {
 }
 
 function Footer() {
+  const linkCls = "inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline-offset-4 hover:underline";
+  const headCls = "eyebrow mb-2 text-foreground";
   return (
-    <footer className="bg-background text-foreground py-14 md:py-20 px-6 sm:px-12 lg:px-24">
-      <div className="max-w-[1180px] mx-auto">
-        <div className="flex justify-between gap-10 flex-wrap items-start pb-12 border-b border-foreground/15">
-          <div>
-            <MissionStamp size="md" align="left" className="text-foreground" />
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
-              <a
-                href={STRAVA_CLUB}
-                target="_blank"
-                rel="noopener"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Strava
-              </a>
-              <a
-                href={STRAVA_CLUB}
-                target="_blank"
-                rel="noopener"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Group Message
-              </a>
-              <a
-                href="https://www.instagram.com/grytrunclub/"
-                target="_blank"
-                rel="noopener"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Instagram
-              </a>
-              <Link
-                to="/privacy"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Privacy
-              </Link>
-              <Link to="/partners" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Partners</Link>
-              <Link to="/shop" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Shop</Link>
-              <Link to="/review" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Leave a review</Link>
-              <Link
-                to="/terms"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Terms
-              </Link>
-              <a
-                href="/terms#sms"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Text terms
-              </a>
-              <a
-                href="/faq"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                FAQ
-              </a>
-              <a
-                href={insuranceAsset.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
-              >
-                Proof of Insurance
-              </a>
-            </div>
-          </div>
-
-          <div className="flex-1 min-w-[260px] basis-[320px]">
-            <div className="flex items-center gap-2.5 mb-4">
-              <GrytBrand size="footer" />
-            </div>
-            <p className="text-sm leading-[1.6] text-foreground/70 max-w-[340px]">
+    <footer className="border-t-4 border-blue bg-background px-5 pb-28 pt-14 text-foreground sm:px-12 md:pb-16 md:pt-20 lg:px-24">
+      <div className="mx-auto max-w-[1180px]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:gap-8">
+          <div className="col-span-2 min-w-0 md:col-span-1">
+            <GrytBrand size="footer" />
+            <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
+            <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
               Pittsburgh, PA · Saturdays · 7 AM · Montour / Peters Trail.
             </p>
-            <p className="text-sm leading-[1.6] text-foreground/70 max-w-[340px] mt-3">
+            <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
               Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.
             </p>
+            <a href="#join" className="btn-primary mt-6 min-h-12">RSVP for Saturday</a>
           </div>
+          <nav aria-label="Follow GRYT" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>Follow</h2>
+            <a href="https://www.instagram.com/grytrunclub/" target="_blank" rel="noopener" className={linkCls}>Instagram</a>
+            <a href={STRAVA_CLUB} target="_blank" rel="noopener" className={linkCls}>Strava</a>
+            <a href={STRAVA_CLUB} target="_blank" rel="noopener" className={linkCls}>Group Message</a>
+            <Link to="/review" className={linkCls}>Leave a review</Link>
+          </nav>
+          <nav aria-label="Partners and shop" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>Partners and shop</h2>
+            <Link to="/partners" hash="become-a-partner" className={linkCls}>Partner with GRYT</Link>
+            <Link to="/partners" className={linkCls}>Partners</Link>
+            <Link to="/shop/pittsburgh-cap" className={linkCls}>The Pittsburgh GRYT Hat</Link>
+            <Link to="/shop" className={linkCls}>Shop</Link>
+          </nav>
+          <nav aria-label="Run details and policies" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>The run</h2>
+            <a href="/faq" className={linkCls}>FAQ</a>
+            <Link to="/privacy" className={linkCls}>Privacy</Link>
+            <Link to="/terms" className={linkCls}>Terms</Link>
+            <a href="/terms#sms" className={linkCls}>Text terms</a>
+            <a href={insuranceAsset.url} target="_blank" rel="noopener noreferrer" className={linkCls}>Proof of Insurance</a>
+          </nav>
         </div>
-        <div className="border-t border-foreground/15 pt-10 pb-2" />
-
-        <div className="flex justify-between gap-4 pt-8 flex-wrap eyebrow text-foreground/70">
-          <span>© 2026 GRYT Run Club. All rights reserved.</span>
-          <span>{"\n"}</span>
-        </div>
-        <div className="pt-3 eyebrow text-foreground/75">
+        <div className="eyebrow pt-8 text-foreground/75">© 2026 GRYT Run Club. All rights reserved.</div>
+        <div className="eyebrow pt-3 text-foreground/75">
           Designed, written, and shipped by{" "}
           <a
             href="https://nick.pop.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground/75 hover:text-foreground/70 underline underline-offset-2 decoration-foreground/20 hover:decoration-blue transition-colors"
+            className="text-foreground/75 underline decoration-foreground/20 underline-offset-2 transition-colors hover:decoration-blue"
           >
             NICK & LAURA MERICH
           </a>
           .
         </div>
       </div>
-
     </footer>
   );
 }
@@ -4009,23 +3967,28 @@ function AboutGrytText() {
 }
 
 function Landing() {
+  useScrollReveal();
   return (
     <main className="bg-background text-foreground">
       <Nav />
       <Hero />
-      <RunnerReviews />
-      <PartnersStrip />
-      <FeaturedEvent />
-      <RSVP />
-      <div className="px-6 py-12 sm:px-12 sm:py-16 lg:px-24">
-        <div className="mx-auto max-w-[1180px]">
-          <PittsburghCapFeature homepage />
+      <SocialProofBar />
+      <Reveal><RunnerReviews /></Reveal>
+      <Reveal><PartnersStrip /></Reveal>
+      <Reveal><FirstSaturday /></Reveal>
+      <Reveal><FeaturedEvent /></Reveal>
+      <Reveal><RSVP /></Reveal>
+      <Reveal>
+        <div className="px-5 py-14 sm:px-12 md:py-20 lg:px-24">
+          <div className="mx-auto max-w-[1180px]">
+            <PittsburghCapFeature homepage />
+          </div>
         </div>
-      </div>
+      </Reveal>
       <LastRunStrip />
-      <RunnerHighlights />
-      <SaturdayWeather />
-      <MontourRouteMap />
+      <Reveal><RunnerHighlights /></Reveal>
+      <Reveal><SaturdayWeather /></Reveal>
+      <Reveal><MontourRouteMap /></Reveal>
       <LearnDoorway />
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
@@ -4042,6 +4005,7 @@ function Landing() {
         </div>
       </section>
       <Footer />
+      <StickyRsvpBar />
     </main>
   );
 }
