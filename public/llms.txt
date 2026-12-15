@@ -21,8 +21,9 @@ GRYT Run Club is a free Pittsburgh run club founded by Laura and Nick Merich and
 - [Conversations](https://grytrunclub.com/resources/conversations): Published interviews and Q&As with the founders and crew.
 - [Graphics](https://grytrunclub.com/resources/graphics): Downloadable posters, social graphics, and a Saturday recap graphic generator.
 - [Run plan](https://grytrunclub.com/plan): Builds a suggested week of running around the Saturday GRYT run.
-- [Privacy](https://grytrunclub.com/privacy): How runner information is collected and used.
+- [Privacy](https://grytrunclub.com/privacy): How runner information is collected and used. Mobile numbers are not sold or shared for marketing.
 - [Terms](https://grytrunclub.com/terms): Website terms of use.
+- [SMS terms](https://grytrunclub.com/terms#sms): GRYT Saturday Texts program terms. The program is not sending yet.
 
 ## Free runner tools
 

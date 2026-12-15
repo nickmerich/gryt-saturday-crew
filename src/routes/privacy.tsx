@@ -7,12 +7,12 @@ export const Route = createFileRoute("/privacy")({
       { title: "Privacy Policy · GRYT Run Club" },
       {
         name: "description",
-        content: "How GRYT Run Club, the free South Hills run club in McMurray, PA, collects, uses, stores, and protects RSVP, waiver, and check-in information.",
+        content: "How GRYT Run Club collects RSVP, waiver, and check-in information, and how mobile numbers are kept out of sponsor marketing.",
       },
       { property: "og:title", content: "Privacy Policy · gryt run club" },
       {
         property: "og:description",
-        content: "How GRYT Run Club, the free South Hills run club in McMurray, PA, collects, uses, stores, and protects RSVP, waiver, and check-in information.",
+        content: "How GRYT Run Club collects RSVP, waiver, and check-in information, and how mobile numbers are kept out of sponsor marketing.",
       },
       { property: "og:url", content: "https://grytrunclub.com/privacy" },
       { property: "og:type", content: "website" },
@@ -59,8 +59,9 @@ function PrivacyPage() {
             <h2 className="display-condensed text-foreground text-[22px] mb-2">The short version</h2>
             <ul className="list-disc pl-5 flex flex-col gap-1">
               <li>We ask for your name, email, and phone when you RSVP or sign the waiver.</li>
-              <li>We use it to send run reminders and safety updates. That's it.</li>
-              <li>We never sell it. Only Laura and Nick can see it.</li>
+              <li>A phone number on the waiver is for safety and schedule changes. It is not permission to text you.</li>
+              <li>We never sell personal information. We do not share mobile numbers or text consent with sponsors or other companies for their marketing.</li>
+              <li>Only Laura and Nick can see RSVP and waiver records.</li>
               <li>Stripe handles any payments. We never see your card number.</li>
               <li>Want off the list or want your info deleted? Email us and we'll do it.</li>
             </ul>
@@ -111,6 +112,30 @@ function PrivacyPage() {
             <h2 className="display-condensed text-foreground text-[22px] mb-2">We do not sell your information</h2>
             <p>
               We do not sell, rent, or trade personal information. Only the organizers, Laura and Nick, have access. We do not share RSVP or waiver data with advertisers, sponsors, or partners.
+            </p>
+            <p className="mt-3">
+              We do not sell, rent, or share mobile phone numbers or SMS consent with third parties or affiliates for their marketing. That includes sponsors and partners. A name goes to a sponsor only if that person opts in at a table, and that opt-in is separate from this policy.
+            </p>
+          </section>
+
+          <section id="sms">
+            <h2 className="display-condensed text-foreground text-[22px] mb-2">Text messages</h2>
+            <p>
+              GRYT Club LLC, doing business as GRYT Run Club, may later send Saturday text updates under the program name GRYT Saturday Texts. The program is not sending yet. No text number is published. Checking a box on this site does not sign you up until the{" "}
+              <Link to="/terms" hash="sms" className="text-foreground underline hover:text-foreground transition-colors">
+                SMS terms
+              </Link>{" "}
+              lists a live number.
+            </p>
+            <p className="mt-3">
+              If you opt in later, texts are about the Saturday run. Usually one a week, on Friday evening, and no more than 4 messages a month, plus a reply if you text us. Consent is not required to run, and it is not buried in the waiver. Reply STOP to cancel and HELP for help. Message and data rates may apply.
+            </p>
+            <p className="mt-3">
+              Support:{" "}
+              <a href="mailto:nick@gryt.club" className="text-foreground underline hover:text-foreground transition-colors">
+                nick@gryt.club
+              </a>
+              . Mailing address: 451 Jefferson Dr, Pittsburgh, PA 15228.
             </p>
           </section>
 
@@ -197,7 +222,7 @@ function PrivacyPage() {
         </div>
 
         <p className="mt-12 text-xs text-foreground/70">
-          Last updated: October 2026
+          Last updated: December 15, 2026
         </p>
       </main>
     </div>

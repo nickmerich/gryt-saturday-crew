@@ -1811,6 +1811,18 @@ function InlineWaiver({
                   className={inlineInputCls}
                   autoComplete="tel"
                 />
+                <p className="mt-2 text-[13px] leading-[1.5] text-foreground/75">
+                  A phone number here is for safety and schedule changes. It is not permission to text you.
+                </p>
+                <label className="mt-3 flex items-start gap-2 text-[13px] leading-[1.5] text-foreground/80">
+                  <input type="checkbox" className="mt-1" />
+                  <span>
+                    Text me Saturday updates. Optional. Not required to run or sign the waiver. Texting is not on yet, so this box is not saved and does not sign you up. About one message a week if it starts. Reply STOP to cancel. Msg and data rates may apply.{" "}
+                    <a href="/terms#sms" className="underline">SMS terms</a>
+                    {" "}and{" "}
+                    <a href="/privacy#sms" className="underline">privacy</a>.
+                  </span>
+                </label>
               </InlineField>
               <InlineField label="Date of birth" required>
                 <input
@@ -2692,6 +2704,12 @@ function Footer() {
               >
                 Terms
               </Link>
+              <a
+                href="/terms#sms"
+                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+              >
+                Text terms
+              </a>
               <a
                 href="/faq"
                 className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
