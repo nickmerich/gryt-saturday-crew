@@ -1,5 +1,5 @@
 import { expect, test, setSystemTime } from "bun:test";
-import { nextSaturdayIcsDataUrl } from "../src/lib/run-schedule";
+import { nextSaturdayIcsDataUrl, upcomingOccurrences, occurrenceTime, getOccurrence } from "../src/lib/run-schedule";
 
 test("the same Saturday calendar export stays identical across render clocks", () => {
   const localMonday = new Date(2026, 9, 19, 4, 18);
@@ -15,4 +15,21 @@ test("the same Saturday calendar export stays identical across render clocks", (
   } finally {
     setSystemTime();
   }
+});
+test("upcoming calendar dates roll into January with Eastern start times", () => {
+  const runs = upcomingOccurrences(3, new Date("2026-12-15T19:06:00Z"));
+  expect(runs.map((run) => run.localDate)).toEqual(["2026-12-19", "2026-12-26", "2027-01-02"]);
+  expect(runs.map((run) => occurrenceTime(run))).toEqual(["7:00 AM", "7:00 AM", "7:00 AM"]);
+});
+
+test("calendar retains cancelled dates but RSVP uses the next eligible run", () => {
+  const now = new Date("2026-11-17T19:00:00Z");
+  const runs = upcomingOccurrences(3, now);
+  expect(runs[0]?.localDate).toBe("2026-11-21");
+  expect(runs[0]?.status).toBe("cancelled");
+  expect(getOccurrence(now).localDate).toBe("2026-11-28");
+});
+
+test("calendar advances once Saturday's run has finished", () => {
+  expect(upcomingOccurrences(1, new Date("2026-12-19T13:31:00Z"))[0]?.localDate).toBe("2026-12-26");
 });

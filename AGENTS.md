@@ -38,3 +38,6 @@
 
 - Hat share images are orientation-normalized 1200×630 copies of original photography with fresh asset URLs, so social clients do not rotate photos or reuse stale crops.
 - Pittsburgh GRYT Hat sale alerts go to every address in HAT_SALE_RECIPIENTS (src/lib/hat-sale-notify.server.ts) from the webhook on the first transition to paid; alert failures never fail the webhook.
+
+## Run calendar
+- The public calendar uses canonical run occurrences, refreshes its clock after hydration, and is not prerendered; only the next eligible run links to the unchanged RSVP form, preventing future-date misregistrations.

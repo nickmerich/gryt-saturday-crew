@@ -352,6 +352,7 @@ function RunCountdown({ className = "" }: { className?: string }) {
           ))}
         </div>
       )}
+      <Link to="/calendar" className="mt-4 inline-flex min-h-12 items-center text-sm font-semibold text-paper underline underline-offset-4 hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">View upcoming runs</Link>
     </div>
   );
 }

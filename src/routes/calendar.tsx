@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
-import { nyNow } from "@/lib/run-schedule";
+import { getOccurrence, nyNow, occurrenceFor, occurrenceDateLong, occurrenceTime, occurrenceCalendarUrl, upcomingOccurrences } from "@/lib/run-schedule";
 
 const SAT = { day: 6, time: "7:00 AM", label: "Saturday Long Run", short: "SAT 7 AM" };
 
@@ -47,11 +47,12 @@ function icsForMonth(year: number, month: number) {
   const days = new Date(year, month + 1, 0).getDate();
   for (let d = 1; d <= days; d++) {
     const date = new Date(year, month, d);
-    const run = date.getDay() === SAT.day ? SAT : null;
+    const occ = occurrenceFor(`${year}-${pad(month + 1)}-${pad(d)}`);
+    const run = date.getDay() === SAT.day && occ.status !== "cancelled" && occ.status !== "draft" ? SAT : null;
     if (!run) continue;
     const ymd = `${year}${pad(month + 1)}${pad(d)}`;
-    const start = "070000";
-    const end = "080000";
+    const start = occ.localStartTime.replace(":", "") + "00";
+    const end = occ.localEndTime.replace(":", "") + "00";
     lines.push(
       "BEGIN:VEVENT",
       `UID:gryt-${ymd}-${start}@grytrunclub.com`,
@@ -70,6 +71,7 @@ function icsForMonth(year: number, month: number) {
 }
 
 export const Route = createFileRoute("/calendar")({
+  loader: () => ({ now: new Date().toISOString() }),
   head: () => ({
     meta: [
       { title: "GRYT Run Club Calendar · Saturdays 7 AM, McMurray PA" },
@@ -97,7 +99,18 @@ export const Route = createFileRoute("/calendar")({
 });
 
 function CalendarPage() {
-  const today = nyNow();
+  const initial = Route.useLoaderData();
+  const [now, setNow] = useState(initial.now);
+  useEffect(() => {
+    const refresh = () => setNow(new Date().toISOString());
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const instant = new Date(now);
+  const today = nyNow(instant);
+  const upcoming = upcomingOccurrences(8, instant);
+  const nextRun = getOccurrence(instant);
   const [cursor, setCursor] = useState({
     y: today.getFullYear(),
     m: today.getMonth(),
@@ -112,7 +125,7 @@ function CalendarPage() {
       const dow = new Date(cursor.y, cursor.m, d).getDay();
       out.push({
         d,
-        run: dow === SAT.day ? SAT : null,
+        run: dow === SAT.day && !["cancelled", "draft"].includes(occurrenceFor(`${cursor.y}-${pad(cursor.m + 1)}-${pad(d)}`, instant).status) ? SAT : null,
         isToday:
           d === today.getDate() &&
           cursor.m === today.getMonth() &&
@@ -167,22 +180,55 @@ function CalendarPage() {
             </div>
           </div>
 
+          <section className="mt-12" aria-labelledby="upcoming-runs">
+            <div className="border-b border-foreground/15 pb-5">
+              <p className="eyebrow mb-2">PLAN YOUR SATURDAY</p>
+              <h2 id="upcoming-runs" className="display-condensed text-4xl uppercase">Upcoming Saturday runs</h2>
+              <p className="mt-3 text-foreground/75">All times are Eastern. The RSVP form accepts the next Saturday run only. Later dates are here for planning; their RSVP opens when they become the next run.</p>
+            </div>
+            <ul className="divide-y divide-foreground/15">
+              {upcoming.map((run) => {
+                const cancelled = run.status === "cancelled" || run.status === "draft";
+                const open = !cancelled && run.id === nextRun.id;
+                return (
+                  <li key={run.id} className="py-6 sm:py-8">
+                    <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                      <div className="min-w-0">
+                        <p className="eyebrow mb-2">{cancelled ? "NO RUN" : open ? "NEXT RUN" : "UPCOMING"}</p>
+                        <h3 className="display-condensed text-3xl uppercase"><time dateTime={run.startUtc}>{occurrenceDateLong(run)}, {new Date(run.startUtc).toLocaleDateString("en-US", { year: "numeric", timeZone: run.timeZone })}</time></h3>
+                        <p className="mt-2 font-semibold">{occurrenceTime(run)} Eastern · Free · All paces</p>
+                        <p className="mt-1 text-foreground/75">{run.location.address}</p>
+                        {run.note && <p className="mt-2 text-foreground/75">{run.note}</p>}
+                        {!cancelled && !open && <p className="mt-2 text-sm text-foreground/75">RSVP opens closer to this date.</p>}
+                      </div>
+                      {!cancelled && <div className="flex flex-col gap-2 sm:min-w-48">
+                        {open && <Link to="/" hash="join" className="inline-flex min-h-12 items-center justify-center bg-blue px-5 text-sm font-bold uppercase tracking-wider text-ink focus-visible:outline-2 focus-visible:outline-offset-4">RSVP for Saturday</Link>}
+                        <a href={occurrenceCalendarUrl(run)} target="_blank" rel="noopener noreferrer" aria-label={`Add ${occurrenceDateLong(run)} to calendar`} className="inline-flex min-h-12 items-center justify-center border border-foreground/25 px-5 text-sm font-semibold hover:bg-blue focus-visible:outline-2 focus-visible:outline-offset-4">Add to calendar</a>
+                      </div>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <a href={nextRun.location.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Directions to the meeting spot</a>
+          </section>
+
           <div className="mt-12 flex items-center justify-between gap-4 border-b border-foreground/15 pb-4">
             <button
               onClick={() => shift(-1)}
-              className="eyebrow border border-foreground/25 px-4 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
+              className="eyebrow border border-foreground/25 px-3 sm:px-4 min-h-12 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
             >
               ← Prev
             </button>
             <div
-              className="text-3xl sm:text-4xl uppercase"
+              className="text-xl sm:text-4xl uppercase"
               style={{ fontFamily: "var(--font-display-condensed)" }}
             >
               {MONTHS[cursor.m]} {cursor.y}
             </div>
             <button
               onClick={() => shift(1)}
-              className="eyebrow border border-foreground/25 px-4 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
+              className="eyebrow border border-foreground/25 px-3 sm:px-4 min-h-12 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
             >
               Next →
             </button>
@@ -200,7 +246,7 @@ function CalendarPage() {
             {cells.map((cell, i) => (
               <div
                 key={i}
-                className={`bg-background min-h-[86px] sm:min-h-[104px] p-2 ${
+                className={`bg-background min-h-[86px] sm:min-h-[104px] p-1 sm:p-2 ${
                   cell?.run ? "" : "opacity-70"
                 }`}
               >
@@ -217,7 +263,7 @@ function CalendarPage() {
                     </div>
                     {cell.run && (
                       <div
-                        className={`mt-2 px-1.5 py-1 text-[11px] uppercase tracking-[0.08em] leading-tight ${
+                        className={`mt-2 px-0.5 sm:px-1.5 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] leading-tight ${
                           cell.run === SAT
                             ? "bg-blue text-ink font-bold"
                             : "border border-foreground/35 text-foreground/85"

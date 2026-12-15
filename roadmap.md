@@ -82,3 +82,7 @@
 - [x] Remove the Founding Member Hat listing and public waitlist promotion; preserve private records and Shopify.
 - [x] Polish the Pittsburgh Cap shop feature and restrict public hat checkout listings to that SKU.
 - [x] Verified 375/390/1440px shop, loaded photo, price/shipping, product/gallery navigation, default checkout and retired SKU exclusion without overflow or page errors. 25 cap/payment/webhook tests and 13 Shopify tests passed, changed-file lint passed and preview build OK. No payments created; preview only.
+
+## Live run calendar
+- [x] Add upcoming canonical Saturday dates, times, next-run RSVP, calendar links and hero countdown link; preserve monthly calendar.
+- [x] Verified 390px/1280px countdown-to-calendar and RSVP navigation, real monthly ICS download and no overflow; 24 schedule/calendar tests passed, build OK. Preview only; no real RSVP or email.
