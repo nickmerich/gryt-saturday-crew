@@ -295,6 +295,12 @@ export function SiteFooter() {
                 Terms
               </Link>
               <a
+                href="/terms#sms"
+                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+              >
+                Text terms
+              </a>
+              <a
                 href="/faq"
                 className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
               >

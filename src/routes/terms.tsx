@@ -7,10 +7,10 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms & Conditions · GRYT Run Club" },
       {
         name: "description",
-        content: "Terms for joining GRYT Run Club's free Saturday 7 AM run in McMurray, PA and using this site: waiver, safety, conduct, photos, and content.",
+        content: "Terms for joining GRYT Run Club's free Saturday run, plus the GRYT Saturday Texts program: frequency, STOP, HELP, and message rates.",
       },
       { property: "og:title", content: "Terms & Conditions · GRYT Run Club" },
-      { property: "og:description", content: "Terms for joining GRYT Run Club's free Saturday 7 AM run in McMurray, PA and using this site: waiver, safety, conduct, photos, and content." },
+      { property: "og:description", content: "Terms for joining GRYT Run Club's free Saturday run, plus the GRYT Saturday Texts program: frequency, STOP, HELP, and message rates." },
       { property: "og:url", content: "https://grytrunclub.com/terms" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -141,6 +141,44 @@ function TermsPage() {
             </p>
           </section>
 
+          <section id="sms">
+            <h2 className="display-condensed text-foreground text-[22px] mb-2">GRYT Saturday Texts</h2>
+            <p>
+              These SMS terms are between you and GRYT Club LLC, doing business as GRYT Run Club, 451 Jefferson Dr, Pittsburgh, PA 15228. The program name is GRYT Saturday Texts. Support is{" "}
+              <a href="mailto:nick@gryt.club" className="text-foreground underline hover:text-foreground transition-colors">
+                nick@gryt.club
+              </a>
+              . This program is not sending yet. No keyword works until this section lists a live number.
+            </p>
+            <p className="mt-3">
+              When it is live, you opt in by texting GRYT to that number, or by checking a separate Saturday texts box. The box starts unchecked. Signing the waiver is not consent. Giving a phone number for safety or an emergency contact is not consent. Consent is not required to join a run, and it is not a condition of any purchase.
+            </p>
+            <p className="mt-3">
+              Message frequency: about one text a week, usually Friday at 6:00 PM Eastern, and no more than 4 messages a month, plus the confirmation when you join and a reply if you text us. We do not send marketing texts before 8:00 AM or after 9:00 PM Eastern. A 6:30 AM wake-up is not part of this program.
+            </p>
+            <p className="mt-3">
+              Reply STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, or QUIT to opt out. We stop. One confirmation, then nothing else. Reply HELP or INFO and we reply with this page and nick@gryt.club. Message and data rates may apply. Message frequency varies.
+            </p>
+            <p className="mt-3">
+              We do not sell, rent, or share your mobile number or SMS consent with sponsors, partners, or other third parties for their marketing. Texts go to the adult who opted in, on that person's own phone.
+            </p>
+            <p className="mt-3">
+              Sample messages, so what we register matches what we send:
+            </p>
+            <ul className="list-disc pl-5 flex flex-col gap-1 mt-3">
+              <li>GRYT: You're in. Saturday texts, usually one a week. Reply HELP for help, STOP to cancel. Msg and data rates may apply.</li>
+              <li>GRYT: Saturday 7:00 AM, 212 Valley Brook Road, McMurray. Reply YES if you're coming. Reply STOP to cancel.</li>
+              <li>GRYT: Help at grytrunclub.com/terms#sms or nick@gryt.club. Msg and data rates may apply. Reply STOP to cancel.</li>
+            </ul>
+            <p className="mt-3">
+              Privacy is covered in the{" "}
+              <Link to="/privacy" hash="sms" className="text-foreground underline hover:text-foreground transition-colors">
+                privacy policy
+              </Link>
+              .
+            </p>
+          </section>
+
           <section>
             <h2 className="display-condensed text-foreground text-[22px] mb-2">Changes to these terms</h2>
             <p>
@@ -169,7 +207,7 @@ function TermsPage() {
         </div>
 
         <p className="mt-12 text-xs text-foreground/70">
-          Last updated: October 2026
+          Last updated: December 15, 2026
         </p>
       </main>
     </div>
