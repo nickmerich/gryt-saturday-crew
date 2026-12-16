@@ -21,6 +21,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as MilestonesRouteImport } from './routes/milestones'
 import { Route as MusicTectonicsRouteImport } from './routes/music-tectonics'
+import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PressRouteImport } from './routes/press'
@@ -52,6 +53,8 @@ import { Route as AdminSoundtrackRouteImport } from './routes/admin.soundtrack'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as MembersKeyRouteImport } from './routes/members.$key'
+import { Route as NewsletterSlugRouteImport } from './routes/newsletter_.$slug'
+import { Route as NewsletterBuilderRouteImport } from './routes/newsletter_.builder'
 import { Route as PartnersPayRouteImport } from './routes/partners_.pay'
 import { Route as ResourcesArticlesRouteImport } from './routes/resources_.articles'
 import { Route as ResourcesBuildARunningBaseRouteImport } from './routes/resources_.build-a-running-base'
@@ -167,6 +170,11 @@ const MilestonesRoute = MilestonesRouteImport.update({
 const MusicTectonicsRoute = MusicTectonicsRouteImport.update({
   id: '/music-tectonics',
   path: '/music-tectonics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterRoute = NewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -325,6 +333,16 @@ const MembersKeyRoute = MembersKeyRouteImport.update({
   id: '/$key',
   path: '/$key',
   getParentRoute: () => MembersRoute,
+} as any)
+const NewsletterSlugRoute = NewsletterSlugRouteImport.update({
+  id: '/newsletter_/$slug',
+  path: '/newsletter/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterBuilderRoute = NewsletterBuilderRouteImport.update({
+  id: '/newsletter_/builder',
+  path: '/newsletter/builder',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersPayRoute = PartnersPayRouteImport.update({
   id: '/partners_/pay',
@@ -642,6 +660,7 @@ export interface FileRoutesByFullPath {
   '/members': typeof MembersRouteWithChildren
   '/milestones': typeof MilestonesRoute
   '/music-tectonics': typeof MusicTectonicsRoute
+  '/newsletter': typeof NewsletterRoute
   '/partners': typeof PartnersRoute
   '/plan': typeof PlanRoute
   '/press': typeof PressRoute
@@ -673,6 +692,8 @@ export interface FileRoutesByFullPath {
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
   '/members/$key': typeof MembersKeyRoute
+  '/newsletter/$slug': typeof NewsletterSlugRoute
+  '/newsletter/builder': typeof NewsletterBuilderRoute
   '/partners/pay': typeof PartnersPayRoute
   '/resources/articles': typeof ResourcesArticlesRoute
   '/resources/build-a-running-base': typeof ResourcesBuildARunningBaseRoute
@@ -743,6 +764,7 @@ export interface FileRoutesByTo {
   '/members': typeof MembersRouteWithChildren
   '/milestones': typeof MilestonesRoute
   '/music-tectonics': typeof MusicTectonicsRoute
+  '/newsletter': typeof NewsletterRoute
   '/partners': typeof PartnersRoute
   '/plan': typeof PlanRoute
   '/press': typeof PressRoute
@@ -774,6 +796,8 @@ export interface FileRoutesByTo {
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
   '/members/$key': typeof MembersKeyRoute
+  '/newsletter/$slug': typeof NewsletterSlugRoute
+  '/newsletter/builder': typeof NewsletterBuilderRoute
   '/partners/pay': typeof PartnersPayRoute
   '/resources/articles': typeof ResourcesArticlesRoute
   '/resources/build-a-running-base': typeof ResourcesBuildARunningBaseRoute
@@ -845,6 +869,7 @@ export interface FileRoutesById {
   '/members': typeof MembersRouteWithChildren
   '/milestones': typeof MilestonesRoute
   '/music-tectonics': typeof MusicTectonicsRoute
+  '/newsletter': typeof NewsletterRoute
   '/partners': typeof PartnersRoute
   '/plan': typeof PlanRoute
   '/press': typeof PressRoute
@@ -876,6 +901,8 @@ export interface FileRoutesById {
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
   '/members/$key': typeof MembersKeyRoute
+  '/newsletter_/$slug': typeof NewsletterSlugRoute
+  '/newsletter_/builder': typeof NewsletterBuilderRoute
   '/partners_/pay': typeof PartnersPayRoute
   '/resources_/articles': typeof ResourcesArticlesRoute
   '/resources_/build-a-running-base': typeof ResourcesBuildARunningBaseRoute
@@ -948,6 +975,7 @@ export interface FileRouteTypes {
     | '/members'
     | '/milestones'
     | '/music-tectonics'
+    | '/newsletter'
     | '/partners'
     | '/plan'
     | '/press'
@@ -979,6 +1007,8 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/events/$slug'
     | '/members/$key'
+    | '/newsletter/$slug'
+    | '/newsletter/builder'
     | '/partners/pay'
     | '/resources/articles'
     | '/resources/build-a-running-base'
@@ -1049,6 +1079,7 @@ export interface FileRouteTypes {
     | '/members'
     | '/milestones'
     | '/music-tectonics'
+    | '/newsletter'
     | '/partners'
     | '/plan'
     | '/press'
@@ -1080,6 +1111,8 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/events/$slug'
     | '/members/$key'
+    | '/newsletter/$slug'
+    | '/newsletter/builder'
     | '/partners/pay'
     | '/resources/articles'
     | '/resources/build-a-running-base'
@@ -1150,6 +1183,7 @@ export interface FileRouteTypes {
     | '/members'
     | '/milestones'
     | '/music-tectonics'
+    | '/newsletter'
     | '/partners'
     | '/plan'
     | '/press'
@@ -1181,6 +1215,8 @@ export interface FileRouteTypes {
     | '/checkout/return'
     | '/events/$slug'
     | '/members/$key'
+    | '/newsletter_/$slug'
+    | '/newsletter_/builder'
     | '/partners_/pay'
     | '/resources_/articles'
     | '/resources_/build-a-running-base'
@@ -1252,6 +1288,7 @@ export interface RootRouteChildren {
   MembersRoute: typeof MembersRouteWithChildren
   MilestonesRoute: typeof MilestonesRoute
   MusicTectonicsRoute: typeof MusicTectonicsRoute
+  NewsletterRoute: typeof NewsletterRoute
   PartnersRoute: typeof PartnersRoute
   PlanRoute: typeof PlanRoute
   PressRoute: typeof PressRoute
@@ -1282,6 +1319,8 @@ export interface RootRouteChildren {
   AdminSoundtrackRoute: typeof AdminSoundtrackRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   EventsSlugRoute: typeof EventsSlugRoute
+  NewsletterSlugRoute: typeof NewsletterSlugRoute
+  NewsletterBuilderRoute: typeof NewsletterBuilderRoute
   PartnersPayRoute: typeof PartnersPayRoute
   ResourcesArticlesRoute: typeof ResourcesArticlesRoute
   ResourcesBuildARunningBaseRoute: typeof ResourcesBuildARunningBaseRoute
@@ -1424,6 +1463,13 @@ declare module '@tanstack/react-router' {
       path: '/music-tectonics'
       fullPath: '/music-tectonics'
       preLoaderRoute: typeof MusicTectonicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter': {
+      id: '/newsletter'
+      path: '/newsletter'
+      fullPath: '/newsletter'
+      preLoaderRoute: typeof NewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -1642,6 +1688,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/members/$key'
       preLoaderRoute: typeof MembersKeyRouteImport
       parentRoute: typeof MembersRoute
+    }
+    '/newsletter_/$slug': {
+      id: '/newsletter_/$slug'
+      path: '/newsletter/$slug'
+      fullPath: '/newsletter/$slug'
+      preLoaderRoute: typeof NewsletterSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter_/builder': {
+      id: '/newsletter_/builder'
+      path: '/newsletter/builder'
+      fullPath: '/newsletter/builder'
+      preLoaderRoute: typeof NewsletterBuilderRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/partners_/pay': {
       id: '/partners_/pay'
@@ -2062,6 +2122,7 @@ const rootRouteChildren: RootRouteChildren = {
   MembersRoute: MembersRouteWithChildren,
   MilestonesRoute: MilestonesRoute,
   MusicTectonicsRoute: MusicTectonicsRoute,
+  NewsletterRoute: NewsletterRoute,
   PartnersRoute: PartnersRoute,
   PlanRoute: PlanRoute,
   PressRoute: PressRoute,
@@ -2093,6 +2154,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSoundtrackRoute: AdminSoundtrackRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   EventsSlugRoute: EventsSlugRoute,
+  NewsletterSlugRoute: NewsletterSlugRoute,
+  NewsletterBuilderRoute: NewsletterBuilderRoute,
   PartnersPayRoute: PartnersPayRoute,
   ResourcesArticlesRoute: ResourcesArticlesRoute,
   ResourcesBuildARunningBaseRoute: ResourcesBuildARunningBaseRoute,

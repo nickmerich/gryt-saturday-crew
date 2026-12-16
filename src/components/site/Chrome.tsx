@@ -313,6 +313,12 @@ export function SiteFooter() {
                 Shop
               </a>
               <a
+                href="/newsletter"
+                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+              >
+                Newsletter
+              </a>
+              <a
                 href={insuranceAsset.url}
                 target="_blank"
                 rel="noopener noreferrer"
