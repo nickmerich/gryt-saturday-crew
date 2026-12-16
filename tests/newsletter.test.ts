@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   buildReferralUrl,
+  buildSignupPlacement,
   checkBrandCopy,
   escapeHtml,
   estimateReadMinutes,
@@ -97,5 +98,17 @@ describe("owned newsletter data and guardrails", () => {
     expect(parsed.issueNumber).toBe(1);
     expect(Array.isArray(parsed.thisWeeksHardThing)).toBe(true);
     expect(parsed.howToRunItOut.saturdayRun).toBe(draft.saturdayRun);
+  });
+
+  it("tags signups with a referral placement that fits the subscribe endpoint", () => {
+    expect(buildSignupPlacement("")).toBe("newsletter_page");
+    expect(buildSignupPlacement("   ")).toBe("newsletter_page");
+    expect(buildSignupPlacement("!!!")).toBe("newsletter_page");
+    expect(buildSignupPlacement("Alex Runner")).toBe("newsletter_ref_alex-runner");
+    expect(buildSignupPlacement("alex-runner")).toBe("newsletter_ref_alex-runner");
+    expect(buildSignupPlacement("<script>x</script>")).toBe("newsletter_ref_scriptxscript");
+    // The endpoint caps utm_campaign at 120 characters.
+    expect(buildSignupPlacement("a ".repeat(200)).length).toBeLessThanOrEqual(120);
+    expect(buildSignupPlacement("a ".repeat(200)).endsWith("-")).toBe(false);
   });
 });

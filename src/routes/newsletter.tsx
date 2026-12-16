@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteFooter, SiteNav } from "@/components/site/Chrome";
 import ogImage from "@/assets/og-playbooks.jpg";
+import { captureAttribution, getSignupAttribution } from "@/lib/attribution";
 import {
   buildReferralUrl,
+  buildSignupPlacement,
   estimateReadMinutes,
   NEWSLETTER_ISSUES,
   NEWSLETTER_PUBLICATION,
@@ -11,14 +13,8 @@ import {
 } from "@/lib/newsletter";
 
 const SITE = NEWSLETTER_PUBLICATION.siteUrl;
-const PREVIEW_STORAGE_KEY = "gryt_newsletter_preview_signups_v1";
 
-interface LocalPreviewSignup {
-  email: string;
-  firstName: string;
-  referredBy: string;
-  savedAt: string;
-}
+type SignupStatus = "idle" | "loading" | "done" | "error";
 
 export const Route = createFileRoute("/newsletter")({
   head: () => {
@@ -48,10 +44,10 @@ export const Route = createFileRoute("/newsletter")({
 });
 
 function NewsletterHubPage() {
-  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [referredBy, setReferredBy] = useState("");
-  const [submitted, setSubmitted] = useState<LocalPreviewSignup | null>(null);
+  const [status, setStatus] = useState<SignupStatus>("idle");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [formError, setFormError] = useState("");
 
   const [referrerName, setReferrerName] = useState("");
@@ -59,6 +55,8 @@ function NewsletterHubPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    // First-touch UTM + referrer, same as the homepage signup bar.
+    captureAttribution();
     const params = new URLSearchParams(window.location.search);
     const ref = params.get("ref");
     if (ref && ref.trim()) {
@@ -66,34 +64,40 @@ function NewsletterHubPage() {
     }
   }, []);
 
-  function handleSubscribe(e: React.FormEvent<HTMLFormElement>) {
+  // Posts to the same Beehiiv-backed endpoint as the homepage signup bar.
+  // Beehiiv sends the double opt-in confirmation email. The optional
+  // "who sent you" value rides along as the signup's utm_campaign.
+  async function handleSubscribe(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "loading") return;
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setStatus("error");
       setFormError("Enter a valid email address.");
       return;
     }
 
-    const entry: LocalPreviewSignup = {
-      email: cleanEmail,
-      firstName: firstName.trim(),
-      referredBy: referredBy.trim(),
-      savedAt: new Date().toISOString(),
-    };
-
-    try {
-      const raw = window.localStorage.getItem(PREVIEW_STORAGE_KEY);
-      const existing: LocalPreviewSignup[] = raw ? JSON.parse(raw) : [];
-      const deduped = [entry, ...existing.filter((item) => item.email !== cleanEmail)];
-      window.localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(deduped));
-    } catch {
-      // Ignore storage quota or private browsing errors in preview mode
-    }
-
+    setStatus("loading");
     setFormError("");
-    setSubmitted(entry);
-    setEmail("");
-    setFirstName("");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: cleanEmail,
+          source: "newsletter_page",
+          ...getSignupAttribution(buildSignupPlacement(referredBy)),
+        }),
+      });
+      const data: { ok?: boolean } = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error("subscribe failed");
+      setSubmittedEmail(cleanEmail);
+      setStatus("done");
+      setEmail("");
+    } catch {
+      setStatus("error");
+      setFormError("Sign-up did not go through. Try again in a minute.");
+    }
   }
 
   const personalReferralUrl = buildReferralUrl(referrerName);
@@ -140,58 +144,42 @@ function NewsletterHubPage() {
               </div>
             </div>
 
-            {/* Preview signup box */}
+            {/* Signup box */}
             <div className="border-[1.5px] border-ink bg-[#F5F1EA] p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <p className="eyebrow text-ink">Get the weekly letter</p>
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] px-2.5 py-1 bg-white border border-ink/20 text-ink whitespace-nowrap shrink-0">
-                  Preview mode
-                </span>
               </div>
               <p className="mt-2 text-sm leading-[1.55] text-ink/80">
                 {NEWSLETTER_PUBLICATION.cadence}
               </p>
 
-              {submitted ? (
-                <div className="mt-5 border border-ink bg-white p-4">
+              {status === "done" ? (
+                <div role="status" className="mt-5 border border-ink bg-white p-4">
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink">
-                    Saved locally for preview
+                    Check your inbox
                   </p>
                   <p className="mt-1.5 text-sm leading-[1.55] text-ink/80">
-                    {submitted.email} was saved in this browser only. Production database storage
-                    and email sending are held for review before launch.
+                    We sent a confirmation link to {submittedEmail}. Click it to start getting the
+                    letter. If it is not there in a few minutes, check spam.
                   </p>
-                  {submitted.referredBy ? (
-                    <p className="mt-2 text-xs font-semibold text-ink/75">
-                      Attributed to: {submitted.referredBy}
-                    </p>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(null)}
-                    className="mt-4 text-xs font-bold uppercase tracking-[0.12em] underline underline-offset-4 text-ink"
-                  >
-                    Test another email
-                  </button>
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    <a
+                      href="/email-status"
+                      className="text-xs font-bold uppercase tracking-[0.12em] underline underline-offset-4 text-ink"
+                    >
+                      Check signup status
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="text-xs font-bold uppercase tracking-[0.12em] underline underline-offset-4 text-ink"
+                    >
+                      Add another email
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="mt-5 space-y-3" noValidate>
-                  <div>
-                    <label
-                      htmlFor="nl-first-name"
-                      className="block text-[11px] font-bold uppercase tracking-[0.12em] text-ink/80 mb-1"
-                    >
-                      First name (optional)
-                    </label>
-                    <input
-                      id="nl-first-name"
-                      type="text"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="Alex"
-                      className="w-full h-11 px-3.5 bg-white border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:border-ink"
-                    />
-                  </div>
                   <div>
                     <label
                       htmlFor="nl-email"
@@ -203,9 +191,11 @@ function NewsletterHubPage() {
                       id="nl-email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
+                      aria-invalid={status === "error" && !!formError}
                       className="w-full h-11 px-3.5 bg-white border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:border-ink"
                     />
                   </div>
@@ -234,13 +224,13 @@ function NewsletterHubPage() {
 
                   <button
                     type="submit"
-                    className="w-full h-12 bg-blue text-ink text-xs font-bold uppercase tracking-[0.14em] hover:bg-ink hover:text-white transition-colors"
+                    disabled={status === "loading"}
+                    className="w-full h-12 bg-blue text-ink text-xs font-bold uppercase tracking-[0.14em] hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Join the list
+                    {status === "loading" ? "Joining..." : "Join the list"}
                   </button>
                   <p className="text-[11px] leading-[1.45] text-ink/70">
-                    Local preview only: submissions stay in your browser until Nick approves the
-                    proposed Supabase table and email provider wiring.
+                    We will email you a link to confirm. Unsubscribe anytime.
                   </p>
                 </form>
               )}

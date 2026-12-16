@@ -241,6 +241,21 @@ export function buildReferralUrl(referrerName: string): string {
   return `${NEWSLETTER_PUBLICATION.siteUrl}/newsletter?ref=${encodeURIComponent(slug)}`;
 }
 
+// Placement tag sent with a /newsletter signup. It becomes the Beehiiv
+// utm_campaign when the visitor did not arrive with one, so a "who sent you"
+// value (typed or prefilled from ?ref=) stays attached to the subscriber.
+export function buildSignupPlacement(referredBy: string): string {
+  const slug = referredBy
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, 60)
+    .replace(/^-|-$/g, "");
+  return slug ? `newsletter_ref_${slug}` : "newsletter_page";
+}
+
 // Checks draft copy against GRYT's brand guidelines (no em dashes, no emojis,
 // no "yinz", no unapproved "40 runners every Saturday" overclaim).
 export function checkBrandCopy(text: string): BrandCopyWarning[] {
