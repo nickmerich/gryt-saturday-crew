@@ -321,8 +321,8 @@ function PaceCalculatorPage() {
       <GH3>Recheck every four to six weeks</GH3>
       <p>
         Fitness shows up slowly. Retest on the same route in similar weather so you are comparing
-        like with like. The mostly flat, crushed-limestone stretch of the Montour Trail out of Peterswood
-        Park is a good test strip.
+        like with like. The mostly flat, crushed-limestone stretch of the Montour Trail out of the Valley Brook
+        Road lot is a good test strip.
       </p>
       <GH3>Do not chase a number on hills</GH3>
       <p>

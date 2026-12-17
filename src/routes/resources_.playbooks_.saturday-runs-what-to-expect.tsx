@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: "How do I find the exact meetup spot?",
-    a: "Park in the Peterswood Park lot at 212 Valley Brook Road, McMurray, PA 15317 and meet by the trail map board. It's a free gravel lot.",
+    a: "Park in the trailhead lot at 212 Valley Brook Road, McMurray, PA 15317 and meet by the trail map board. It's a free gravel lot.",
   },
   {
     q: "Can I join if I'm not from the South Hills?",
@@ -144,7 +144,7 @@ function ArticlePage() {
             <h2 id="when-where" className={H2}>What Time and Where to Show Up</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Time:</strong> 7 AM every Saturday</li>
-              <li><strong>Location:</strong> Peterswood Park lot, 212 Valley Brook Road, McMurray, PA 15317. Free gravel lot. Meet by the trail map board.</li>
+              <li><strong>Location:</strong> Montour / Peters Trail lot, 212 Valley Brook Road, McMurray, PA 15317. Free gravel lot. Meet by the trail map board.</li>
             </ul>
             <p>The easiest way to get ready for your first run is to RSVP at grytrunclub.com. You'll get a reminder Friday and another on Saturday.</p>
 

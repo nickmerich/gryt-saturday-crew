@@ -35,7 +35,7 @@ export const Route = createFileRoute("/runs_/$number")({
     const title = `GRYT Run #${n} Report · ${longDate(date)} · gryt run club`;
     const description =
       note?.headline ??
-      `Who showed up, who was new, and who hit a milestone at GRYT Run #${n}, the free Saturday 7 AM run at Peterswood Park in McMurray.`;
+      `Who showed up, who was new, and who hit a milestone at GRYT Run #${n}, the free Saturday 7 AM run on the Montour Trail in McMurray.`;
     const url = `${SITE}/runs/${n}`;
     return {
       meta: [
@@ -101,7 +101,7 @@ function RunReportPage() {
           <Link to="/runs" className="eyebrow text-foreground hover:text-foreground transition-colors">
             ← All run reports
           </Link>
-          <p className="eyebrow text-foreground mt-8 mb-4">{longDate(date)} · 7 AM · Peterswood Park</p>
+          <p className="eyebrow text-foreground mt-8 mb-4">{longDate(date)} · 7 AM · Valley Brook Road</p>
           <h1 className="display-condensed uppercase text-[clamp(52px,10vw,132px)] leading-[0.9]">
             Run #{n}
           </h1>
