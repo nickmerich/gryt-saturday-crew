@@ -1419,48 +1419,47 @@ function WhoItsFor() {
 
 
 function RunnerHighlights() {
-  const [photoFailed, setPhotoFailed] = useState(false);
-  // Highlights drawn from the existing public More Than Miles story.
-  const runners = [
-    { name: "Laura", label: "No-drop run lead", headline: "Fast. Patient. There for the last runner.", detail: "Laura leads our no-drop group. Her 3:25:24 marathon at Mountains 2 Beach is inside the Boston-qualifying standard for her age group. On Saturdays, she runs at the pace of whoever shows up.", stat: "3:25:24", statLabel: "Marathon PR", anchor: "patient-fast" },
-    { name: "Nick Merich", label: "Consistency pays off", headline: "64 minutes faster. One season together.", detail: "Nick went from 5:18:15 at Pittsburgh to 4:13:33 at Columbus in 23 weeks. His story is about coming back to running and no longer training alone.", stat: "23 weeks", statLabel: "Pittsburgh to Columbus", anchor: "sixty-four" },
+  const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
+  const photos = [
+    { src: photo1.url, alt: "GRYT runners standing together at the trailhead", caption: "At the trailhead", layout: "col-span-2 row-span-2", position: "center" },
+    { src: photo6.url, alt: "A group of GRYT runners gathered beside the wooded trail", caption: "Saturday faces", layout: "", position: "center" },
+    { src: photo2.url, alt: "Runners smiling for a group selfie on a sunny morning", caption: "Before the miles", layout: "", position: "center" },
+    { src: photo7.url, alt: "GRYT runners gathered in the parking lot before their run", caption: "Showing up together", layout: "", position: "center" },
+    { src: photo8.url, alt: "A large group of runners posing together after a Saturday run", caption: "After the miles", layout: "", position: "center" },
+    { src: photoBridge.url, alt: "Several runners crossing a wooden bridge on the Montour Trail", caption: "On the Montour Trail", layout: "col-span-2", position: "center" },
+    { src: photo3.url, alt: "Runners pausing together on the trail under an open morning sky", caption: "Out on the trail", layout: "col-span-2", position: "center" },
   ];
   return (
     <section id="gryt-100" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-6 py-12 sm:px-12 md:py-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
-        <p className="eyebrow text-foreground mb-4">Runner highlights</p>
-        <h2 id="runner-highlights-title" className="display-condensed text-6xl leading-none tracking-normal md:text-8xl">GRYT 100</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
-          <figure className="min-w-0">
-            {photoFailed ? (
-              <div role="status" className="flex aspect-[4/3] flex-col justify-center border border-foreground/20 bg-background p-6 text-foreground md:aspect-[4/5]">
-                <p className="font-condensed text-3xl font-bold uppercase">Nick and Laura</p>
-                <p className="mt-3 text-base leading-relaxed text-foreground/85">Photo unavailable. Their runner highlights and full stories are below.</p>
-              </div>
-            ) : (
-              <img src={foundersImg} width={571} height={755} decoding="async" alt="Nick Merich and Laura wearing race medals in front of a Pittsburgh Marathon backdrop" loading="lazy" onError={() => setPhotoFailed(true)} className="aspect-[4/3] w-full object-cover md:aspect-[4/5]" />
-            )}
-            <figcaption className="mt-3 text-sm text-foreground/80">Nick and Laura. More than miles.</figcaption>
-          </figure>
-          <div className="min-w-0 divide-y divide-foreground/20 border-t border-foreground/20">
-            {runners.map(runner => <article key={runner.name} className="py-7 first:pt-6 last:pb-0">
-              <p className="eyebrow text-foreground tracking-normal">{runner.label}</p>
-              <h3 className="mt-3 font-condensed text-4xl font-bold uppercase leading-tight tracking-normal">{runner.name}</h3>
-              <dl className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 sm:flex sm:flex-wrap">
-                <dt className="order-2 text-sm text-foreground/80">{runner.statLabel}</dt>
-                <dd className="order-1 min-w-0 font-mono text-3xl text-foreground">{runner.stat}</dd>
-              </dl>
-              <p className="mt-3 text-lg font-semibold leading-snug">{runner.headline}</p>
-              <p className="mt-3 max-w-prose text-base leading-relaxed text-foreground/85">{runner.detail}</p>
-              <Button asChild variant="link" className="mt-4 min-h-11 px-0 py-3 text-base underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:bg-blue focus-visible:text-ink">
-                <Link to="/resources/more-than-miles" hash={runner.anchor}>Read {runner.name === "Laura" ? "Laura’s" : "Nick’s"} story <span aria-hidden="true">→</span></Link>
-              </Button>
-            </article>)}
-          </div>
+        <p className="eyebrow text-foreground mb-4">The people who show up</p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="runner-highlights-title" className="display-condensed text-6xl leading-none tracking-normal md:text-8xl">GRYT 100</h2>
+          <p className="max-w-sm text-base leading-relaxed text-foreground/80">Different faces. Different paces. Saturdays together.</p>
         </div>
-        <div className="mt-8 border-t border-foreground/20 pt-6 md:mt-10">
-          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-xl font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:bg-blue focus-visible:text-ink">
-            <Link to="/resources/more-than-miles">Meet all runners <span aria-hidden="true">→</span></Link>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {photos.map(photo => (
+            <figure key={photo.src} className={`relative min-w-0 overflow-hidden bg-foreground/5 ${photo.layout}`}>
+              {failedPhotos.includes(photo.src) ? (
+                <div role="status" className="flex h-full min-h-40 items-center justify-center p-6 text-center text-base text-foreground">
+                  {photo.caption}. Photo unavailable.
+                </div>
+              ) : (
+                <img src={photo.src} alt={photo.alt} width={800} height={600} loading="lazy" decoding="async"
+                  onError={() => setFailedPhotos(previous => [...previous, photo.src])}
+                  className="block aspect-[4/3] h-full w-full object-cover"
+                  style={{ objectPosition: photo.position }} />
+              )}
+              <figcaption className="sr-only">{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-foreground/20 pt-6">
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+            <Link to="/resources/people-who-show-up-hileem">Read Hileem’s story <span aria-hidden="true">→</span></Link>
+          </Button>
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+            <Link to="/resources">Explore runner stories <span aria-hidden="true">→</span></Link>
           </Button>
         </div>
       </div>
