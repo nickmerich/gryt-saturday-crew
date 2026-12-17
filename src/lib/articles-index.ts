@@ -10,6 +10,7 @@ export type ArticleMeta = {
   updated: string;
   published: string;
   image?: string;
+  imageAlt?: string;
 };
 
 export const ARTICLES: ArticleMeta[] = [
@@ -418,6 +419,17 @@ export const ARTICLES: ArticleMeta[] = [
     "minutes": 6,
     "updated": "2026-10-29",
     "published": "2026-10-29"
+  },
+  {
+    "slug": "social-run-club",
+    "title": "Social Run Club: 7 Ways to Find the Right One for You",
+    "description": "Find the right social run club with 7 practical steps, from no-drop search terms to free directories like RRCA and parkrun, plus how to vet a group.",
+    "topic": "community",
+    "minutes": 10,
+    "updated": "2026-12-17",
+    "published": "2026-12-17",
+    "image": "/articles/social-run-club.webp",
+    "imageAlt": "A mixed pace group of runners laughing together on a park path at sunrise, wearing running shoes and holding coffee"
   },
   {
     "slug": "south-hills-rail-trails-running",
