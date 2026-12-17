@@ -503,7 +503,7 @@ function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-40% via-ink/65 via-60% to-ink/15 md:from-0% md:via-ink/75 md:via-50% md:to-ink/30" />
       <div className="w-full px-5 pb-10 pt-24 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
         <p className="eyebrow mb-4 text-paper">GRYT Run Club · Saturdays · 7 AM</p>
-        <h1 className="display-condensed text-[clamp(64px,19vw,136px)] text-paper">
+        <h1 className="display max-w-[1100px] text-[clamp(40px,11.5vw,112px)] uppercase text-paper">
           Do hard things <span className="text-blue md:block">together.</span>
         </h1>
         <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-paper md:text-[20px]">
