@@ -4,10 +4,14 @@ import heroPhoto640 from "@/assets/img/gryt-saturday-run-november-2026-640.webp"
 import heroPhoto768 from "@/assets/img/gryt-saturday-run-november-2026-768.webp";
 import heroPhoto1100 from "@/assets/img/gryt-saturday-run-november-2026-1100.webp";
 import heroPhoto1536 from "@/assets/img/gryt-saturday-run-november-2026.webp";
+import heroAvif640 from "@/assets/photos/gryt-home-hero-640.avif.asset.json";
+import heroAvif800 from "@/assets/photos/gryt-home-hero-800.avif.asset.json";
+import heroAvif1100 from "@/assets/photos/gryt-home-hero-1100.avif.asset.json";
+import heroAvif1536 from "@/assets/photos/gryt-home-hero-1536.avif.asset.json";
 import nickLauraImg from "@/assets/img/nick-laura.webp";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_TITLE, SITE_DESCRIPTION } from "./__root";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signWaiver } from "@/lib/waiver.functions";
 import { clearSignupSession, loadSignupSession } from "@/lib/signup-session.functions";
@@ -66,7 +70,8 @@ const heroImgAsset = photo1;
 // serves resized WebP copies and keeps the original for social previews.
 const heroImg = heroPhoto1536;
 const HERO_SRCSET = `${heroPhoto640} 640w, ${heroPhoto768} 768w, ${heroPhoto1100} 1100w, ${heroPhoto1536} 1536w`;
-// The photo column is 613 px wide on desktop; below that it spans the viewport minus the section padding.
+const HERO_AVIF_SRCSET = `${heroAvif640.url} 640w, ${heroAvif800.url} 800w, ${heroAvif1100.url} 1100w, ${heroAvif1536.url} 1536w`;
+// The full-bleed photo spans the viewport at every breakpoint.
 const HERO_SIZES = "100vw";
 const circleImg = photo6.url;
 const foundersImg = nickLauraImg;
@@ -138,7 +143,10 @@ const skippedThisWeek = () => {
 
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(homePartnersQuery),
+  loader: ({ context }) => {
+    // Below-the-fold partners must not delay the hero's streamed first paint.
+    void context.queryClient.prefetchQuery(homePartnersQuery);
+  },
   head: () => ({
     meta: [
       { title: SITE_TITLE },
@@ -157,6 +165,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
+      { rel: "preload", as: "image", type: "image/avif", href: heroAvif1536.url, imageSrcSet: HERO_AVIF_SRCSET, imageSizes: HERO_SIZES, fetchPriority: "high" },
     ],
     scripts: [
       {
@@ -477,17 +486,20 @@ function Nav() {
 function Hero() {
   return (
     <section id="top" className="on-dark relative isolate flex min-h-[calc(100svh-68px)] items-end overflow-hidden bg-ink text-paper">
-      <img
-        src={heroImg}
-        srcSet={HERO_SRCSET}
-        sizes={HERO_SIZES}
-        width={1536}
-        height={1152}
-        alt="GRYT runners gathered for a group photo on the autumn trail after a Saturday run"
-        className="absolute inset-x-0 top-0 -z-10 h-[60%] w-full object-cover object-bottom md:h-full md:object-[50%_70%]"
-        fetchPriority="high"
-        decoding="async"
-      />
+      <picture>
+        <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes={HERO_SIZES} />
+        <img
+          src={heroImg}
+          srcSet={HERO_SRCSET}
+          sizes={HERO_SIZES}
+          width={1536}
+          height={1152}
+          alt="GRYT runners gathered for a group photo on the autumn trail after a Saturday run"
+          className="absolute inset-x-0 top-0 -z-10 h-[60%] w-full object-cover object-bottom md:h-full md:object-[50%_70%]"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-40% via-ink/65 via-60% to-ink/15 md:from-0% md:via-ink/75 md:via-50% md:to-ink/30" />
       <div className="w-full px-5 pb-10 pt-24 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
         <p className="eyebrow mb-4 text-paper">GRYT Run Club · Saturdays · 7 AM</p>
@@ -3975,7 +3987,7 @@ function Landing() {
       <Hero />
       <SocialProofBar />
       <Reveal><RunnerReviews /></Reveal>
-      <Reveal><PartnersStrip /></Reveal>
+      <Reveal><Suspense fallback={<div aria-hidden="true" className="min-h-[280px] md:min-h-[340px]" />}><PartnersStrip /></Suspense></Reveal>
       <Reveal><FirstSaturday /></Reveal>
       <Reveal><FeaturedEvent /></Reveal>
       <Reveal><RSVP /></Reveal>

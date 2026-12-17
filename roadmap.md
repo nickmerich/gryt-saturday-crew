@@ -1,5 +1,10 @@
 # Roadmap
 
+## Homepage LCP
+- [x] Confirm homepage LCP p75 of 3.23 seconds across 76 readings; inspect actual LCP image and blocking partner loader.
+- [x] Add smaller responsive AVIF versions of the approved photo, with WebP fallback and matching high-priority preload; defer partner data behind its own loading boundary.
+- [x] Verified 390px/1280px photo loading, exactly one selected AVIF request, decoded WebP fallback, partner display, RSVP navigation and no overflow; build OK and 31 schedule/partner regressions passed. Photo payload falls from 301,418 to 82,908 bytes on 2x phones and 499,678 to 238,109 bytes on desktop. Preview only; real-visitor LCP improvement needs post-publish readings.
+
 ## Live separate payments
 - [x] Enable environment-scoped checkout, webhook receipts and admin views; verified inactive sandbox test event and expired sandbox test package remain absent from live admin.
 - [x] Configure live tax head office and webhook events; verified all seven managed hat/support prices synced to live, hat tax code correct and no registrations added. Account descriptor and receipt-email updates rejected by Stripe: owner must set these in live Stripe settings.
