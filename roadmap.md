@@ -91,3 +91,7 @@
 ## Live run calendar
 - [x] Add upcoming canonical Saturday dates, times, next-run RSVP, calendar links and hero countdown link; preserve monthly calendar.
 - [x] Verified 390px/1280px countdown-to-calendar and RSVP navigation, real monthly ICS download and no overflow; 24 schedule/calendar tests passed, build OK. Preview only; no real RSVP or email.
+
+## Saturday list and run-day email
+- [x] Save pace with each Saturday RSVP, require email, show pace in roster, confirmation and owner alert; one real test signup saved and both emails sent, then removed.
+- [x] Owner confirmed the run-day email goes only to that Saturday's RSVPs. Private /admin/saturday-list shows them with pace and sends one run-day email per runner, from 24 hours before the run until it ends.

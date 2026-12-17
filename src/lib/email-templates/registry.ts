@@ -25,6 +25,7 @@ import { template as rsvpConfirmation } from './rsvp-confirmation'
 import { template as rsvpNotification } from './rsvp-notification'
 import { template as saturdayReminder } from './saturday-reminder'
 import { template as hatSaleNotification } from './hat-sale-notification'
+import { template as saturdayRunDay } from './saturday-run-day'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'recommendation-notification': recommendationNotification,
@@ -35,4 +36,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'rsvp-notification': rsvpNotification,
   'saturday-reminder': saturdayReminder,
   'hat-sale-notification': hatSaleNotification,
+  'saturday-run-day': saturdayRunDay,
 }

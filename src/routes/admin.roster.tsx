@@ -182,6 +182,9 @@ function AdminRosterPage() {
           Everyone who has RSVP'd, when they signed up, and whether the 2026 waiver is on file. This page is never public
           and is excluded from search engines.
         </p>
+        <a href="/admin/saturday-list" className="mt-3 inline-block text-sm text-foreground underline">
+          This Saturday's list and run-day email
+        </a>
         {data && (
           <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">
             {data.totals.people} runners · {data.totals.rsvps} RSVPs · {data.totals.withWaiver} waivers on file
