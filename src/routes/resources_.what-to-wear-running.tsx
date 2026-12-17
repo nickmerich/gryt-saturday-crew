@@ -387,7 +387,7 @@ function WhatToWearPage() {
         >
           National Weather Service wind chill formula
         </a>
-        . If you feel slightly cold in the Peterswood Park lot at 6:55, you got it right.
+        . If you feel slightly cold in the Valley Brook Road lot at 6:55, you got it right.
       </p>
 
       <GH2 id="pittsburgh">What makes Pittsburgh different</GH2>

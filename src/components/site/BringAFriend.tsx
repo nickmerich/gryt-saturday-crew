@@ -5,7 +5,7 @@ import { track } from "@/lib/analytics";
 export const FRIEND_INVITE_URL = "https://grytrunclub.com/?utm_source=friend";
 
 export function friendInviteText(dateLabel?: string) {
-  return `I'm running with GRYT this Saturday${dateLabel ? ` (${dateLabel})` : ""} at 7 AM, Peterswood Park lot in McMurray. Free, no-drop, every pace. Come with me: ${FRIEND_INVITE_URL}`;
+  return `I'm running with GRYT this Saturday${dateLabel ? ` (${dateLabel})` : ""} at 7 AM, 212 Valley Brook Road in McMurray. Free, no-drop, every pace. Come with me: ${FRIEND_INVITE_URL}`;
 }
 
 /**

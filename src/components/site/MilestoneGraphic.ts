@@ -64,7 +64,7 @@ export async function renderMilestoneGraphic(opts: {
 
   ctx.fillStyle = "#fff";
   ctx.font = `600 36px ${body}`;
-  ctx.fillText("Saturdays 7 AM · Peterswood Park, McMurray", 96, 1206);
+  ctx.fillText("Saturdays 7 AM · Valley Brook Rd, McMurray", 96, 1206);
   ctx.fillStyle = blue;
   ctx.fillText("grytrunclub.com/milestones", 96, 1252);
 
