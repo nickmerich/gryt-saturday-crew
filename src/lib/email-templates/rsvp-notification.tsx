@@ -20,6 +20,7 @@ interface Props {
   submittedAt?: string
   partySize?: number
   firstTimer?: boolean
+  pace?: string
   song?: string
 }
 
@@ -33,6 +34,7 @@ const Email = ({
   submittedAt,
   partySize = 1,
   firstTimer = false,
+  pace,
   song,
 }: Props) => {
   const when = submittedAt
@@ -63,6 +65,7 @@ const Email = ({
               value={partySize > 1 ? `${partySize} (bringing ${partySize - 1})` : '1'}
             />
             <Row label="First time" value={firstTimer ? 'Yes — say hello' : 'No'} />
+            {pace && <Row label="Pace" value={pace} />}
             {song && <Row label="Song" value={song} />}
             <Row label="Source" value={source} />
             <Row label="Event" value={eventLabel} />
@@ -100,6 +103,7 @@ export const template = {
     submittedAt: new Date().toISOString(),
     partySize: 2,
     firstTimer: true,
+    pace: 'Easy run',
     song: 'Dreams - Fleetwood Mac',
   },
 } satisfies TemplateEntry

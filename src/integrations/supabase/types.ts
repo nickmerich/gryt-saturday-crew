@@ -509,6 +509,7 @@ export type Database = {
           notion_member_page_id: string | null
           notion_synced: boolean
           notion_synced_at: string | null
+          pace: string | null
           party_size: number
           song: string | null
           song_credit_ok: boolean
@@ -531,6 +532,7 @@ export type Database = {
           notion_member_page_id?: string | null
           notion_synced?: boolean
           notion_synced_at?: string | null
+          pace?: string | null
           party_size?: number
           song?: string | null
           song_credit_ok?: boolean
@@ -552,6 +554,7 @@ export type Database = {
           notion_member_page_id?: string | null
           notion_synced?: boolean
           notion_synced_at?: string | null
+          pace?: string | null
           party_size?: number
           song?: string | null
           song_credit_ok?: boolean

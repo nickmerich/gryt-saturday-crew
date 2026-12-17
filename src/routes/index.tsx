@@ -1,4 +1,5 @@
 import { GrytBear, GrytBrand } from "@/components/site/BrandMarks";
+import { isRsvpEmail, RSVP_PACES, type RsvpPace } from "@/lib/rsvp-pace";
 import latestRunPhoto from "@/assets/photos/gryt-saturday-run-november-2026.jpg.asset.json";
 import heroPhoto640 from "@/assets/img/gryt-saturday-run-november-2026-640.webp";
 import heroPhoto768 from "@/assets/img/gryt-saturday-run-november-2026-768.webp";
@@ -625,6 +626,7 @@ function RSVP() {
   const [source, setSource] = useState("");
   const [partySize, setPartySize] = useState(1);
   const [firstTimer, setFirstTimer] = useState(false);
+  const [pace, setPace] = useState<RsvpPace | null>(null);
   const [song, setSong] = useState("");
   const [songCreditOk, setSongCreditOk] = useState(false);
   const [submittedParty, setSubmittedParty] = useState(1);
@@ -694,9 +696,25 @@ function RSVP() {
 
   const submit = async () => {
     if (!name.trim() || !contact.trim()) {
-      setError("Add your name and an email or phone so we can send the reminder.");
+      setError("Add your name and email so we can send your confirmation.");
       track("rsvp_submit_blocked", {
         reason: "missing_contact",
+        hero_variant: heroVariant ?? "unknown",
+      });
+      return;
+    }
+    if (!isRsvpEmail(contact)) {
+      setError("That email doesn't look right. Check it so your confirmation arrives.");
+      track("rsvp_submit_blocked", {
+        reason: "invalid_email",
+        hero_variant: heroVariant ?? "unknown",
+      });
+      return;
+    }
+    if (!pace) {
+      setError("Pick your pace so we know who you'll run with.");
+      track("rsvp_submit_blocked", {
+        reason: "missing_pace",
         hero_variant: heroVariant ?? "unknown",
       });
       return;
@@ -739,6 +757,7 @@ function RSVP() {
               heroVariant: heroVariant ?? null,
               partySize,
               firstTimer,
+              pace,
               // Song only rides along with the Saturday RSVP.
               ...(d === "sat" && song.trim()
                 ? { song: song.trim(), songCreditOk }
@@ -768,6 +787,7 @@ function RSVP() {
         day_count: selected.length,
         party_size: partySize,
         first_timer: firstTimer,
+        pace,
         has_song: Boolean(song.trim()),
         song_credit_ok: Boolean(song.trim()) && songCreditOk,
         contact_kind: contactIsEmail ? "email" : "phone",
@@ -887,18 +907,22 @@ function RSVP() {
                   type: "text",
                 },
                 {
-                  label: "Email or phone",
-                  placeholder: "So we can send the reminder",
+                  label: "Email",
+                  placeholder: "So we can send your confirmation",
                   value: contact,
                   set: setContact,
-                  type: "text",
+                  type: "email",
                 },
               ].map((f) => (
                 <div key={f.label}>
-                  <label className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-1.5">
+                  <label htmlFor={`rsvp-${f.type}`} className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                     {f.label}
                   </label>
                   <input
+                    id={`rsvp-${f.type}`}
+                    type={f.type}
+                    inputMode={f.type === "email" ? "email" : "text"}
+                    autoComplete={f.type === "email" ? "email" : "given-name"}
                     value={f.value}
                     onChange={(e) => f.set(e.target.value)}
                     placeholder={f.placeholder}
@@ -906,6 +930,26 @@ function RSVP() {
                   />
                 </div>
               ))}
+              <div id="rsvp-pace-label" className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+                Your pace
+              </div>
+              <div role="group" aria-labelledby="rsvp-pace-label" className="grid grid-cols-2 gap-2 mb-4">
+                {RSVP_PACES.map((p) => (
+                  <button
+                    key={p.value}
+                    type="button"
+                    onClick={() => setPace(p.value)}
+                    aria-pressed={pace === p.value}
+                    className={`min-h-12 border-[1.5px] px-2 py-3 text-sm font-bold transition-colors ${
+                      pace === p.value
+                        ? "border-ink bg-blue text-ink"
+                        : "border-[#cfcabe] bg-white text-ink hover:border-ink"
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
               <label className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-1.5">
                 How many coming?
               </label>
@@ -1048,6 +1092,7 @@ function RSVP() {
                 setSource("");
                 setPartySize(1);
                 setFirstTimer(false);
+                setPace(null);
 
 
               }}

@@ -7,6 +7,7 @@ import {
   occurrenceCalendarUrl,
   validateEventRef,
 } from '@/lib/run-schedule'
+import { paceLabel, RSVP_PACE_VALUES } from '@/lib/rsvp-pace'
 import { normalizeSong, SONG_MAX } from '@/lib/soundtrack'
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
@@ -22,6 +23,8 @@ const RsvpSchema = z.object({
   heroVariant: z.enum(['a', 'b']).optional().nullable(),
   partySize: z.coerce.number().int().min(1).max(10).optional().default(1),
   firstTimer: z.boolean().optional().default(false),
+  // Optional so an older open tab without the pace picker still saves.
+  pace: z.enum(RSVP_PACE_VALUES).optional().nullable(),
   // Saturday Soundtrack: optional song, plus explicit opt-in to be credited.
   song: z.string().max(SONG_MAX * 2).optional().nullable(),
   songCreditOk: z.boolean().optional().default(false),
@@ -90,6 +93,7 @@ export const Route = createFileRoute('/api/public/rsvp')({
           partySize,
           firstTimer,
         } = parsed.data
+        const pace = parsed.data.pace ?? null
         const song = normalizeSong(parsed.data.song)
         // A credit only means something when there is a song to credit.
         const songCreditOk = Boolean(song) && parsed.data.songCreditOk === true
@@ -127,6 +131,7 @@ export const Route = createFileRoute('/api/public/rsvp')({
           hero_variant: heroVariant ?? null,
           party_size: partySize,
           first_timer: firstTimer,
+          ...(pace ? { pace } : {}),
           user_agent: userAgent,
         }
         let { data: inserted, error: insertError } = await supabase
@@ -169,6 +174,7 @@ export const Route = createFileRoute('/api/public/rsvp')({
               submittedAt,
               partySize,
               firstTimer,
+              pace: paceLabel(pace) ?? undefined,
               song: song ?? undefined,
             },
             `rsvp-notify-${rsvpId}`,
@@ -190,6 +196,7 @@ export const Route = createFileRoute('/api/public/rsvp')({
                 name,
                 eventLabel: resolvedEventLabel,
                 calendarUrl: calHref,
+                pace: paceLabel(pace) ?? undefined,
                 stravaUrl: 'https://www.strava.com/clubs/1708552',
               },
               `rsvp-confirm-${rsvpId}`,

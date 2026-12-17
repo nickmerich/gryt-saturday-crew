@@ -231,6 +231,7 @@ function AdminRosterPage() {
                 <div className="text-xs text-muted-foreground mt-0.5 break-all">{row.contact || 'No contact given'}</div>
               </div>
               <div className="text-xs text-muted-foreground min-w-[170px]">
+                <div className="text-foreground">Pace · {row.pace ?? 'Not given'}</div>
                 <div>First RSVP · {formatStamp(row.firstRsvp)}</div>
                 <div>
                   Latest RSVP · {formatStamp(row.lastRsvp)}

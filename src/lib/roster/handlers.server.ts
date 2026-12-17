@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { paceLabel } from '@/lib/rsvp-pace'
 import { isAdminEmail } from '@/lib/admin/allowlist'
 import type { RosterEntry } from './types'
 
@@ -54,7 +55,7 @@ export async function adminRoster(request: Request) {
   if (!actor) return json({ error: 'Sign in with an existing GRYT admin account.' }, 403)
 
   const [rsvpResult, waiverResult] = await Promise.all([
-    db.from('rsvps').select('id,name,contact,event_label,created_at').order('created_at', { ascending: false }).limit(2000),
+    db.from('rsvps').select('id,name,contact,event_label,pace,created_at').order('created_at', { ascending: false }).limit(2000),
     db.from('waiver_signatures').select('full_name,email,signed_on,season,waiver_version').order('signed_on', { ascending: false }).limit(2000),
   ])
 
@@ -84,6 +85,8 @@ export async function adminRoster(request: Request) {
       existing.rsvpCount += 1
       if (createdAt < existing.firstRsvp) existing.firstRsvp = createdAt
       if (createdAt > existing.lastRsvp) existing.lastRsvp = createdAt
+      // Rows arrive newest first, so the first pace seen is the latest one.
+      if (!existing.pace) existing.pace = paceLabel(row.pace)
       const label = (row.event_label as string) ?? ''
       if (label && !existing.eventLabels.includes(label)) existing.eventLabels.push(label)
       continue
@@ -103,6 +106,7 @@ export async function adminRoster(request: Request) {
       firstRsvp: createdAt,
       lastRsvp: createdAt,
       rsvpCount: 1,
+      pace: paceLabel(row.pace),
       eventLabels: (row.event_label as string) ? [row.event_label as string] : [],
       waiver,
     })
