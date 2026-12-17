@@ -30,6 +30,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as RunsRouteImport } from './routes/runs'
+import { Route as SaturdayRouteImport } from './routes/saturday'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
@@ -214,6 +215,11 @@ const ReviewRoute = ReviewRouteImport.update({
 const RunsRoute = RunsRouteImport.update({
   id: '/runs',
   path: '/runs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaturdayRoute = SaturdayRouteImport.update({
+  id: '/saturday',
+  path: '/saturday',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -663,6 +669,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -766,6 +773,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -870,6 +878,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -975,6 +984,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -1078,6 +1088,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -1181,6 +1192,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -1285,6 +1297,7 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   ReviewRoute: typeof ReviewRoute
   RunsRoute: typeof RunsRoute
+  SaturdayRoute: typeof SaturdayRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
@@ -1513,6 +1526,13 @@ declare module '@tanstack/react-router' {
       path: '/runs'
       fullPath: '/runs'
       preLoaderRoute: typeof RunsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saturday': {
+      id: '/saturday'
+      path: '/saturday'
+      fullPath: '/saturday'
+      preLoaderRoute: typeof SaturdayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -2111,6 +2131,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   ReviewRoute: ReviewRoute,
   RunsRoute: RunsRoute,
+  SaturdayRoute: SaturdayRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,

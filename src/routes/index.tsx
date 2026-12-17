@@ -795,6 +795,12 @@ function RSVP() {
           <p className="text-[17px] leading-[1.6] text-paper/80 max-w-[440px]">
             One note Friday. One wave Saturday morning. That's it.
           </p>
+          <Link
+            to="/saturday"
+            className="mt-5 inline-flex min-h-11 items-center text-[14px] font-semibold text-blue underline underline-offset-4 hover:text-paper transition-colors"
+          >
+            See Saturday's run details, weather &amp; post-run coffee →
+          </Link>
         </div>
 
         <div className="min-w-0 scroll-mt-24 bg-paper text-ink p-5 sm:p-7 md:p-9 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
@@ -1193,6 +1199,12 @@ function RSVPConfirmation({
           </a>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link
+            to="/saturday"
+            className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink hover:text-ink/70 underline underline-offset-4"
+          >
+            Saturday details, weather &amp; coffee →
+          </Link>
           {days.map((d) => (
             <a
               key={d}
