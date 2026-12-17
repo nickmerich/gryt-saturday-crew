@@ -25,7 +25,8 @@
 - Runner reviews live in service-only runner_reviews; public reads go through a server function that returns approved rows with first name only, and moderation reuses the admin email allowlist.
 - The site theme is light: page surfaces use bg-background/text-foreground tokens and baby blue is reserved for fills, borders and highlights; never use it for small essential text on white.
 - Homepage dark bands (hero, RSVP) use bg-ink/text-paper with the `on-dark` class for visible focus rings; scroll-in animation goes through Reveal + useScrollReveal in src/components/site/HomeSections.tsx, which hides blocks only after hydration so content stays readable without scripts.
-- Homepage partner marquee uses transparent equal-sized slots on the page background, CSS-only desaturation and multiply blending, and name fallbacks for missing or failed logos; source artwork stays unaltered and visible pause/reduced-motion controls preserve accessibility.
+- The homepage follows the owner's fixed section order (hero, collage, ritual, RSVP, one plan block, hat, quiet partner link) recorded in project memory, so the crew leads and facts appear once; do not re-add stats, countdowns or partner strips there.
+- The partner marquee component (kept for reuse, off the homepage) uses transparent equal-sized slots on the page background, CSS-only desaturation and multiply blending, and name fallbacks for missing or failed logos; source artwork stays unaltered and visible pause/reduced-motion controls preserve accessibility.
 
 ## Merch inventory
 - Homepage hat promotion uses the shared feature's homepage variant below RSVP, without catalog reads or stock claims, to keep the free-run action primary and inventory out of prerendered content.

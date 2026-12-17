@@ -12,15 +12,14 @@ import heroAvif1536 from "@/assets/photos/gryt-home-hero-1536.avif.asset.json";
 import nickLauraImg from "@/assets/img/nick-laura.webp";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE_TITLE, SITE_DESCRIPTION } from "./__root";
-import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signWaiver } from "@/lib/waiver.functions";
 import { clearSignupSession, loadSignupSession } from "@/lib/signup-session.functions";
 import { SaturdayWeather } from "@/components/site/SaturdayWeather";
-import { MontourRouteMap } from "@/components/site/MontourRouteMap";
+import { ROUTE_URL } from "@/components/site/MontourRouteMap";
 import { ClubStats } from "@/components/site/ClubStats";
 import { useRegularsLabel } from "@/hooks/useRegularsLabel";
-import { PartnersStrip, homePartnersQuery } from "@/components/site/PartnersStrip";
 import { RunnerReviews } from "@/components/site/RunnerReviews";
 import { FeaturedEvent } from "@/components/site/FeaturedEvent";
 import { Button } from "@/components/ui/button";
@@ -40,8 +39,6 @@ import {
   nextSaturdayISOs,
   nextSaturdayIcsDataUrl,
   nextSaturdayIcsFilename,
-  SKIPPED_RUN_DATES,
-  upcomingRunSaturday,
   getOccurrence,
   upcomingOccurrences,
 
@@ -59,12 +56,10 @@ import photo7 from "@/assets/photos/run-club-7.jpg.asset.json";
 import photo8 from "@/assets/photos/run-club-8.jpg.asset.json";
 import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
 import { SupportBlock } from "@/components/SupportBlock";
-import { LearnDoorway } from "@/components/site/LearnDoorway";
 import { BringAFriend } from "@/components/site/BringAFriend";
-import { LastRunStrip } from "@/components/site/LastRunStrip";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
-import { FirstSaturday, Reveal, SocialProofBar, StickyRsvpBar, useScrollReveal } from "@/components/site/HomeSections";
+import { FirstSaturday, Reveal, StickyRsvpBar, useScrollReveal } from "@/components/site/HomeSections";
 
 const heroImgAsset = photo1;
 // Crew photo from the latest Saturday run. The upload is a 1 MB JPEG, so the page
@@ -144,10 +139,6 @@ const skippedThisWeek = () => {
 
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => {
-    // Below-the-fold partners must not delay the hero's streamed first paint.
-    void context.queryClient.prefetchQuery(homePartnersQuery);
-  },
   head: () => ({
     meta: [
       { title: SITE_TITLE },
@@ -281,7 +272,7 @@ const STRAVA_CLUB = "https://www.strava.com/clubs/1708552";
 // Recurring Google Calendar links (America/New_York).
 export const SAT_CAL_URL =
   "https://www.google.com/calendar/render?action=TEMPLATE" +
-  "&text=" + encodeURIComponent("GRYT Run — Saturday Morning") +
+  "&text=" + encodeURIComponent("GRYT Run · Saturday Morning") +
   "&dates=20260103T070000/20260103T080000" +
   "&recur=" + encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=SA") +
   "&ctz=America/New_York" +
@@ -289,82 +280,12 @@ export const SAT_CAL_URL =
   "&details=" + encodeURIComponent("All paces. All parents. 7 AM sharp. Coffee in the lot after. Strava: " + STRAVA_CLUB);
 
 
-// Milliseconds until the next Saturday 7:00 AM in America/New_York.
-// Uses toLocaleString to translate "now" into NY wall time so DST is handled
-// implicitly. Returns 0 during the live window (Sat 7:00–7:59 AM ET).
-function msUntilNextSaturday7amET(from: Date = new Date()): number {
-  const nyNow = new Date(from.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  // Live window only counts on a Saturday the club is actually running.
-  const todayKey = `${nyNow.getFullYear()}-${String(nyNow.getMonth() + 1).padStart(2, "0")}-${String(nyNow.getDate()).padStart(2, "0")}`;
-  if (nyNow.getDay() === 6 && nyNow.getHours() === 7 && !SKIPPED_RUN_DATES.includes(todayKey)) {
-    return 0;
-  }
-  const sat = upcomingRunSaturday(nyNow);
-  const target = new Date(sat);
-  target.setHours(7, 0, 0, 0);
-  return Math.max(0, target.getTime() - nyNow.getTime());
-}
-
-
-function RunCountdown({ className = "" }: { className?: string }) {
-  const [ms, setMs] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setMs(msUntilNextSaturday7amET());
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  // Reserve height on SSR/first paint to avoid layout shift.
-  if (ms === null) {
-    return <div className={className} aria-hidden="true" style={{ minHeight: 148 }} />;
-  }
-
-  const live = ms === 0;
-  const totalSec = Math.floor(ms / 1000);
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
-  const seconds = totalSec % 60;
-  const pad = (n: number) => n.toString().padStart(2, "0");
-  const dateLabel = new Date(canonicalOccurrence().startUtc).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-    timeZone: "America/New_York",
-  });
-
-  return (
-    <div className={`border border-paper/25 bg-ink/60 px-4 py-4 sm:px-5 ${className}`} style={{ minHeight: 148 }}>
-      <div className="eyebrow mb-1.5 text-blue">{live ? "We're running right now" : "Next run"}</div>
-      <p className="text-[17px] font-semibold leading-snug text-paper">{dateLabel} · 7:00 AM</p>
-      <p className="mt-0.5 text-[15px] leading-snug text-paper/85">212 Valley Brook Road, McMurray</p>
-      {live ? (
-        <div className="display-condensed mt-3 text-[32px] leading-none text-paper">Live now · trailhead</div>
-      ) : (
-        <div
-          className="mt-3 flex items-end gap-5 tabular-nums text-paper sm:gap-7"
-          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
-          role="timer"
-          aria-live="off"
-          aria-label={`Countdown to the next run: ${days} days, ${hours} hours, ${minutes} minutes`}
-        >
-          {[
-            [days, "DAYS"],
-            [hours, "HRS"],
-            [minutes, "MIN"],
-            [seconds, "SEC"],
-          ].map(([n, u]) => (
-            <div key={u as string} className="flex flex-col items-start">
-              <span className="text-[clamp(28px,8vw,40px)] font-bold leading-none">{pad(n as number)}</span>
-              <span className="mt-1 text-[11px] tracking-[0.18em] text-paper/80">{u}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      <Link to="/calendar" className="mt-4 inline-flex min-h-12 items-center text-sm font-semibold text-paper underline underline-offset-4 hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">View upcoming runs</Link>
-    </div>
-  );
+/** Next run, read from the run schedule. Never a hardcoded date. */
+function nextRunLine(): string {
+  const start = new Date(canonicalOccurrence().startUtc);
+  const date = start.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "America/New_York" });
+  const time = start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+  return `${date}, ${time}`;
 }
 
 type RsvpDay = "sat";
@@ -502,29 +423,24 @@ function Hero() {
         />
       </picture>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-40% via-ink/65 via-60% to-ink/15 md:from-0% md:via-ink/75 md:via-50% md:to-ink/30" />
-      <div className="w-full px-5 pb-10 pt-24 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
-        <p className="eyebrow mb-4 text-paper">GRYT Run Club · Saturdays · 7 AM</p>
-        <h1 className="display max-w-[1100px] text-[clamp(40px,11.5vw,112px)] uppercase text-paper">
+      <div className="w-full px-5 pb-8 pt-16 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
+        <GrytBear className="h-28 w-28 md:h-44 md:w-44" />
+        <h1 className="display-condensed mt-4 text-[clamp(50px,13.5vw,128px)] text-paper md:mt-6">
           Do hard things <span className="text-blue md:block">together.</span>
         </h1>
-        <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-paper md:text-[20px]">
-          Free Saturday group run in Pittsburgh's South Hills. All paces welcome.
+        <p className="mt-4 max-w-[520px] text-[18px] leading-[1.45] text-paper md:text-[20px]">
+          Saturday, 7 AM. Same lot. All paces. Nobody left behind.
         </p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <a
-            href="#join"
-            className="inline-flex min-h-14 items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px"
-          >
-            RSVP for Saturday
-          </a>
-          <a
-            href="#first"
-            className="inline-flex min-h-12 items-center justify-center border-2 border-paper/80 px-6 font-condensed text-lg font-bold uppercase tracking-[0.04em] text-paper transition-colors hover:border-blue hover:text-blue active:translate-y-px"
-          >
-            First time? Start here
-          </a>
-        </div>
-        <RunCountdown className="mt-7 max-w-[520px]" />
+        <a
+          href="#join"
+          className="mt-6 inline-flex min-h-14 w-full items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px sm:w-auto"
+        >
+          RSVP for Saturday
+        </a>
+        <p className="mt-5 text-[15px] leading-snug text-paper">
+          <span className="font-semibold">Next run: {nextRunLine()}</span>
+          <span className="block text-paper/85">212 Valley Brook Road, McMurray</span>
+        </p>
       </div></div>
     </section>
   );
@@ -721,7 +637,7 @@ function RSVP() {
     }
     const selected = (Object.keys(days) as RsvpDay[]).filter((d) => days[d]);
     if (selected.length === 0) {
-      setError("Confirm Saturday to lock it in.");
+      setError("Confirm Saturday to save your spot.");
       track("rsvp_submit_blocked", {
         reason: "no_day_selected",
         hero_variant: heroVariant ?? "unknown",
@@ -877,8 +793,7 @@ function RSVP() {
             RSVP for this Saturday.
           </h2>
           <p className="text-[17px] leading-[1.6] text-paper/80 max-w-[440px]">
-            Tell us you're coming and we'll send one nudge Friday and a wave Saturday morning.
-            That's it. No spam, no funnel — just a standing invite to the trailhead.
+            One note Friday. One wave Saturday morning. That's it.
           </p>
         </div>
 
@@ -1059,7 +974,7 @@ function RSVP() {
                 className="w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                {submitting ? "Sending…" : "Lock it in →"}
+                {submitting ? "Sending…" : "I'm in."}
               </button>
               <p className="mt-3.5 text-xs leading-[1.5] text-ink/55 text-center">
                 Free, always. One reminder Friday, one Saturday. Unsubscribe anytime.
@@ -1101,52 +1016,52 @@ function RSVP() {
 
         </div>
 
-        <div className="min-w-0">
-          <div id="details" className="scroll-mt-24 border-t-2 border-paper/70 max-w-[440px]">
-            {([
-              ["When", <>Every Saturday · 7:00 AM<span className="block text-[13px] font-normal text-paper/75 mt-0.5">Next: Saturday, {new Date(canonicalOccurrence().startUtc).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" })}</span></>],
-              ["Where", <>212 Valley Brook Road, McMurray · <a href="https://www.google.com/maps/dir/?api=1&destination=212%20Valley%20Brook%20Road%2C%20McMurray%2C%20PA" target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">Get directions</a></>],
-              ["Route", "Montour / Peters Trail · Peters Township & Upper St. Clair"],
-              ["Distance", "About 4 miles · out and back"],
-              ["Pace", "Walk, jog, run · all welcome"],
-              ["Cost", "Free, always"],
-              ["After", "Coffee, water, sometimes fruit in the lot"],
-              ["First?", "Most people come alone. Show up 10 min early."],
-            ] as [string, ReactNode][]).map(([k, v], i, arr) => (
-              <div
-                key={k}
-                className={`flex justify-between gap-5 py-3.5 ${
-                  i !== arr.length - 1 ? "border-b border-paper/15" : ""
-                }`}
-              >
-                <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-paper/80 shrink-0 basis-[78px] pt-1">
-                  {k}
+      </div>
+    </section>
+  );
+}
+
+/** The one practical block: when, where, route, directions, calendar and weather. */
+function SaturdayPlan() {
+  const rowCls = "grid grid-cols-[84px_minmax(0,1fr)] gap-4 border-b border-foreground/15 py-4";
+  const keyCls = "eyebrow pt-1 text-foreground";
+  const linkCls = "inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4";
+  return (
+    <section id="details" aria-labelledby="plan-title" className="scroll-mt-[68px] border-t border-foreground/15 bg-background px-5 py-14 text-foreground sm:px-12 md:py-20 lg:px-24">
+      <div className="mx-auto max-w-[1180px]">
+        <h2 id="plan-title" className="display-condensed text-[clamp(44px,11vw,88px)]">The plan</h2>
+        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <dl className="min-w-0 border-t-2 border-foreground text-[16px] leading-[1.5]">
+            <div className={rowCls}>
+              <dt className={keyCls}>When</dt>
+              <dd>
+                <span className="font-semibold">Every Saturday, 7:00 AM</span>
+                <span className="block text-foreground/80">Next run: {nextRunLine()}</span>
+                <span className="mt-1 flex flex-wrap gap-x-5">
+                  <a href={nextSaturdayIcsDataUrl()} download={nextSaturdayIcsFilename()} className={linkCls}>Add to Apple or Outlook</a>
+                  <a href={SAT_CAL_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>Add to Google Calendar</a>
                 </span>
-                <span className="text-[15px] md:text-[16px] font-semibold text-right text-paper/90">
-                  {v}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 max-w-[440px]">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.16em] uppercase text-paper/80">Add to calendar</p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={nextSaturdayIcsDataUrl()}
-                download={nextSaturdayIcsFilename()}
-                className="inline-flex items-center border border-paper min-h-12 px-4 py-2.5 text-[15px] font-semibold text-paper transition-colors hover:border-blue"
-              >
-                Apple or Outlook
-              </a>
-              <a
-                href={SAT_CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center border border-paper min-h-12 px-4 py-2.5 text-[15px] font-semibold text-paper transition-colors hover:border-blue"
-              >
-                Google Calendar
-              </a>
+              </dd>
             </div>
+            <div className={rowCls}>
+              <dt className={keyCls}>Where</dt>
+              <dd>
+                <span className="font-semibold">212 Valley Brook Road, McMurray</span>
+                <span className="block text-foreground/80">Free parking in the lot. Meet by the trail sign.</span>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=212%20Valley%20Brook%20Road%2C%20McMurray%2C%20PA" target="_blank" rel="noopener noreferrer" className={linkCls}>Get directions</a>
+              </dd>
+            </div>
+            <div className={rowCls}>
+              <dt className={keyCls}>Route</dt>
+              <dd>
+                <span className="font-semibold">Montour/Peters Trail</span>
+                <span className="block text-foreground/80">About 4 miles, out and back. Flat and paved.</span>
+                <a href={ROUTE_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>Open the route on Strava</a>
+              </dd>
+            </div>
+          </dl>
+          <div className="min-w-0">
+            <SaturdayWeather embedded />
           </div>
         </div>
       </div>
@@ -1192,8 +1107,8 @@ function RSVPConfirmation({
   const masked = maskContact(contact);
 
   const rows: Array<[string, React.ReactNode]> = [
-    ["Runner", name.trim() || "—"],
-    ["Contact", masked || "—"],
+    ["Runner", name.trim() || "Not given"],
+    ["Contact", masked || "Not given"],
     ["RSVP", days.map((d) => DAY_LABEL[d]).join(" · ") || "Saturday · GRYT Run"],
     [
       "Heads",
@@ -1467,10 +1382,10 @@ function RunnerHighlights() {
   const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
   const photos = [
     { src: photo1.url, alt: "GRYT runners standing together at the trailhead", caption: "At the trailhead", layout: "col-span-2 row-span-2", position: "center" },
-    { src: photo6.url, alt: "A group of GRYT runners gathered beside the wooded trail", caption: "Saturday faces", layout: "", position: "center" },
-    { src: photo2.url, alt: "Runners smiling for a group selfie on a sunny morning", caption: "Before the miles", layout: "", position: "center" },
-    { src: photo7.url, alt: "GRYT runners gathered in the parking lot before their run", caption: "Showing up together", layout: "", position: "center" },
-    { src: photo8.url, alt: "A large group of runners posing together after a Saturday run", caption: "After the miles", layout: "", position: "center" },
+    { src: photo6.url, alt: "A group of GRYT runners gathered beside the wooded trail", caption: "Beside the trail", layout: "", position: "center" },
+    { src: photo2.url, alt: "Runners smiling for a group selfie on a sunny morning", caption: "Before the run", layout: "", position: "center" },
+    { src: photo7.url, alt: "GRYT runners gathered in the parking lot before their run", caption: "In the lot", layout: "", position: "center" },
+    { src: photo8.url, alt: "A large group of runners posing together after a Saturday run", caption: "After the run", layout: "", position: "center" },
     { src: photoBridge.url, alt: "Several runners crossing a wooden bridge on the Montour Trail", caption: "On the Montour Trail", layout: "col-span-2", position: "center" },
     { src: photo3.url, alt: "Runners pausing together on the trail under an open morning sky", caption: "Out on the trail", layout: "col-span-2", position: "center" },
   ];
@@ -2754,6 +2669,7 @@ function Footer() {
           <nav aria-label="Run details and policies" className="flex min-w-0 flex-col">
             <h2 className={headCls}>The run</h2>
             <a href="/faq" className={linkCls}>FAQ</a>
+            <Link to="/about" className={linkCls}>About</Link>
             <Link to="/privacy" className={linkCls}>Privacy</Link>
             <Link to="/terms" className={linkCls}>Terms</Link>
             <a href="/terms#sms" className={linkCls}>Text terms</a>
@@ -2761,18 +2677,6 @@ function Footer() {
           </nav>
         </div>
         <div className="eyebrow pt-8 text-foreground/75">© 2026 GRYT Run Club. All rights reserved.</div>
-        <div className="eyebrow pt-3 text-foreground/75">
-          Designed, written, and shipped by{" "}
-          <a
-            href="https://nick.pop.site"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground/75 underline decoration-foreground/20 underline-offset-2 transition-colors hover:decoration-blue"
-          >
-            NICK & LAURA MERICH
-          </a>
-          .
-        </div>
       </div>
     </footer>
   );
@@ -3902,121 +3806,18 @@ function RegionBand() {
 }
 
 function AboutGrytText() {
+  const linkCls = "inline-flex min-h-11 items-center text-[17px] font-semibold text-foreground underline underline-offset-4";
   return (
-    <section
-      id="about-gryt"
-      aria-labelledby="about-gryt-title"
-      className="border-t border-foreground/15 bg-background text-foreground px-6 py-14 sm:px-12 md:py-20 lg:px-24"
-    >
-      <div className="mx-auto max-w-[1080px]">
-        <p className="eyebrow text-foreground mb-4">Free run club · Pittsburgh South Hills</p>
-        <h2
-          id="about-gryt-title"
-          className="display-condensed uppercase text-[clamp(34px,5vw,64px)] leading-[0.95]"
-        >
-          A free Pittsburgh run club for people who aren't fast
-        </h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-2 text-foreground/80 text-[16px] leading-[1.7]">
-          <div className="space-y-4">
-            <p>
-              GRYT Run Club is a free community running group in Pittsburgh's South Hills. We meet every
-              Saturday at 7 AM at 212 Valley Brook Road in McMurray, PA, in Peters Township (Washington
-              County), next to Upper St. Clair and Bethel Park, and run the Montour/Peters Trail, a flat, paved
-              rail trail. The route is roughly four miles out and back, so you can turn around whenever you
-              want and still finish with the group.
-            </p>
-            <p>
-              GRYT is no-drop. Walkers, joggers, comeback runners, and people training for races all start
-              together, and the run ends when the last person finishes. There is no membership, no fee, and no
-              pace requirement. First-timers RSVP on this page and sign a short waiver, and a founder or regular
-              will find you before the start. Afterward, people hang out in the parking lot with coffee.
-            </p>
-            <p>
-              The club was founded by Laura and Nick Merich for former athletes, busy parents, and anyone who
-              misses having a team. It's built to be close to home for runners in McMurray, Peters Township,
-              Upper St. Clair, Bethel Park, and across Washington County.
-            </p>
-            <h3 className="text-foreground font-bold text-[18px]">What makes a run club beginner-friendly?</h3>
-            <p>
-              No pace requirement, a no-drop rule, walkers welcome, an out-and-back route so you can turn
-              early, and coffee after so there's a reason to stay. GRYT offers all five every Saturday. In the
-              South Hills, City of Bridges Run Club's Thursday 6:30 PM run (free with registration, 3 and 5
-              mile options, and a run/walk leader) is a good weeknight option for casual runners too. If you
-              want City of Bridges Run Club alternatives in the South Hills, GRYT is the fixed Saturday morning
-              in McMurray, and Fleet Feet Pittsburgh's free club runs are mostly in the East End. Staying
-              motivated gets easier when the time never changes and someone expects you, which is why the
-              Saturday 7 AM start is fixed and the Milestone Club counts walking.
-            </p>
-          </div>
-          <div className="space-y-4">
-            <h3 className="text-foreground font-bold text-[18px]">Which running groups meet on the Montour Trail?</h3>
-            <p>
-              GRYT Run Club does, every week: Saturdays at 7 AM from 212 Valley Brook Road in McMurray, on the
-              paved Peters Township stretch of the Montour Trail. As of November 2026, it's the only weekly
-              group run we could find on a public schedule that starts on the trail itself. Pittsburgh's bigger
-              clubs meet in the city or at rotating spots, and the Montour Trail Council's calendar is mostly
-              races, walks, and trail work. Our guide to{" "}
-              <Link
-                to="/resources/articles/$slug"
-                params={{ slug: "montour-trail-running-groups" }}
-                className="text-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                running groups on the Montour Trail
-              </Link>{" "}
-              lists who runs on and near it, with days, costs, and sources.
-            </p>
-            <h3 className="text-foreground font-bold text-[18px]">Comparing free run clubs in Pittsburgh?</h3>
-            <p>
-              Pittsburgh has good free options, and the right one is the one you'll keep showing up to. These
-              honest guides compare schedules, cost, and who each club fits:
-            </p>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/resources/playbooks/best-free-running-clubs-pittsburgh-2026" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                  Best free running clubs in Pittsburgh (2026)
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/playbooks/best-free-run-clubs-south-hills-2026" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                  Best free run clubs in the South Hills
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/playbooks/fleet-feet-pittsburgh-vs-independent-run-clubs" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                  GRYT Run Club vs Fleet Feet Pittsburgh
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/playbooks/gryt-vs-parkrun-pittsburgh" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                  GRYT Run Club vs parkrun Pittsburgh
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/playbooks/gryt-vs-city-of-bridges-run-club" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                  GRYT Run Club vs City of Bridges Run Club
-                </Link>
-              </li>
-            </ul>
-            <p>
-              Coming back after a long break? Start with{" "}
-              <Link
-                to="/resources/articles/$slug"
-                params={{ slug: "start-running-again-after-a-long-break" }}
-                className="text-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                how to start running again after a long break
-              </Link>
-              , then read{" "}
-              <Link to="/resources/should-you-join-a-running-club" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                should you join a running club
-              </Link>{" "}
-              and{" "}
-              <Link to="/resources/playbooks/saturday-runs-what-to-expect" className="text-foreground underline underline-offset-4 hover:text-foreground">
-                what to expect on a Saturday run
-              </Link>
-              .
-            </p>
-          </div>
+    <section id="about-gryt" aria-label="About GRYT" className="border-t border-foreground/15 bg-background px-5 py-14 text-foreground sm:px-12 md:py-20 lg:px-24">
+      <div className="mx-auto max-w-[1180px]">
+        <p className="max-w-[640px] text-[18px] leading-[1.6] md:text-[20px]">
+          GRYT is a crew in the South Hills. Every Saturday at 7 AM we meet at 212 Valley Brook Road in McMurray,
+          walk, jog, or run the Montour/Peters Trail, and finish together. No membership. No pace requirement. Most
+          people come alone the first time.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+          <Link to="/resources/playbooks/saturday-runs-what-to-expect" className={linkCls}>What to expect your first Saturday</Link>
+          <Link to="/resources" className={linkCls}>Runner library</Link>
         </div>
       </div>
     </section>
@@ -4029,28 +3830,24 @@ function Landing() {
     <main className="bg-background text-foreground">
       <Nav />
       <Hero />
-      <SocialProofBar />
-      <Reveal><RunnerReviews /></Reveal>
-      <Reveal><Suspense fallback={<div aria-hidden="true" className="min-h-[280px] md:min-h-[340px]" />}><PartnersStrip /></Suspense></Reveal>
+      <Reveal><RunnerHighlights /></Reveal>
       <Reveal><FirstSaturday /></Reveal>
       <Reveal><FeaturedEvent /></Reveal>
       <Reveal><RSVP /></Reveal>
+      <Reveal><SaturdayPlan /></Reveal>
       <Reveal>
-        <div className="px-5 py-14 sm:px-12 md:py-20 lg:px-24">
+        <div className="border-t border-foreground/15 px-5 py-14 sm:px-12 md:py-20 lg:px-24">
           <div className="mx-auto max-w-[1180px]">
             <PittsburghCapFeature homepage />
           </div>
         </div>
       </Reveal>
-      <LastRunStrip />
-      <Reveal><RunnerHighlights /></Reveal>
-      <Reveal><SaturdayWeather /></Reveal>
-      <Reveal><MontourRouteMap /></Reveal>
-      <LearnDoorway />
+      <Reveal><RunnerReviews /></Reveal>
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
         <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-4">
-          <Link to="/about" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Meet Laura & Nick →</Link>
+          <Link to="/about" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">About →</Link>
+          <Link to="/partners" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Partners →</Link>
           <Link to="/faq" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run questions →</Link>
           <Link to="/resources" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Running guides →</Link>
           <Link to="/runs" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run reports →</Link>

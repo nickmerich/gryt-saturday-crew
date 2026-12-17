@@ -95,3 +95,8 @@
 ## Saturday list and run-day email
 - [x] Save pace with each Saturday RSVP, require email, show pace in roster, confirmation and owner alert; one real test signup saved and both emails sent, then removed.
 - [x] Owner confirmed the run-day email goes only to that Saturday's RSVPs. Private /admin/saturday-list shows them with pace and sends one run-day email per runner, from 24 hours before the run until it ends.
+
+## Homepage reset (Dec 17, 2026)
+- [x] Crest hero with Oswald headline, one RSVP button and next run from the schedule; countdown and stat bar removed.
+- [x] Order: collage, ritual, RSVP ("I'm in."), one plan block with weather and Strava route link, hat, quiet partner link; comparison essay replaced by short close and two guide links; footer credit removed.
+- [ ] Replace the header crest with a clean logo master. Blocked: the only large crest in the project is the Lovart export the owner rejected; waiting on the owner's file.

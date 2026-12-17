@@ -72,18 +72,18 @@ export function SocialProofBar() {
 const STEPS = [
   {
     Icon: MapPin,
-    title: "Show up",
-    body: "212 Valley Brook Road, McMurray. 7 AM. Most people come alone. Show up 10 minutes early.",
+    title: "Show up at the lot",
+    body: "A few minutes before 7. Most people come alone the first time.",
   },
   {
     Icon: Footprints,
-    title: "Run your pace",
-    body: "Walk, jog, or run. About 4 miles, out and back. Nobody left behind.",
+    title: "Walk, jog, or run",
+    body: "About 4 miles, out and back. Turn around whenever you want.",
   },
   {
     Icon: Coffee,
-    title: "Coffee + crew after",
-    body: "Coffee, water, sometimes fruit in the lot. Stay for 10 minutes or stay for an hour.",
+    title: "Coffee after",
+    body: "In the lot. Stay ten minutes or stay an hour.",
   },
 ] as const;
 
@@ -95,25 +95,22 @@ export function FirstSaturday() {
       className="scroll-mt-[68px] bg-blue-tint px-5 py-14 text-foreground sm:px-12 md:py-20 lg:px-24"
     >
       <div className="mx-auto max-w-[1180px]">
-        <p className="eyebrow mb-3 text-foreground">First time</p>
         <h2 id="first-saturday-title" className="display-condensed text-[clamp(44px,11vw,88px)]">
-          Your first Saturday
+          How Saturday goes
         </h2>
         <ol className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
-          {STEPS.map(({ Icon, title, body }, i) => (
+          {STEPS.map(({ Icon, title, body }) => (
             <li key={title} className="relative flex min-w-0 gap-4 border-2 border-foreground bg-background p-5 md:flex-col md:gap-6 md:p-7">
               <span className="flex size-14 shrink-0 items-center justify-center bg-blue text-ink md:size-16">
                 <Icon aria-hidden="true" size={28} strokeWidth={1.75} />
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-sm font-bold tracking-[0.1em] text-foreground/70">STEP {i + 1}</p>
-                <h3 className="display-condensed mt-1 text-[30px] leading-none md:text-[38px]">{title}</h3>
+                <h3 className="display-condensed text-[30px] leading-none md:text-[38px]">{title}</h3>
                 <p className="mt-2.5 text-base leading-[1.55] text-foreground/85">{body}</p>
               </div>
             </li>
           ))}
         </ol>
-        <a href="#join" className="btn-primary mt-8 min-h-14 w-full sm:w-auto">RSVP for Saturday</a>
       </div>
     </section>
   );
