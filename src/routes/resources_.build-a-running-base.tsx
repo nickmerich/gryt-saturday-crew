@@ -2,57 +2,55 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import heroAsset from "@/assets/running-base-pittsburgh.png.asset.json";
-import hero768Img from "@/assets/img/running-base-pittsburgh-768.webp";
-import heroImg from "@/assets/img/running-base-pittsburgh.webp";
+import heroImg from "@/assets/img/build-a-running-base.webp";
 
 const SITE = "https://grytrunclub.com";
 const URL = `${SITE}/resources/build-a-running-base`;
 const HERO = `${SITE}${heroAsset.url}`;
 const TITLE = "How to Build a Running Base Before Your First Race · gryt";
+const OG_TITLE = "How to Build a Running Base Before Your First Race: A Base Building Plan";
 const DESCRIPTION =
-  "How to build a running base before race training: how long it takes, how many days a week, what easy pace feels like, and when you're ready for a plan.";
+  "Follow this base building running plan to prep for your first race: 8 to 12 weeks of easy miles, one long run, and a clear path to race training.";
+const OG_DESCRIPTION =
+  "A base building running plan for first-race and comeback runners: how long it takes, how to build weekly volume safely, and when your body is ready for race training.";
 const PUBLISHED = "2026-08-31";
+const MODIFIED = "2026-12-21";
 
 const SECTIONS: Array<{ id: string; label: string }> = [
-  { id: "what", label: "What a running base actually means" },
-  { id: "why", label: "Why the base phase matters more than people think" },
-  { id: "how-long", label: "How long should your base phase be?" },
-  { id: "framework", label: "Building your base: a simple framework" },
-  { id: "easy", label: "What \u201Ceasy\u201D actually feels like" },
-  { id: "mistakes", label: "Common mistakes to avoid" },
-  { id: "ready", label: "When you're ready to train for a race" },
-  { id: "group", label: "Running with others makes it easier" },
-  { id: "faqs", label: "Frequently asked questions" },
+  { id: "what", label: "What is base building in running, and why does it matter?" },
+  { id: "how-long", label: "How long does it take to build a running base?" },
+  { id: "pace", label: "What pace should a base building running plan use?" },
+  { id: "steps", label: "How to build your base, step by step" },
+  { id: "ten-percent", label: "Should you follow the 10 percent rule to avoid injury?" },
+  { id: "ready", label: "How do you know your base is ready for a race plan?" },
+  { id: "faqs", label: "FAQs" },
+  { id: "conclusion", label: "Conclusion" },
 ];
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "How long does it take to build a running base?",
-    a: "For most new or returning runners, 8 to 12 weeks of consistent easy running three to four days per week is enough to establish a solid base. If you already run regularly, 4 to 6 weeks of stable mileage may be sufficient before starting a race plan.",
+    q: "Can I take walk breaks during base building?",
+    a: "Yes. Walk breaks are a tool, not a setback. Running for 2 minutes and walking for 1 still trains your body to handle the work. They train your body to handle the work while you build the habit.",
   },
   {
-    q: "What pace should I run during base building?",
-    a: "Easy pace — conversational, no gasping. On a perceived effort scale of 1 to 10, aim for a 4 or 5. Most beginners run their easy days too fast, which slows recovery and increases injury risk.",
+    q: "Should I do speed work during a base phase?",
+    a: "No. Save intervals and tempo runs for your race plan. The base phase is for easy aerobic running. The exception is a few relaxed strides of 15 to 20 seconds at the end of an easy run once or twice a week, which keep your legs lively without adding real intensity.",
   },
   {
-    q: "Can I build a running base while training for a race?",
-    a: "If your race is far enough out, yes. But if you're already registered for something in the next 8 weeks and haven't been running consistently, scale back expectations and focus on finishing safely rather than following a full training plan.",
+    q: "Is building a base for a 5K different from building one for a marathon?",
+    a: "The method is the same: easy running, gradual volume, one long run. The difference is how much you need before starting the plan. A short race asks for a steady three-day habit. A marathon asks for far more weekly volume and a much longer long run, so the base phase takes more time.",
   },
   {
-    q: "How many days a week should I run during base building?",
-    a: "Start with three days. Once that feels manageable for four to six weeks, add a fourth. More frequency beats longer individual runs when you're building from scratch.",
+    q: "How many miles make a solid running base?",
+    a: "Some coaches suggest a cumulative total of several hundred miles as a rough yardstick. Treat it as a reference point, not a rule. Time and consistency tell you more. If you can run your usual week without lingering soreness, and your easy runs feel easy, your base is doing its job.",
   },
   {
-    q: "Is it okay to walk during runs in the base phase?",
-    a: "Yes. Walk breaks are a tool, not a setback. Running for 2 minutes and walking for 1 is still training your body to adapt. As your fitness improves, the walk breaks naturally get shorter.",
+    q: "Should I follow the 10 percent rule?",
+    a: "It is a fine conservative habit, but it is not proven to prevent injury. Pair it with a cap on any single run relative to your longest run in the past month, plus strength work, sleep, and deload weeks. Those habits protect you better than a single percentage does.",
   },
   {
-    q: "What's the 10 percent rule and should I follow it?",
-    a: "The 10 percent rule means not increasing your total weekly mileage by more than 10 percent from one week to the next. It's conservative, but it's widely used because it reduces overuse injury risk — and it's a good habit to build before race training adds more stress.",
-  },
-  {
-    q: "How do I know when my base is ready for a training plan?",
-    a: "When you can run three to four days a week consistently without soreness carrying over between sessions, and your easy runs feel genuinely comfortable. A long run of 3 to 4 miles without stopping is also a useful benchmark before starting most beginner race plans.",
+    q: "Do I need a running group to build a base?",
+    a: "No, but it helps. Easy miles are easy to skip when nothing is on the calendar. GRYT Run Club meets every Saturday at 7 AM on the Montour/Peters Trail in McMurray, PA. It is free, and it gives your long run a standing appointment. It does not provide a training plan.",
   },
 ];
 
@@ -66,18 +64,19 @@ export const Route = createFileRoute("/resources_/build-a-running-base")({
         content:
           "running base, base building, how to start running, first race training, easy pace, 10 percent rule, beginner runner, Pittsburgh run club",
       },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: OG_TITLE },
+      { property: "og:description", content: OG_DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "og:url", content: URL },
       { property: "og:site_name", content: "gryt run club" },
       { property: "og:image", content: HERO },
       { property: "article:published_time", content: PUBLISHED },
+      { property: "article:modified_time", content: MODIFIED },
       { property: "article:author", content: "Nick Merich" },
       { property: "article:section", content: "Training" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:title", content: OG_TITLE },
+      { name: "twitter:description", content: OG_DESCRIPTION },
       { name: "twitter:image", content: HERO },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -90,7 +89,7 @@ export const Route = createFileRoute("/resources_/build-a-running-base")({
           headline: "How to Build a Running Base Before Your First Race",
           description: DESCRIPTION,
           datePublished: PUBLISHED,
-          dateModified: PUBLISHED,
+          dateModified: MODIFIED,
           author: { "@type": "Person", name: "Nick Merich" },
           publisher: { "@type": "Organization", name: "gryt run club", url: SITE },
           mainEntityOfPage: URL,
@@ -133,14 +132,6 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
-function H3({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="text-foreground font-bold text-[18px] md:text-[20px] mt-8 mb-1.5">
-      {children}
-    </h3>
-  );
-}
-
 function RunningBasePage() {
   return (
     <main className="bg-background text-foreground">
@@ -150,21 +141,20 @@ function RunningBasePage() {
           <Link to="/resources" className="eyebrow text-foreground hover:text-foreground transition-colors">
             ← All resources
           </Link>
-          <p className="eyebrow text-foreground mt-8 mb-5">TRAINING · 8 MIN READ</p>
+          <p className="eyebrow text-foreground mt-8 mb-5">TRAINING · 9 MIN READ</p>
           <h1 className="display-condensed uppercase text-[clamp(40px,7vw,96px)] leading-[0.95]">
             How to Build a Running Base Before Your First Race
           </h1>
           <p className="mt-7 text-foreground/75 text-lg md:text-xl leading-[1.55]">
-            The unglamorous weeks that decide whether race day feels good or
-            feels like survival.
+            A base building running plan is 8 to 12 weeks of mostly easy,
+            conversational running, usually three to four days a week, before
+            any race-specific training.
           </p>
 
           <figure className="mt-10 border border-foreground/15">
             <img
               src={heroImg}
-              srcSet={`${hero768Img} 768w, ${heroImg} 1536w`}
-              sizes="(max-width: 808px) 100vw, 760px"
-              alt="Runner on a Pittsburgh road at dawn with the city skyline behind and a blue arrow climbing ahead"
+              alt="Runner jogging an easy pace on a quiet trail at sunrise during base building"
               width={1536}
               height={1024}
               loading="eager"
@@ -191,196 +181,313 @@ function RunningBasePage() {
 
           <div className="mt-12 space-y-5 text-foreground/85 text-[16px] md:text-[17px] leading-[1.7]">
             <p>
-              Most people who sign up for their first race make the same
-              mistake: they skip straight to race-specific training and wonder
-              why their legs feel wrecked by week three. Building a running base
-              first changes everything. It's the difference between surviving a
-              race and actually enjoying it.
+              A base building running plan is 8 to 12 weeks of mostly easy,
+              conversational running, usually three to four days a week, before
+              any race-specific training. You hold the pace easy, build volume
+              gradually, add one long run and optional strides, and start your
+              race plan only once the miles feel routine.
             </p>
             <p>
-              This guide covers what a running base actually is, why it matters
-              before any training plan kicks in, and how to build one that fits
-              a real schedule.
+              This guide is for first-race runners and comeback runners. It
+              covers what a base is, how long it takes, and the steps to build
+              one.
             </p>
 
-            <H2 id="what">What a running base actually means</H2>
+            <H2 id="what">What is base building in running, and why does it matter?</H2>
             <p>
-              A running base is the period of consistent, easy running you do
-              before structured race training begins. No intervals, no tempo
-              runs, no pace targets. Just regular miles at a conversational
-              effort, repeated week after week until your body adapts.
+              Base building is a stretch of consistent, easy running that comes
+              before structured race training. No intervals, no tempo runs, no
+              pace targets. You run at a conversational effort, week after week,
+              until your body adapts to the work.
             </p>
             <p>
-              Think of it as conditioning your tendons, joints, and
-              cardiovascular system to handle what's coming. Muscles respond to
-              training faster than connective tissue does. Jump straight into a
-              5K or 10K plan without a base, and your lungs might keep up — but
-              your knees and shins often won't.
+              Those weeks look boring from the outside. Inside, a lot is
+              changing. Your cells build more mitochondria, which improve oxygen
+              use and aerobic capacity. Your heart and circulatory system get
+              better at moving blood to working muscle. Your tendons, ligaments,
+              and bones adapt to repeated impact. That last group changes
+              slowly, so the work has to be patient.
+            </p>
+            <p>
+              Most race plans assume you already have this foundation. Shorter
+              plans assume you can handle a few running days a week, and longer
+              plans assume more. If you skip the base, your lungs may keep up
+              with the plan while your body's structure does not. That mismatch
+              is where shin splints and sore knees start.
+            </p>
+            <p>
+              Significant adaptations like increased mitochondrial density
+              typically take 8 to 12 weeks of consistent aerobic training to
+              develop, per{" "}
+              <a href="https://pacenotes.run/blog/2026-05-14-base-building-running-training-guide.html" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors">pacenotes.run's 2026 training guide</a>
+              . That is why the base is a phase and not a weekend.
+            </p>
+            <p>
+              Consistency beats everything else here. Easy miles done every week
+              do more for your first race than a few heroic efforts.
             </p>
 
-            <H2 id="why">Why the base phase matters more than people think</H2>
+            <H2 id="how-long">How long does it take to build a running base?</H2>
             <p>
-              Race training plans are written assuming you already run
-              consistently. A 10-week 5K plan assumes you can handle three days
-              a week without breaking down. A half marathon plan assumes 20 to
-              25 miles per week already in your legs.
+              Most runners need 8 to 12 weeks of base building. The
+              physiological changes that make race training feel manageable,
+              like higher mitochondrial density, typically take that long to
+              develop. Your starting point decides where in that range you land.
             </p>
-            <p>
-              If you can't run three days in a row without soreness that lingers
-              for days, the plan isn't your problem. The base is.
-            </p>
-            <p>A proper base phase does three things:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <span className="text-foreground font-bold">Builds aerobic capacity.</span>{" "}
-                Easy miles teach your body to use oxygen efficiently, which
-                makes every harder workout later feel more manageable.
+                <span className="text-foreground font-bold">New to running or returning after a long break:</span>{" "}
+                Plan for the full 8 to 12 weeks of easy running, three to four
+                days a week, before any race plan starts.
               </li>
               <li>
-                <span className="text-foreground font-bold">Strengthens connective tissue.</span>{" "}
-                Tendons and ligaments adapt slowly. Consistent low-intensity
-                mileage over weeks is the only way to prepare them.
+                <span className="text-foreground font-bold">Running once or twice a week:</span>{" "}
+                Four to six weeks of steady three-day weeks usually gets you to
+                a stable base. Count the weeks you stay healthy, not the weeks
+                you survive.
               </li>
               <li>
-                <span className="text-foreground font-bold">Creates the habit.</span>{" "}
-                Running three times a week starts to feel normal before race
-                training adds a fourth day or ramps up intensity.
+                <span className="text-foreground font-bold">Already running three or more days a week:</span>{" "}
+                You may already have a base. The test is whether your weekly
+                volume has been stable and injury-free for several weeks.
               </li>
             </ul>
-
-            <H2 id="how-long">How long should your base phase be?</H2>
-            <p>It depends on where you're starting.</p>
             <p>
-              <span className="text-foreground font-bold">
-                New to running or returning after a long break:
-              </span>{" "}
-              Give yourself 8 to 12 weeks of base building before starting a
-              race-specific plan. That might feel like a long runway, but it
-              dramatically reduces injury risk.
+              You will also see mileage targets. One coaching guideline from the
+              RRCA says a solid base is a cumulative 300 to 500 miles, as
+              described in{" "}
+              <a href="https://www.runsforcookies.com/2017/12/base-building-for-beginners.html" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors">a 2017 base-building post on Runs for Cookies</a>
+              . Treat that as one reference point, not a requirement. Three easy
+              days a week for 10 weeks gets many beginners into that
+              neighborhood without chasing a number.
             </p>
             <p>
-              <span className="text-foreground font-bold">
-                Running occasionally — once or twice a week:
-              </span>{" "}
-              Four to six weeks of consistent three-day weeks is usually enough
-              to establish the base you need.
-            </p>
-            <p>
-              <span className="text-foreground font-bold">
-                Already running three or more days a week:
-              </span>{" "}
-              You may already have a base. The real question is whether your
-              mileage is stable. If you've been consistent for four to six weeks
-              without injury, you're likely ready to start a plan.
+              Time and consistency are the real measures. If you can run your
+              usual week without lingering soreness, the base is doing its job.
             </p>
 
-            <H2 id="framework">Building your running base: a simple framework</H2>
-
-            <H3>Start with three days a week</H3>
+            <H2 id="pace">What pace should a base building running plan use?</H2>
             <p>
-              Three days is the sweet spot. It's enough frequency to drive
-              adaptation without overwhelming your recovery. Space the days
-              out — something like Monday, Wednesday, Saturday works well for
-              most schedules.
+              Base building runs should feel easy enough to hold a full
+              conversation. If you can speak in complete sentences without
+              stopping to breathe, you are in the right zone. If you are
+              answering in short bursts, back off.
             </p>
             <p>
-              Don't worry about pace. If you can hold a conversation while
-              running, you're in the right zone. If you're gasping, slow down.
-              Walk breaks aren't failure. They're a tool.
-            </p>
-
-            <H3>Keep your runs short at first</H3>
-            <p>
-              Start with 20 to 30 minutes per run. The goal in the first two
-              weeks is simply to establish the habit and let your body begin
-              adapting. Resist the urge to go longer just because you feel good.
-            </p>
-
-            <H3>Add mileage slowly</H3>
-            <p>
-              The standard guideline: increase your total weekly mileage by no
-              more than 10 percent per week. If you ran 9 miles last week, aim
-              for no more than 10 this week.
+              On a 1-to-10 effort scale, aim for a 4 or 5. If you want a deeper
+              read on this,{" "}
+              <Link
+                to="/resources/articles/$slug"
+                params={{ slug: "easy-run-pace" }}
+                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+              >
+                Easy Run Pace: How to Tell If You're Running Too Hard
+              </Link>{" "}
+              covers it.
             </p>
             <p>
-              It feels painfully slow when you're motivated. It works. Runners
-              who ignore this rule are the ones nursing shin splints two weeks
-              before their race.
+              Most people run their easy days too fast. That leaves them too
+              tired for the next run and turns every session into a medium-hard
+              effort. Slow down until it feels almost too easy. Then keep that
+              pace.
             </p>
-
-            <H3>Add a fourth day after four to six weeks</H3>
             <p>
-              Once three days a week feels routine and your body isn't
-              complaining, add a fourth day. Keep it easy and short. You're
-              adding frequency, not intensity.
+              There is research behind this. Stephen Seiler's work indicates
+              that elite endurance athletes do roughly 80% of their training at
+              low intensity. That finding comes from elite runners, so you do
+              not need to hit an exact ratio. The plain version for you: most of
+              your running should be easy, and in a base phase, nearly all of it
+              should be.
             </p>
-
-            <H3>One long run per week</H3>
             <p>
-              As your base builds, designate one run per week as your long run.
-              It should be slower than your other runs and longer by 20 to 30
-              percent. This is the run that trains your body to stay on its
-              feet — which is exactly what race day demands.
+              <span className="text-foreground font-bold">Should you do speed work during a base phase?</span>{" "}
+              No. Save intervals and tempo runs for your race plan. The one
+              exception is a few relaxed strides, which you will find in the
+              steps below. They add leg speed without turning a run into a
+              workout.
+            </p>
+            <p>
+              <span className="text-foreground font-bold">Can you take walk breaks?</span>{" "}
+              Yes. Walk breaks are a tool, not a setback. Running for 2 minutes
+              and walking for 1 still trains your body to adapt, and the walk
+              breaks shrink on their own as your fitness grows.
             </p>
 
-            <H2 id="easy">What "easy" actually feels like</H2>
+            <H2 id="steps">How to build your base, step by step</H2>
             <p>
-              Easy pace is the most misunderstood concept in running. Most
-              people run their easy days too fast, which means they can't
-              recover properly before the next run.
+              Follow these steps in order. Each one builds on the last, and none
+              of them needs a watch or a pace chart.
             </p>
+            <ol className="list-decimal pl-6 space-y-3">
+              <li>
+                <span className="text-foreground font-bold">Start with three easy days a week.</span>{" "}
+                Run at a conversational pace on three non-consecutive days, like
+                Monday, Wednesday, and Saturday. The goal is the habit, not the
+                miles. Three days is enough to drive adaptation without wrecking
+                your recovery.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Keep the runs short at first.</span>{" "}
+                Start with 20 to 30 minutes per run. Resist the urge to go
+                longer just because you feel good in week two. Build volume
+                slowly by adding minutes or distance, and keep any single run
+                close to the length of your longest run from the past month.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Add a fourth day after four to six weeks.</span>{" "}
+                Once three days feels routine and nothing hurts, add a fourth.
+                Keep it short and easy. You are adding frequency, not intensity.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Make one run your long run.</span>{" "}
+                Pick one run a week and stretch it, going a bit longer than your
+                other runs and slower, if anything. This is the run that teaches
+                your body to stay on its feet, which is what race day asks for.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Add optional strides.</span>{" "}
+                At the end of an easy run, once or twice a week, add 4 to 6
+                relaxed strides of 15 to 20 seconds. Smooth and quick, never a
+                sprint. They keep your legs feeling lively without adding real
+                intensity.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Add two short strength sessions a week.</span>{" "}
+                Strength work builds the muscle durability that protects your
+                joints as mileage climbs. Keep sessions short.{" "}
+                <Link
+                to="/resources/articles/$slug"
+                params={{ slug: "strength-training-for-runners" }}
+                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+              >
+                Strength Training for Runners: The 6 Moves That Actually Matter
+              </Link>{" "}
+                gives you a place to start.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Take a deload week every 3 to 4 weeks.</span>{" "}
+                Cut your mileage noticeably for one week so your body can absorb
+                the work. Skipping deloads is how people hit a wall in week
+                seven.
+              </li>
+              <li>
+                <span className="text-foreground font-bold">Hold the base for 8 to 12 weeks.</span>{" "}
+                Stay consistent long enough for the cardiac and cellular changes
+                to happen before you start a race plan.
+              </li>
+            </ol>
+            <p className="text-foreground font-bold">A sample week once you reach four days:</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><span className="text-foreground font-bold">Monday:</span> Easy run, 30 minutes</li>
+              <li><span className="text-foreground font-bold">Tuesday:</span> Strength session, 20 minutes</li>
+              <li><span className="text-foreground font-bold">Wednesday:</span> Easy run, 30 minutes, with 4 to 6 strides at the end</li>
+              <li><span className="text-foreground font-bold">Thursday:</span> Rest</li>
+              <li><span className="text-foreground font-bold">Friday:</span> Easy run, 30 minutes, plus a short strength session</li>
+              <li><span className="text-foreground font-bold">Saturday:</span> Long run at an easy pace</li>
+              <li><span className="text-foreground font-bold">Sunday:</span> Rest</li>
+            </ul>
             <p>
-              Easy means you could hold a full conversation — complete
-              sentences, no pausing to breathe. If you're running with someone
-              and responding in short bursts, you're probably a little too fast.
-            </p>
-            <p className="border-l-2 border-blue pl-5 italic text-foreground/90">
-              On a 1-to-10 effort scale, easy runs should feel like a 4 or 5.
-              You're moving, you're working, but you're not pushing.
+              Your Saturday long run is the easiest one to protect when you have
+              somewhere to be, and{" "}
+              <Link
+                to="/resources/running-with-a-group"
+                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+              >
+                running with a group
+              </Link>{" "}
+              gives it a standing appointment.{" "}
+              <Link to="/" className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors">
+                GRYT Run Club
+              </Link>{" "}
+              is a free, in-person running group that meets every Saturday at 7
+              AM on the Montour/Peters Trail in McMurray, PA. You cover about 4
+              miles at whatever pace is yours, and nobody gets left behind.
             </p>
 
-            <H2 id="mistakes">Common mistakes to avoid</H2>
+            <H2 id="ten-percent">Should you follow the 10 percent rule to avoid injury?</H2>
+            <p>
+              Treat the 10 percent rule as a conservative habit, not an injury
+              shield. It says you should not raise your weekly mileage by more
+              than a tenth from one week to the next. A randomized trial of 532
+              novice runners found that following it did not lower injury rates
+              compared with a standard training program.
+            </p>
+            <p>
+              Newer research points at something more specific. A 2025 study of
+              more than 5,000 runners found that a single run more than 10%
+              longer than your longest run in the last 30 days is associated with
+              overuse injuries. The risk is in the jump, not the weekly total.
+            </p>
+            <p>
+              So cap your longest run against your own recent history. If your
+              longest run this month was 4 miles, a 6-mile run is the one that
+              bites you. Stack a few other habits on top:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Get at least 7 hours of sleep a night, which matters more as volume climbs.</li>
+              <li>Do your two strength sessions.</li>
+              <li>Take the deload week even when you feel great.</li>
+            </ul>
+            <p>Most base-phase injuries come from the same few mistakes:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <span className="text-foreground font-bold">Running too fast every day.</span>{" "}
-                Treating every run like a hard run is a fast path to burnout and
-                injury. Easy days need to be genuinely easy.
+                <span className="text-foreground font-bold">Running easy days too fast.</span>{" "}
+                Easy days need to stay easy.
               </li>
               <li>
                 <span className="text-foreground font-bold">Skipping rest days.</span>{" "}
-                Rest is when your body actually adapts. Taking two days off
-                after a long run isn't laziness — it's part of the training.
+                Rest is when your body adapts.
               </li>
               <li>
                 <span className="text-foreground font-bold">Jumping into a race plan too soon.</span>{" "}
-                A 5K plan that opens with four days of running will break you if
-                you haven't built up to it. Be honest about where you are.
+                Be honest about where you are.
               </li>
               <li>
-                <span className="text-foreground font-bold">Ignoring pain signals.</span>{" "}
-                Muscle fatigue is normal. Sharp pain in a joint or bone is not.
-                If something hurts in a way that changes your gait, rest it.
+                <span className="text-foreground font-bold">Ignoring pain.</span>{" "}
+                Muscle fatigue is normal. Sharp pain in a joint or bone that
+                changes your gait is not. Rest it.
               </li>
-            </ul>
-
-            <H2 id="ready">When you're ready to start training for a race</H2>
-            <p>You're ready to begin a race-specific plan when:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                You can run three to four days a week without significant
-                soreness carrying over
-              </li>
-              <li>Your easy runs feel genuinely easy, not like a grind</li>
-              <li>
-                You've been consistent for at least four weeks without skipping
-                more than one run
-              </li>
-              <li>Your long run is at least 3 to 4 miles without stopping</li>
             </ul>
             <p>
-              At that point, a structured plan adds purpose and progression to
-              what you've already built. The base is the foundation. The plan is
-              what goes on top of it. If you're picking a first target,{" "}
+              If you want a fuller look at adding volume safely,{" "}
+              <Link
+                to="/resources/increase-running-mileage-without-injury"
+                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+              >
+                How to Increase Running Mileage Without Getting Injured
+              </Link>{" "}
+              goes deeper.
+            </p>
+
+            <H2 id="ready">How do you know your base is ready for a race plan?</H2>
+            <p>
+              You are ready when your running has become routine. Check yourself
+              against this list:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>You have run three to four days a week for several weeks without skipping more than one run.</li>
+              <li>Your easy runs feel easy, not like a grind.</li>
+              <li>You finish a week without soreness carrying into the next.</li>
+              <li>Your long run feels comfortable, with no walking required.</li>
+              <li>You have held the base for a couple of months if you started from scratch.</li>
+            </ul>
+            <p>
+              If you are tracking miles, the 300-500 miles coaching guideline is
+              one more reference point, not a gate. Skip the number if the other
+              boxes are checked.
+            </p>
+            <p>
+              Do not flip a switch when you start the plan. Add structure
+              gradually. Keep most runs easy, then bring in one harder session a
+              week and let your body show you how it responds. Rushing that
+              handoff is how a good base gets wasted.
+            </p>
+            <p>
+              Your goal race changes how much base you need. A runner training
+              for a short race needs a steady three-day habit and a comfortable
+              long run. A runner aiming at ten miles or more needs a bigger
+              weekly volume and a longer long run before the plan starts. If you
+              are picking a first target,{" "}
               <Link
                 to="/resources/eqt-pittsburgh-10-miler-2026"
                 className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
@@ -390,42 +497,7 @@ function RunningBasePage() {
               walks through what a real race build looks like.
             </p>
 
-            <H2 id="group">Running with others makes the base phase easier</H2>
-            <p>
-              One of the hardest parts of base building is staying consistent
-              when there's no race on the calendar yet. No bib number, no
-              countdown, no event-day energy. Just you and the miles.
-            </p>
-            <p>
-              This is exactly where a running group changes the equation.
-              Knowing that people are meeting Saturday morning at 7 AM is a
-              different kind of motivation than an alarm clock.
-            </p>
-            <p>
-              GRYT Run Club meets Saturday mornings at 7 AM in Pittsburgh's
-              South Hills — the Montour / Peters Trail in McMurray, roughly 4
-              miles. There's no pace requirement, no membership fee, and no one
-              gets left behind. If you're in the base-building phase, that's
-              exactly the right environment. Easy miles with a group go by
-              faster and feel more purposeful.
-            </p>
-            <p>
-              The club's tagline is "Do Hard Things Together," and base building
-              qualifies. It's not glamorous. It's also not optional if you want
-              to race well.
-            </p>
-            <p>
-              More on why that works:{" "}
-              <Link
-                to="/resources/running-with-a-group"
-                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
-              >
-                Running With a Group
-              </Link>
-              .
-            </p>
-
-            <H2 id="faqs">Frequently asked questions</H2>
+            <H2 id="faqs">FAQs</H2>
             <div className="space-y-6">
               {FAQS.map((f) => (
                 <div key={f.q}>
@@ -437,13 +509,12 @@ function RunningBasePage() {
               ))}
             </div>
 
-            <p className="text-foreground text-lg md:text-xl font-bold mt-12">
-              Base building is unglamorous work. No finish line, no medal, no
-              one cheering at the end. But it's the reason some runners make it
-              to race day feeling strong while others spend the final two weeks
-              nursing an injury they could have avoided. Put in the weeks before
-              the plan starts, and the plan actually works. That's the whole
-              idea.
+            <H2 id="conclusion">Conclusion</H2>
+            <p>
+              A base building running plan comes down to easy miles, repeated
+              for 8 to 12 weeks, with one long run and a deload week along the
+              way. The weeks are routine, and they are what prevent injury when
+              you start a race plan.
             </p>
           </div>
 
