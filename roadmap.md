@@ -1,5 +1,10 @@
 # Roadmap
 
+## Homepage past runs archive
+- [x] Add paged schedule history with date, recorded pace/weather and dated photos; missing facts are explicitly marked, cancelled and unfinished dates excluded.
+- [x] Verified 390px/1280px archive, six older dates per click, report links and no overflow/runtime errors; three archive tests and 20 occurrence tests passed, build OK. No signup or email sent; preview only.
+- [ ] Fill historical pace/weather/photos. Waiting on owner: no saved run notes or dated photo mapping supplied.
+
 ## Homepage LCP
 - [x] Confirm homepage LCP p75 of 3.23 seconds across 76 readings; inspect actual LCP image and blocking partner loader.
 - [x] Add smaller responsive AVIF versions of the approved photo, with WebP fallback and matching high-priority preload; defer partner data behind its own loading boundary.
