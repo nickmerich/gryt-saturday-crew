@@ -209,7 +209,7 @@ export function TestPaymentForm({
             </div>
             {monthly && (
               <p className="text-sm text-foreground/75">
-                {usd(cents)} each month. To stop future support, contact nick@gryt.club.
+                {usd(cents)} each month. To stop future support, contact nick@grytrunclub.com.
               </p>
             )}
           </>

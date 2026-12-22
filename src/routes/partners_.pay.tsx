@@ -28,7 +28,7 @@ function Page() {
       ) : q.error ? (
         <p role="alert">This package could not load.</p>
       ) : !q.data ? (
-        <p>A valid private package link is required. Contact nick@gryt.club.</p>
+        <p>A valid private package link is required. Contact nick@grytrunclub.com.</p>
       ) : (
         <>
           <p className="text-foreground">{q.data.partner_name}</p>

@@ -145,8 +145,8 @@ function TermsPage() {
             <h2 className="display-condensed text-foreground text-[22px] mb-2">GRYT Saturday Texts</h2>
             <p>
               These SMS terms are between you and GRYT Club LLC, doing business as GRYT Run Club, 451 Jefferson Dr, Pittsburgh, PA 15228. The program name is GRYT Saturday Texts. Support is{" "}
-              <a href="mailto:nick@gryt.club" className="text-foreground underline hover:text-foreground transition-colors">
-                nick@gryt.club
+              <a href="mailto:nick@grytrunclub.com" className="text-foreground underline hover:text-foreground transition-colors">
+                nick@grytrunclub.com
               </a>
               . This program is not sending yet. No keyword works until this section lists a live number.
             </p>
@@ -196,10 +196,10 @@ function TermsPage() {
             <p>
               Reach out at{" "}
               <a
-                href="mailto:nick@gryt.club"
+                href="mailto:nick@grytrunclub.com"
                 className="text-foreground underline hover:text-foreground transition-colors"
               >
-                nick@gryt.club
+                nick@grytrunclub.com
               </a>
               .
             </p>
