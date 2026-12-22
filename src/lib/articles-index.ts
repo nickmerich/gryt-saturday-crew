@@ -320,6 +320,15 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "moved-to-pittsburgh-saturday-run",
+    "title": "I just moved to Pittsburgh and want people to run with on Saturday morning",
+    "description": "New to Pittsburgh and want a Saturday run with other people? GRYT meets at 7:00 AM in McMurray. Free, no membership, walkers welcome.",
+    "topic": "community",
+    "minutes": 3,
+    "updated": "2026-12-21",
+    "published": "2026-12-21"
+  },
+  {
     "slug": "pittsburgh-strava-running-routes",
     "title": "10 Pittsburgh Running Routes Worth Saving on Strava",
     "description": "Ten routes Pittsburgh runners actually use, from the Saturday Montour Trail run in McMurray to the North Shore, with distances from the trail pages. Not an official Strava ranking.",

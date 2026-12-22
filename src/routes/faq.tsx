@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
 
-type FAQ = { q: string; a: string; href?: string; hrefLabel?: string };
+type FAQ = { q: string; a: string; href?: string; hrefLabel?: string; id?: string };
 
 const FAQS: FAQ[] = [
   {
@@ -21,6 +21,7 @@ const FAQS: FAQ[] = [
   {
     q: "How much does it cost?",
     a: "It's free. There are no dues or membership fees, and no membership is required. Donations keep the coffee and swag going. You can chip in from the Support GRYT block on the homepage, but it's optional.",
+    id: "cost",
   },
   {
     q: "Do I need to RSVP or just show up?",
@@ -155,6 +156,7 @@ function FaqPage() {
             {FAQS.map((f, i) => (
               <details
                 key={i}
+                id={f.id}
                 name="gryt-faq"
                 className="faq-item group border-b border-ink/15"
               >

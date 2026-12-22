@@ -311,6 +311,16 @@ export default {
         },
       });
     }
+    // There is no paid plan. /pricing was a 404. Send it to the cost answer.
+    if (reqUrl.pathname === "/pricing" || reqUrl.pathname === "/pricing/") {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          location: "https://grytrunclub.com/faq#cost",
+          "cache-control": "public, max-age=86400",
+        },
+      });
+    }
     try {
       const handler = await getServerEntry();
       return await renderWithEdgeCache(request, env, ctx, async () => {

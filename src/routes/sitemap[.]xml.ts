@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { ARTICLES } from "@/lib/articles-index";
+import { scheduleContentLastmod } from "@/lib/run-schedule";
 import { PLAYBOOK_LASTMOD } from "@/lib/sitemap-dates";
 
 const BASE_URL = "https://grytrunclub.com";
@@ -21,10 +22,11 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        const scheduleLastmod = scheduleContentLastmod();
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/saturday", changefreq: "weekly", priority: "0.9" },
-          { path: "/calendar", changefreq: "weekly", priority: "0.9" },
+          { path: "/", changefreq: "weekly", priority: "1.0", lastmod: scheduleLastmod },
+          { path: "/saturday", changefreq: "weekly", priority: "0.9", lastmod: scheduleLastmod },
+          { path: "/calendar", changefreq: "weekly", priority: "0.9", lastmod: scheduleLastmod },
           { path: "/resources", changefreq: "monthly", priority: "0.8" },
           { path: "/races", changefreq: "monthly", priority: "0.8" },
           { path: "/faq", changefreq: "monthly", priority: "0.7" },
