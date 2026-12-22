@@ -411,6 +411,15 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-11-17"
   },
   {
+    "slug": "saturday-is-the-backbone",
+    "title": "Saturday Is the Backbone: What 33 Runs Taught GRYT",
+    "description": "What 33 free Saturday runs taught GRYT Run Club about connection, community and consistency, plus the before, during and after checklist we use.",
+    "topic": "community",
+    "minutes": 4,
+    "updated": "2026-12-22",
+    "published": "2026-12-22"
+  },
+  {
     "slug": "slow-run-club",
     "title": "Slow Run Club: Build a Training Plan That Fits You",
     "description": "What a slow run club is, how to find your easy pace with heart rate or the talk test, and how to build an 80/20 training week that keeps you running.",

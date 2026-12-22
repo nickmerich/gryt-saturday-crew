@@ -346,6 +346,17 @@ export const LIBRARY: LibraryEntry[] = [
     updated: "2026-11-17",
   },
   {
+    id: "saturday-is-the-backbone",
+    title: "Saturday Is the Backbone: What 33 Runs Taught GRYT",
+    summary:
+      "What 33 free Saturday runs taught GRYT Run Club about connection, community and consistency, plus the before, during and after checklist we use.",
+    to: "/resources/articles/saturday-is-the-backbone",
+    topic: "community",
+    kind: "story",
+    minutes: 4,
+    updated: "2026-12-22",
+  },
+  {
     id: "tunnel-closure",
     title: "Planning a Long Montour Run While the National Tunnel Is Closed",
     summary:
