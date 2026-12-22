@@ -1,5 +1,11 @@
 # Roadmap
 
+## Channel consistency
+- [x] Align FAQ and homepage plan distance; add homepage waiver, short founder line and existing contact email.
+- [x] Verified homepage links, distance copy and FAQ answer at 390px and 1280px; no overflow or page errors. No RSVP or email sent.
+- [ ] Add one Facebook group link. Waiting on owner’s exact group URL.
+- [ ] Update Facebook description and Instagram bio. No connected accounts available; provide matching copy for owner to paste.
+
 ## Homepage past runs archive
 - [x] Add paged schedule history with date, recorded pace/weather and dated photos; missing facts are explicitly marked, cancelled and unfinished dates excluded.
 - [x] Verified 390px/1280px archive, six older dates per click, report links and no overflow/runtime errors; three archive tests and 20 occurrence tests passed, build OK. No signup or email sent; preview only.

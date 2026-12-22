@@ -78,7 +78,7 @@ const STEPS = [
   {
     Icon: Footprints,
     title: "Walk, jog, or run",
-    body: "About 4 miles, out and back. Turn around whenever you want.",
+    body: "About 4 miles; turn around sooner or go longer. Out and back.",
   },
   {
     Icon: Coffee,

@@ -1062,7 +1062,7 @@ function SaturdayPlan() {
               <dt className={keyCls}>Route</dt>
               <dd>
                 <span className="font-semibold">Montour/Peters Trail</span>
-                <span className="block text-foreground/80">About 4 miles, out and back. Flat and paved.</span>
+                <span className="block text-foreground/80">About 4 miles; turn around sooner or go longer. Flat, paved, and out and back.</span>
                 <a href={ROUTE_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>Open the route on Strava</a>
               </dd>
             </div>
@@ -3832,6 +3832,15 @@ function AboutGrytText() {
           <Link to="/resources/playbooks/saturday-runs-what-to-expect" className={linkCls}>What to expect your first Saturday</Link>
           <Link to="/resources" className={linkCls}>Runner library</Link>
         </div>
+        <p className="mt-6 max-w-[640px] text-base leading-relaxed text-foreground/75">
+          First time? RSVP and sign the short waiver before you run. <Link to="/waiver" className="underline underline-offset-4">Read and sign the waiver</Link>.
+        </p>
+        <p className="mt-3 max-w-[640px] text-base leading-relaxed text-foreground/75">
+          Founded by Nick and Laura Merich. <Link to="/about" className="underline underline-offset-4">Meet the founders</Link>.
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-foreground/75">
+          Questions? <a href="mailto:nick@gryt.club" className="underline underline-offset-4">nick@gryt.club</a>.
+        </p>
       </div>
     </section>
   );

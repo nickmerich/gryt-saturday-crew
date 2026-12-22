@@ -42,7 +42,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "What if it rains or snows?",
-    a: "We run. Trail is mostly crushed limestone under a tree canopy, so it drains fast. We only cancel for lightning or ice that makes the trail dangerous — check the Instagram or Strava the morning of.",
+    a: "We run. Our Saturday route is on the flat, paved Peters section of the Montour Trail. We only cancel for lightning or ice that makes the trail dangerous. Check Instagram or Strava the morning of.",
   },
   {
     q: "Where do you actually run?",
@@ -50,7 +50,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "How long is the run?",
-    a: "As long as you want. Most people do 3–6 miles. Some go 8+. The group is out on the trail together, then we meet back at the trailhead.",
+    a: "About 4 miles; turn around sooner or go longer. The route is flat, paved, and out and back. Walk, jog, or run. We meet back at the same lot.",
   },
   {
     q: "Is it safe for women running solo?",
