@@ -3834,7 +3834,7 @@ function AboutGrytText() {
           Founded by Nick and Laura Merich. <Link to="/about" className="underline underline-offset-4">Meet the founders</Link>.
         </p>
         <p className="mt-3 text-base leading-relaxed text-foreground/75">
-          Questions? <a href="mailto:nick@gryt.club" className="underline underline-offset-4">nick@gryt.club</a>.
+          Questions? <a href="mailto:nick@grytrunclub.com" className="underline underline-offset-4">nick@grytrunclub.com</a>.
         </p>
         <p className="mt-3 text-base leading-relaxed text-foreground/75">
           <a href="https://www.facebook.com/profile.php?id=61591393315472" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">GRYT on Facebook</a>.

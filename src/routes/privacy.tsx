@@ -132,8 +132,8 @@ function PrivacyPage() {
             </p>
             <p className="mt-3">
               Support:{" "}
-              <a href="mailto:nick@gryt.club" className="text-foreground underline hover:text-foreground transition-colors">
-                nick@gryt.club
+              <a href="mailto:nick@grytrunclub.com" className="text-foreground underline hover:text-foreground transition-colors">
+                nick@grytrunclub.com
               </a>
               . Mailing address: 451 Jefferson Dr, Pittsburgh, PA 15228.
             </p>
@@ -171,10 +171,10 @@ function PrivacyPage() {
             <p>
               Every message includes an unsubscribe link. You can also email us anytime at{" "}
               <a
-                href="mailto:nick@gryt.club"
+                href="mailto:nick@grytrunclub.com"
                 className="text-foreground underline hover:text-foreground transition-colors"
               >
-                nick@gryt.club
+                nick@grytrunclub.com
               </a>{" "}
               and we'll remove you immediately.
             </p>
@@ -211,10 +211,10 @@ function PrivacyPage() {
             <p>
               Reach out at{" "}
               <a
-                href="mailto:nick@gryt.club"
+                href="mailto:nick@grytrunclub.com"
                 className="text-foreground underline hover:text-foreground transition-colors"
               >
-                nick@gryt.club
+                nick@grytrunclub.com
               </a>
               .
             </p>

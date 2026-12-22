@@ -76,7 +76,7 @@ function Page() {
           : q.isLoading
             ? "Checking your payment..."
             : q.error || (q.data && "error" in q.data)
-              ? "Payment status could not be confirmed. Contact nick@gryt.club."
+              ? "Payment status could not be confirmed. Contact nick@grytrunclub.com."
               : result?.status === "paid"
                 ? `Your payment is confirmed.${result.recorded ? " Recorded in the payment desk." : " Waiting for the payment record to arrive."}`
                 : result?.status === "pending"

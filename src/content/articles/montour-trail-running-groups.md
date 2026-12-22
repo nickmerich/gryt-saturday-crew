@@ -10,7 +10,7 @@ updated: 2026-11-16
 
 If you want to run the Montour Trail with other people, here's the short answer. As of November 10, 2026, [GRYT Run Club](/) is the only weekly group run we could find on a public schedule that starts on the Montour Trail itself. It meets every Saturday at 7:00 AM at 212 Valley Brook Road in McMurray and runs the paved Peters Township section. It's free, no-drop, and open to walkers, joggers, and runners.
 
-Pittsburgh's bigger clubs meet in the city or at rotating businesses, and the Montour Trail Council's own calendar is mostly races, walks, and trail work. This guide lists who runs on and near the trail, with days, costs, and where each detail comes from. If your group runs the Montour every week and isn't here, [tell us](mailto:nick@gryt.club) and we'll add it.
+Pittsburgh's bigger clubs meet in the city or at rotating businesses, and the Montour Trail Council's own calendar is mostly races, walks, and trail work. This guide lists who runs on and near the trail, with days, costs, and where each detail comes from. If your group runs the Montour every week and isn't here, [tell us](mailto:nick@grytrunclub.com) and we'll add it.
 
 ## Quick Answer: Who Runs on the Montour Trail
 
