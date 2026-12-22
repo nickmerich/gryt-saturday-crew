@@ -21,7 +21,6 @@ import { ROUTE_URL } from "@/components/site/MontourRouteMap";
 import { ClubStats } from "@/components/site/ClubStats";
 import { useRegularsLabel } from "@/hooks/useRegularsLabel";
 import { RunnerReviews } from "@/components/site/RunnerReviews";
-import { PastRunsArchive } from "@/components/site/PastRunsArchive";
 import { FeaturedEvent } from "@/components/site/FeaturedEvent";
 import { Button } from "@/components/ui/button";
 
@@ -3855,7 +3854,6 @@ function Landing() {
       <Reveal><FeaturedEvent /></Reveal>
       <Reveal><RSVP /></Reveal>
       <Reveal><SaturdayPlan /></Reveal>
-      <Reveal><PastRunsArchive /></Reveal>
       <Reveal>
         <div className="border-t border-foreground/15 px-5 py-14 sm:px-12 md:py-20 lg:px-24">
           <div className="mx-auto max-w-[1180px]">
