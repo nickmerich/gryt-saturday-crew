@@ -18,6 +18,7 @@ interface Props {
   eventLabel?: string
   calendarUrl?: string
   stravaUrl?: string
+  pace?: string
 }
 
 const Email = ({
@@ -25,6 +26,7 @@ const Email = ({
   eventLabel = 'GRYT Saturday Run · 7:00 AM',
   calendarUrl,
   stravaUrl = 'https://www.strava.com/clubs/1708552',
+  pace,
 }: Props) => {
   const first = (name ?? '').trim().split(' ')[0]
   return (
@@ -41,6 +43,11 @@ const Email = ({
             We've got you down for <strong>{eventLabel}</strong>. Look for the group
             near the trail sign at 212 Valley Brook Road, McMurray.
           </Text>
+          {pace && (
+            <Text style={lede}>
+              Your pace: <strong>{pace}</strong>. Nobody gets dropped.
+            </Text>
+          )}
 
           <Section style={card}>
             <Text style={cardEyebrow}>WHAT TO EXPECT SATURDAY</Text>
@@ -91,6 +98,7 @@ export const template = {
   previewData: {
     name: 'Jamie',
     eventLabel: 'GRYT Saturday Run · 7:00 AM',
+    pace: 'Easy run',
     calendarUrl: 'https://calendar.google.com/calendar/render',
     stravaUrl: 'https://www.strava.com/clubs/1708552',
   },

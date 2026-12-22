@@ -30,7 +30,7 @@ export default defineConfig({
     // Inventory is request-time data, not a snapshot taken during the build.
     prerender: {
       filter: ({ path }: { path: string }) =>
-        !["/calendar", "/shop", "/shop/checkout", "/shop/pittsburgh-cap"].includes(path),
+        !["/calendar", "/saturday", "/shop", "/shop/checkout", "/shop/pittsburgh-cap"].includes(path),
     },
   },
   vite: {

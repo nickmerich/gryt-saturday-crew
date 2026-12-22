@@ -30,6 +30,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as RunsRouteImport } from './routes/runs'
+import { Route as SaturdayRouteImport } from './routes/saturday'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
@@ -48,6 +49,7 @@ import { Route as AdminPartnersRouteImport } from './routes/admin.partners'
 import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
 import { Route as AdminRosterRouteImport } from './routes/admin.roster'
+import { Route as AdminSaturdayListRouteImport } from './routes/admin.saturday-list'
 import { Route as AdminSoundtrackRouteImport } from './routes/admin.soundtrack'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
@@ -87,6 +89,7 @@ import { Route as ApiAdminCheckinCodeRouteImport } from './routes/api/admin/chec
 import { Route as ApiAdminCheckinSignRouteImport } from './routes/api/admin/checkin-sign'
 import { Route as ApiAdminInquiriesRouteImport } from './routes/api/admin/inquiries'
 import { Route as ApiAdminRosterRouteImport } from './routes/api/admin/roster'
+import { Route as ApiAdminSaturdayListRouteImport } from './routes/api/admin/saturday-list'
 import { Route as ApiAdminStravaConnectRouteImport } from './routes/api/admin/strava-connect'
 import { Route as ApiNewsletterStatusRouteImport } from './routes/api/newsletter/status'
 import { Route as ApiNewsletterSubscribeRouteImport } from './routes/api/newsletter/subscribe'
@@ -214,6 +217,11 @@ const RunsRoute = RunsRouteImport.update({
   path: '/runs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SaturdayRoute = SaturdayRouteImport.update({
+  id: '/saturday',
+  path: '/saturday',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -304,6 +312,11 @@ const AdminReviewsRoute = AdminReviewsRouteImport.update({
 const AdminRosterRoute = AdminRosterRouteImport.update({
   id: '/admin/roster',
   path: '/admin/roster',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSaturdayListRoute = AdminSaturdayListRouteImport.update({
+  id: '/admin/saturday-list',
+  path: '/admin/saturday-list',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSoundtrackRoute = AdminSoundtrackRouteImport.update({
@@ -512,6 +525,11 @@ const ApiAdminRosterRoute = ApiAdminRosterRouteImport.update({
   path: '/api/admin/roster',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminSaturdayListRoute = ApiAdminSaturdayListRouteImport.update({
+  id: '/api/admin/saturday-list',
+  path: '/api/admin/saturday-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminStravaConnectRoute = ApiAdminStravaConnectRouteImport.update({
   id: '/api/admin/strava-connect',
   path: '/api/admin/strava-connect',
@@ -651,6 +669,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -669,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/roster': typeof AdminRosterRoute
+  '/admin/saturday-list': typeof AdminSaturdayListRoute
   '/admin/soundtrack': typeof AdminSoundtrackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -708,6 +728,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
+  '/api/admin/saturday-list': typeof ApiAdminSaturdayListRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
   '/api/newsletter/status': typeof ApiNewsletterStatusRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
@@ -752,6 +773,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -770,6 +792,7 @@ export interface FileRoutesByTo {
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/roster': typeof AdminRosterRoute
+  '/admin/saturday-list': typeof AdminSaturdayListRoute
   '/admin/soundtrack': typeof AdminSoundtrackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -809,6 +832,7 @@ export interface FileRoutesByTo {
   '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
+  '/api/admin/saturday-list': typeof ApiAdminSaturdayListRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
   '/api/newsletter/status': typeof ApiNewsletterStatusRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
@@ -854,6 +878,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/review': typeof ReviewRoute
   '/runs': typeof RunsRoute
+  '/saturday': typeof SaturdayRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -872,6 +897,7 @@ export interface FileRoutesById {
   '/admin/payments': typeof AdminPaymentsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/roster': typeof AdminRosterRoute
+  '/admin/saturday-list': typeof AdminSaturdayListRoute
   '/admin/soundtrack': typeof AdminSoundtrackRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -911,6 +937,7 @@ export interface FileRoutesById {
   '/api/admin/checkin-sign': typeof ApiAdminCheckinSignRoute
   '/api/admin/inquiries': typeof ApiAdminInquiriesRoute
   '/api/admin/roster': typeof ApiAdminRosterRoute
+  '/api/admin/saturday-list': typeof ApiAdminSaturdayListRoute
   '/api/admin/strava-connect': typeof ApiAdminStravaConnectRoute
   '/api/newsletter/status': typeof ApiNewsletterStatusRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
@@ -957,6 +984,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -975,6 +1003,7 @@ export interface FileRouteTypes {
     | '/admin/payments'
     | '/admin/reviews'
     | '/admin/roster'
+    | '/admin/saturday-list'
     | '/admin/soundtrack'
     | '/checkout/return'
     | '/events/$slug'
@@ -1014,6 +1043,7 @@ export interface FileRouteTypes {
     | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
+    | '/api/admin/saturday-list'
     | '/api/admin/strava-connect'
     | '/api/newsletter/status'
     | '/api/newsletter/subscribe'
@@ -1058,6 +1088,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -1076,6 +1107,7 @@ export interface FileRouteTypes {
     | '/admin/payments'
     | '/admin/reviews'
     | '/admin/roster'
+    | '/admin/saturday-list'
     | '/admin/soundtrack'
     | '/checkout/return'
     | '/events/$slug'
@@ -1115,6 +1147,7 @@ export interface FileRouteTypes {
     | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
+    | '/api/admin/saturday-list'
     | '/api/admin/strava-connect'
     | '/api/newsletter/status'
     | '/api/newsletter/subscribe'
@@ -1159,6 +1192,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/review'
     | '/runs'
+    | '/saturday'
     | '/shop'
     | '/sitemap.xml'
     | '/support'
@@ -1177,6 +1211,7 @@ export interface FileRouteTypes {
     | '/admin/payments'
     | '/admin/reviews'
     | '/admin/roster'
+    | '/admin/saturday-list'
     | '/admin/soundtrack'
     | '/checkout/return'
     | '/events/$slug'
@@ -1216,6 +1251,7 @@ export interface FileRouteTypes {
     | '/api/admin/checkin-sign'
     | '/api/admin/inquiries'
     | '/api/admin/roster'
+    | '/api/admin/saturday-list'
     | '/api/admin/strava-connect'
     | '/api/newsletter/status'
     | '/api/newsletter/subscribe'
@@ -1261,6 +1297,7 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   ReviewRoute: typeof ReviewRoute
   RunsRoute: typeof RunsRoute
+  SaturdayRoute: typeof SaturdayRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
@@ -1279,6 +1316,7 @@ export interface RootRouteChildren {
   AdminPaymentsRoute: typeof AdminPaymentsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
   AdminRosterRoute: typeof AdminRosterRoute
+  AdminSaturdayListRoute: typeof AdminSaturdayListRoute
   AdminSoundtrackRoute: typeof AdminSoundtrackRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   EventsSlugRoute: typeof EventsSlugRoute
@@ -1317,6 +1355,7 @@ export interface RootRouteChildren {
   ApiAdminCheckinSignRoute: typeof ApiAdminCheckinSignRoute
   ApiAdminInquiriesRoute: typeof ApiAdminInquiriesRoute
   ApiAdminRosterRoute: typeof ApiAdminRosterRoute
+  ApiAdminSaturdayListRoute: typeof ApiAdminSaturdayListRoute
   ApiAdminStravaConnectRoute: typeof ApiAdminStravaConnectRoute
   ApiNewsletterStatusRoute: typeof ApiNewsletterStatusRoute
   ApiNewsletterSubscribeRoute: typeof ApiNewsletterSubscribeRoute
@@ -1489,6 +1528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RunsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saturday': {
+      id: '/saturday'
+      path: '/saturday'
+      fullPath: '/saturday'
+      preLoaderRoute: typeof SaturdayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -1613,6 +1659,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/roster'
       fullPath: '/admin/roster'
       preLoaderRoute: typeof AdminRosterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/saturday-list': {
+      id: '/admin/saturday-list'
+      path: '/admin/saturday-list'
+      fullPath: '/admin/saturday-list'
+      preLoaderRoute: typeof AdminSaturdayListRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/soundtrack': {
@@ -1888,6 +1941,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminRosterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/saturday-list': {
+      id: '/api/admin/saturday-list'
+      path: '/api/admin/saturday-list'
+      fullPath: '/api/admin/saturday-list'
+      preLoaderRoute: typeof ApiAdminSaturdayListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/strava-connect': {
       id: '/api/admin/strava-connect'
       path: '/api/admin/strava-connect'
@@ -2071,6 +2131,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   ReviewRoute: ReviewRoute,
   RunsRoute: RunsRoute,
+  SaturdayRoute: SaturdayRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
@@ -2090,6 +2151,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminPaymentsRoute: AdminPaymentsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
   AdminRosterRoute: AdminRosterRoute,
+  AdminSaturdayListRoute: AdminSaturdayListRoute,
   AdminSoundtrackRoute: AdminSoundtrackRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   EventsSlugRoute: EventsSlugRoute,
@@ -2132,6 +2194,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminCheckinSignRoute: ApiAdminCheckinSignRoute,
   ApiAdminInquiriesRoute: ApiAdminInquiriesRoute,
   ApiAdminRosterRoute: ApiAdminRosterRoute,
+  ApiAdminSaturdayListRoute: ApiAdminSaturdayListRoute,
   ApiAdminStravaConnectRoute: ApiAdminStravaConnectRoute,
   ApiNewsletterStatusRoute: ApiNewsletterStatusRoute,
   ApiNewsletterSubscribeRoute: ApiNewsletterSubscribeRoute,

@@ -32,7 +32,7 @@ function Stat({
   );
 }
 
-export function SaturdayWeather() {
+export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {}) {
   const fetchForecast = useServerFn(getSaturdayForecast);
   const { data, isPending, isError } = useQuery({
     queryKey: ["saturday-forecast"],
@@ -53,13 +53,20 @@ export function SaturdayWeather() {
   return (
     <section
       id="weather"
-      className="relative overflow-hidden concrete grain border-t-2 border-blue text-foreground py-14 md:py-20 px-6 sm:px-12 lg:px-24"
+      aria-label="Saturday weather"
+      className={embedded ? "text-foreground" : "relative overflow-hidden concrete grain border-t-2 border-blue text-foreground py-14 md:py-20 px-6 sm:px-12 lg:px-24"}
     >
-      <div className="relative max-w-[1180px] mx-auto">
-        <div className="eyebrow eyebrow-blue mb-3">Saturday conditions</div>
-        <h2 className="display-condensed text-[clamp(30px,7vw,64px)] leading-[0.94]">
-          SATURDAY 7:00 AM
-        </h2>
+      <div className={embedded ? "relative" : "relative max-w-[1180px] mx-auto"}>
+        {embedded ? (
+          <h3 className="display-condensed text-[28px] leading-none md:text-[34px]">What to wear</h3>
+        ) : (
+          <>
+            <div className="eyebrow eyebrow-blue mb-3">Saturday conditions</div>
+            <h2 className="display-condensed text-[clamp(30px,7vw,64px)] leading-[0.94]">
+              SATURDAY 7:00 AM
+            </h2>
+          </>
+        )}
         <p className="mt-3 text-[14px] sm:text-[15px] text-foreground/70">
           Valley Brook Road lot{data?.dateLabel ? ` · ${data.dateLabel}` : ""}. Forecast pulled
           from the National Weather Service.
@@ -94,20 +101,20 @@ export function SaturdayWeather() {
               <Stat
                 icon={<Thermometer size={16} strokeWidth={2} />}
                 label="Temp at 7 AM"
-                value={temp != null ? `${temp}°` : "—"}
+                value={temp != null ? `${temp}°` : "--"}
                 sub={data.shortForecast ?? undefined}
               />
               <Stat
                 icon={<CloudRain size={16} strokeWidth={2} />}
                 label="Rain chance"
-                value={rain != null ? `${rain}%` : "—"}
+                value={rain != null ? `${rain}%` : "--"}
                 hot={rain != null && rain >= 40}
                 sub={rain != null && rain >= 40 ? "Wet start" : "Dry start"}
               />
               <Stat
                 icon={<Wind size={16} strokeWidth={2} />}
                 label="Wind"
-                value={wind != null ? `${wind}` : "—"}
+                value={wind != null ? `${wind}` : "--"}
                 hot={wind != null && wind >= 15}
                 sub={
                   wind != null

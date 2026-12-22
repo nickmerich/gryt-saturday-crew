@@ -1,5 +1,17 @@
 # Roadmap
 
+## Channel consistency
+- [x] Align FAQ and homepage plan distance; add homepage waiver, short founder line and existing contact email.
+- [x] Verified homepage links, distance copy and FAQ answer at 390px and 1280px; no overflow or page errors. No RSVP or email sent.
+- [x] Add one Facebook link using the owner's exact URL.
+- [x] Keep existing waiver prompts and legal wording unchanged, as confirmed by owner.
+- [ ] Update Facebook description and Instagram bio. No connected accounts available; provide matching copy for owner to paste.
+
+## Homepage past runs archive
+- [x] Add paged schedule history with date, recorded pace/weather and dated photos; missing facts are explicitly marked, cancelled and unfinished dates excluded.
+- [x] Verified 390px/1280px archive, six older dates per click, report links and no overflow/runtime errors; three archive tests and 20 occurrence tests passed, build OK. No signup or email sent; preview only.
+- [ ] Fill historical pace/weather/photos. Waiting on owner: no saved run notes or dated photo mapping supplied.
+
 ## Homepage LCP
 - [x] Confirm homepage LCP p75 of 3.23 seconds across 76 readings; inspect actual LCP image and blocking partner loader.
 - [x] Add smaller responsive AVIF versions of the approved photo, with WebP fallback and matching high-priority preload; defer partner data behind its own loading boundary.
@@ -91,3 +103,12 @@
 ## Live run calendar
 - [x] Add upcoming canonical Saturday dates, times, next-run RSVP, calendar links and hero countdown link; preserve monthly calendar.
 - [x] Verified 390px/1280px countdown-to-calendar and RSVP navigation, real monthly ICS download and no overflow; 24 schedule/calendar tests passed, build OK. Preview only; no real RSVP or email.
+
+## Saturday list and run-day email
+- [x] Save pace with each Saturday RSVP, require email, show pace in roster, confirmation and owner alert; one real test signup saved and both emails sent, then removed.
+- [x] Owner confirmed the run-day email goes only to that Saturday's RSVPs. Private /admin/saturday-list shows them with pace and sends one run-day email per runner, from 24 hours before the run until it ends.
+
+## Homepage reset (Dec 17, 2026)
+- [x] Crest hero with Oswald headline, one RSVP button and next run from the schedule; countdown and stat bar removed.
+- [x] Order: collage, ritual, RSVP ("I'm in."), one plan block with weather and Strava route link, hat, quiet partner link; comparison essay replaced by short close and two guide links; footer credit removed.
+- [ ] Replace the header crest with a clean logo master. Blocked: the only large crest in the project is the Lovart export the owner rejected; waiting on the owner's file.

@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
+import { OFFICIAL_SAME_AS } from "@/lib/official-profiles";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 // Kept under 60 characters so the brand and the place both survive in search results.
@@ -139,10 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressRegion: "PA",
             addressCountry: "US",
           },
-          sameAs: [
-            "https://www.strava.com/clubs/1708552",
-            "https://www.instagram.com/grytrunclub/",
-          ],
+          sameAs: [...OFFICIAL_SAME_AS],
         }),
       },
     ],
@@ -160,6 +158,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* @ts-expect-error Impact requires the non-standard `value` attribute */}
         <meta name="impact-site-verification" value="d0fcc171-1f08-4de2-b194-22ac376b0a1f" />
         <HeadContent />
+        <meta name="google-site-verification" content="YlhGjJSizHQP-rxt0nKZ_hDvI3cqfeHUsE0gLRcBdOs" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){function a(){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(FONTS_CSS_HREF)};document.head.appendChild(l)}var r=window.requestAnimationFrame;r?r(function(){r(a)}):a()})();`,

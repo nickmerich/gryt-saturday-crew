@@ -1,4 +1,5 @@
 import lookbookMerchImg from "@/assets/img/lookbook-merch.webp";
+import irlEventsReport from "@/assets/reports/irl-creator-led-events-2026.pdf.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -14,13 +15,13 @@ export const Route = createFileRoute("/resources")({
       {
         name: "description",
         content:
-          "Free running guides and tools from GRYT, a South Hills run club in Pittsburgh: pace calculator, what to wear, first-run guides, training, and safety.",
+          "Free running guides, tools and GRYT research from Pittsburgh: first-run advice, training, safety and the 2026 IRL Creator-Led Events Report.",
       },
       { property: "og:title", content: "Running Resources · South Hills Pittsburgh | GRYT Run Club" },
       {
         property: "og:description",
         content:
-          "Everything we've learned running the South Hills every Saturday. Guides, free tools, and start-here paths, shared openly.",
+          "Running guides, free tools and research on creator-led events, run clubs and the work around the room. Shared openly by GRYT.",
       },
 
       { property: "og:type", content: "website" },
@@ -65,6 +66,7 @@ function ResourcesPage() {
           <TwoDoors />
           <StartHere />
           <Library />
+          <EventsResearch />
           <Conversations />
           <ManifestoCallout />
           <ShareYourStory />
@@ -106,6 +108,50 @@ function SectionRule({ number, title }: { number: string; title: string }) {
 const mono = {
   fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
 } as const;
+
+function EventsResearch() {
+  return (
+    <section id="research" aria-labelledby="events-research-title" className="mb-24 md:mb-32 border-y-2 border-foreground py-10 md:py-14">
+      <div className="grid md:grid-cols-12 gap-8 md:gap-12">
+        <div className="md:col-span-8 min-w-0">
+          <p className="text-[12px] tracking-[0.22em] uppercase text-foreground/75" style={mono}>
+            GRYT research · December 2026 · 7-page PDF
+          </p>
+          <h2 id="events-research-title" className="mt-5 uppercase text-[clamp(36px,5.6vw,72px)] leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-condensed)" }}>
+            The feed is moving<br />into the room.
+          </h2>
+          <h3 className="mt-6 text-xl md:text-2xl font-semibold leading-snug" style={{ fontFamily: "var(--font-display)" }}>
+            The 2026 IRL Creator-Led Events Report
+          </h3>
+          <p className="mt-4 max-w-[640px] text-[16px] md:text-[17px] leading-[1.7] text-foreground/85">
+            What’s working, what’s breaking, where the money is, and how AI fits into meetups, run clubs, tours, pop-ups and live shows hosted by creators.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <a href={irlEventsReport.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center border border-foreground bg-foreground px-6 py-3 text-background text-[12px] tracking-[0.14em] uppercase hover:bg-blue hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors" style={mono}>
+              Read the report<span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
+            <a href={irlEventsReport.url} download="gryt-2026-irl-creator-led-events-report.pdf" className="inline-flex min-h-12 items-center justify-center border border-foreground/35 px-6 py-3 text-[12px] tracking-[0.14em] uppercase hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors" style={mono}>
+              Download PDF
+            </a>
+          </div>
+        </div>
+        <aside className="md:col-span-4 min-w-0 border-t md:border-t-0 md:border-l border-foreground/25 pt-6 md:pt-0 md:pl-8">
+          <h3 className="text-[12px] tracking-[0.22em] uppercase" style={mono}>Inside the report</h3>
+          <ul className="mt-5 space-y-3 text-[15px] leading-[1.6] text-foreground/85">
+            <li>Eleven shifts in creator-led events.</li>
+            <li>No-shows, operations and revenue.</li>
+            <li>Run clubs, coffee and recurring rituals.</li>
+            <li>AI around the room, not the welcome.</li>
+            <li>Benchmarks and GRYT’s operating model.</li>
+          </ul>
+          <p className="mt-7 border-t border-foreground/25 pt-5 text-[13px] leading-[1.65] text-foreground/75">
+            Many figures come from commercially interested, self-reported surveys. Read them as directional. The report separates sourced findings from GRYT’s synthesis and flags unverified estimates.
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+}
 
 /* ─────────────────────────  MASTHEAD  ────────────────────── */
 

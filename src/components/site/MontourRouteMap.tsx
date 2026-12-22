@@ -3,7 +3,7 @@ import { MapPin, Navigation, ExternalLink } from "lucide-react";
 import { MEET_ADDRESS, MEET_MAPS_URL, PARKING_NOTE } from "@/lib/montour-route";
 
 const ROUTE_ID = "3538247257394386560";
-const ROUTE_URL = `https://www.strava.com/routes/${ROUTE_ID}`;
+export const ROUTE_URL = `https://www.strava.com/routes/${ROUTE_ID}`;
 const EMBED_SRC = "https://strava-embeds.com/embed.js";
 
 function StravaRouteEmbed() {

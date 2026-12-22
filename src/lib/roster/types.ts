@@ -6,6 +6,8 @@ export type RosterEntry = {
   firstRsvp: string
   lastRsvp: string
   rsvpCount: number
+  /** Pace from this runner's most recent RSVP that included one. */
+  pace: string | null
   eventLabels: string[]
   waiver: { signedOn: string; season: number; version: string } | null
 }

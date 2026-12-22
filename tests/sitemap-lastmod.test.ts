@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { PLAYBOOK_LASTMOD } from "../src/lib/sitemap-dates";
 import { ARTICLES } from "../src/lib/articles-index";
+import { scheduleContentLastmod } from "../src/lib/run-schedule";
 
 // Search engines only trust <lastmod> when it is accurate, so the sitemap
 // dates have to match the modified date each page shows and puts in its schema.
@@ -19,6 +20,11 @@ describe("sitemap lastmod", () => {
       const match = source.match(/(?:const MODIFIED = |\bmodified: )"(\d{4}-\d{2}-\d{2})"/);
       expect({ slug, modified: match?.[1] }).toEqual({ slug, modified: PLAYBOOK_LASTMOD[slug] });
     }
+  });
+
+  test("schedule lastmod is a past Saturday, not the future run date", () => {
+    const monday = new Date("2026-12-21T15:00:00Z");
+    expect(scheduleContentLastmod(monday)).toBe("2026-12-19");
   });
 
   test("every article has a valid updated date that is not before its publish date", () => {

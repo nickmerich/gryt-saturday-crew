@@ -16,6 +16,8 @@ export type RunReportNote = {
   story?: string;
   /** Weather at the start, in your words. Example: "36°F, sunny, no wind." */
   weather?: string;
+  /** Confirmed run-level pace note, never inferred from a runner's RSVP. */
+  pace?: string;
   /** Real photo URL (Lovable asset or CDN). */
   photo?: string;
   photoAlt?: string;
