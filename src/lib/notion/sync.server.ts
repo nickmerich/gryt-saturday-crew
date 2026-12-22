@@ -38,20 +38,45 @@ function normalizeIg(v: string): string {
   return v.trim().replace(/^@/, '').toLowerCase()
 }
 
-/** Find a member by email, then Instagram handle, then exact name. */
+export type RsvpContact =
+  | { kind: 'email'; value: string }
+  | { kind: 'phone'; value: string }
+  | { kind: 'instagram'; value: string }
+  | { kind: 'other'; value: string }
+
+/** Work out what a runner typed. Phone is checked before Instagram because "4125550123" is also a legal handle. */
+export function classifyContact(raw: string): RsvpContact {
+  const value = raw.trim()
+  if (isEmail(value)) return { kind: 'email', value: value.toLowerCase() }
+  if (/^\+?[\d\s().-]+$/.test(value)) {
+    const digits = value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
+    if (digits.length === 10) {
+      return { kind: 'phone', value: `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}` }
+    }
+  }
+  if (/^@?[A-Za-z0-9._]+$/.test(value) && /[A-Za-z]/.test(value)) {
+    return { kind: 'instagram', value: normalizeIg(value) }
+  }
+  return { kind: 'other', value }
+}
+
+/**
+ * Find a member by contact, then by exact full name. A first name alone never
+ * matches, so two different Bens stay two people.
+ */
 async function findMember(opts: { name: string; contact: string }): Promise<string | null> {
-  const contact = opts.contact.trim()
+  const contact = classifyContact(opts.contact)
+  const name = opts.name.trim()
   const tryQueries: Array<any> = []
 
-  if (isEmail(contact)) {
-    tryQueries.push({ property: 'Email', email: { equals: contact.toLowerCase() } })
-  } else if (/^@?[A-Za-z0-9._]+$/.test(contact)) {
-    tryQueries.push({
-      property: 'Instagram Handle',
-      rich_text: { equals: normalizeIg(contact) },
-    })
+  if (contact.kind === 'email') {
+    tryQueries.push({ property: 'Email', email: { equals: contact.value } })
+  } else if (contact.kind === 'phone') {
+    tryQueries.push({ property: 'Phone', phone_number: { equals: contact.value } })
+  } else if (contact.kind === 'instagram') {
+    tryQueries.push({ property: 'Instagram Handle', rich_text: { equals: contact.value } })
   }
-  tryQueries.push({ property: 'Name', title: { equals: opts.name.trim() } })
+  if (/\s/.test(name)) tryQueries.push({ property: 'Name', title: { equals: name } })
 
   for (const filter of tryQueries) {
     const res = await notionFetch(`/data_sources/${MEMBERS_DS}/query`, {
@@ -65,18 +90,20 @@ async function findMember(opts: { name: string; contact: string }): Promise<stri
 }
 
 async function createMember(opts: { name: string; contact: string; source: string | null }): Promise<string> {
-  const contact = opts.contact.trim()
+  const contact = classifyContact(opts.contact)
   const props: Record<string, any> = {
     Name: { title: [{ text: { content: opts.name.trim() } }] },
     'Lifecycle State': { select: { name: 'First-Timer' } },
     'Outreach Status': { select: { name: 'Invited' } },
   }
-  if (isEmail(contact)) {
-    props.Email = { email: contact.toLowerCase() }
-  } else if (/^@?[A-Za-z0-9._]+$/.test(contact)) {
-    props['Instagram Handle'] = { rich_text: [{ text: { content: normalizeIg(contact) } }] }
+  if (contact.kind === 'email') {
+    props.Email = { email: contact.value }
+  } else if (contact.kind === 'phone') {
+    props.Phone = { phone_number: contact.value }
+  } else if (contact.kind === 'instagram') {
+    props['Instagram Handle'] = { rich_text: [{ text: { content: contact.value } }] }
   } else {
-    props.Notes = { rich_text: [{ text: { content: `Contact: ${contact}` } }] }
+    props.Notes = { rich_text: [{ text: { content: `Contact: ${contact.value}` } }] }
   }
   if (opts.source) {
     const existingNotes = props.Notes?.rich_text?.[0]?.text?.content ?? ''
