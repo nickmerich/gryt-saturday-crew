@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import { ARTICLES } from "@/lib/articles-index";
+import { ARTICLE_DOWNLOADS } from "@/lib/article-downloads";
 import { TOPICS } from "@/lib/library";
 import { extractFaqs, parseFrontmatter, renderMarkdown } from "@/lib/markdown";
 import ogImage from "@/assets/og-playbooks.jpg";
@@ -140,6 +141,7 @@ function ArticlePage() {
   const topicLabel = TOPICS.find((t) => t.id === meta.topic)?.label ?? "Training";
   const related = ARTICLES.filter((a) => a.slug !== meta.slug && a.topic === meta.topic).slice(0, 3);
   const toc = headings.filter((h) => h.level === 2);
+  const download = ARTICLE_DOWNLOADS[meta.slug];
 
   return (
     <main className="bg-background text-foreground">
@@ -173,6 +175,22 @@ function ArticlePage() {
                 The Saturday route, from the map on the homepage. 4.2 miles, 81 feet, out and back.
               </figcaption>
             </figure>
+          ) : null}
+
+          {download ? (
+            <div className="mt-10 border border-foreground/15 p-5 grid gap-4 sm:flex sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="eyebrow text-foreground/70 mb-2">Print version</p>
+                <p className="text-[15px] leading-[1.55] text-foreground/80">{download.note}</p>
+              </div>
+              <a
+                href={download.url}
+                download={download.filename}
+                className="shrink-0 inline-flex min-h-12 items-center justify-center border border-foreground bg-foreground px-6 py-3 text-background text-[12px] font-bold tracking-[0.14em] uppercase hover:bg-blue hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
+              >
+                Download PDF
+              </a>
+            </div>
           ) : null}
 
           {toc.length >= 3 ? (
