@@ -1,7 +1,8 @@
 /**
  * Tiny markdown renderer for the runner articles in src/content/articles.
  * Supports: ## / ### headings, paragraphs, - and 1. lists, pipe tables,
- * **bold**, *italic*, `code`, and [links](url). Output is escaped HTML.
+ * **bold**, *italic*, `code`, [links](url), and a line holding only
+ * ![alt](url), which becomes a figure. Output is escaped HTML.
  */
 
 export type Frontmatter = Record<string, string>;
@@ -55,6 +56,19 @@ function emph(s: string) {
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>");
+}
+
+/**
+ * A line that holds only ![alt](url). Returns the figure HTML, an empty string
+ * when the URL is not https:// or root-relative (the image is dropped, never
+ * turned into a link), or null when the line is not an image line.
+ */
+function imageLine(t: string): string | null {
+  const m = t.match(/^!\[([^\]]*)\]\((\S*)\)$/);
+  if (!m) return null;
+  const url = m[2];
+  if (!/^(https:\/\/|\/(?!\/))/i.test(url)) return "";
+  return `<figure class="md-figure"><img src="${esc(url)}" alt="${esc(m[1])}" loading="lazy" decoding="async" /></figure>`;
 }
 
 function cells(row: string) {
@@ -146,6 +160,15 @@ export function renderMarkdown(md: string): { html: string; headings: Heading[];
 
     if (!t) {
       flush();
+      i++;
+      continue;
+    }
+
+    // Before paragraphs and the inline link rule, so it never becomes a link.
+    const figure = imageLine(t);
+    if (figure !== null) {
+      flush();
+      if (figure) out.push(figure);
       i++;
       continue;
     }

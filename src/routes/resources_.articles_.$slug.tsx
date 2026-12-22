@@ -126,6 +126,8 @@ const PROSE =
   "[&_code]:bg-foreground/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.9em] " +
   "[&_blockquote]:border-l-2 [&_blockquote]:border-blue [&_blockquote]:pl-5 [&_blockquote]:text-foreground/75 " +
   "[&_hr]:border-foreground/15 [&_hr]:my-10 " +
+  "[&_.md-figure]:mt-8 [&_.md-figure]:mb-3 [&_.md-figure_img]:block [&_.md-figure_img]:mx-auto [&_.md-figure_img]:w-auto [&_.md-figure_img]:h-auto " +
+  "[&_.md-figure_img]:max-w-full [&_.md-figure_img]:max-h-[640px] [&_.md-figure_img]:border [&_.md-figure_img]:border-foreground/15 " +
   "[&_.md-table]:my-7 [&_.md-table]:overflow-x-auto [&_.md-table]:border [&_.md-table]:border-foreground/20 " +
   "[&_table]:w-full [&_table]:text-[14.5px] [&_table]:leading-[1.5] [&_table]:border-collapse " +
   "[&_th]:text-left [&_th]:text-foreground [&_th]:font-bold [&_th]:bg-foreground/[0.06] [&_th]:px-3.5 [&_th]:py-2.5 [&_th]:border-b [&_th]:border-foreground/20 " +
@@ -166,13 +168,16 @@ function ArticlePage() {
             <figure className="mt-10">
               <img
                 src={meta.image}
-                alt="Strava map of the GRYT Saturday route, 4.2 miles and 81 feet on the Montour Trail from Valley Brook Road in McMurray"
-                width={1400}
-                height={868}
-                className="w-full border border-foreground/15"
+                alt={
+                  meta.imageAlt ??
+                  "Strava map of the GRYT Saturday route, 4.2 miles and 81 feet on the Montour Trail from Valley Brook Road in McMurray"
+                }
+                {...(meta.imageAlt ? {} : { width: 1400, height: 868 })}
+                className="w-full h-auto border border-foreground/15"
               />
               <figcaption className="mt-3 text-[13px] leading-[1.5] text-foreground/70">
-                The Saturday route, from the map on the homepage. 4.2 miles, 81 feet, out and back.
+                {meta.imageCaption ??
+                  "The Saturday route, from the map on the homepage. 4.2 miles, 81 feet, out and back."}
               </figcaption>
             </figure>
           ) : null}

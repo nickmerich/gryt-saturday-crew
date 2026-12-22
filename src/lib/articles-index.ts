@@ -10,6 +10,8 @@ export type ArticleMeta = {
   updated: string;
   published: string;
   image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
 };
 
 export const ARTICLES: ArticleMeta[] = [
@@ -329,6 +331,18 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-12-21"
   },
   {
+    "slug": "pittsburgh-convos-podcast",
+    "title": "117 Members That Feel Like 50 Million Users",
+    "description": "I sat down with Will Halim on The Pittsburgh Convos to talk about leaving tech for a Saturday run on the Montour Trail. The story, show notes and where to listen.",
+    "topic": "community",
+    "minutes": 4,
+    "updated": "2026-12-22",
+    "published": "2026-12-22",
+    "image": "/podcasts/podcast-pittsburgh-convos.jpg",
+    "imageAlt": "Episode artwork for Nick Merich on The Pittsburgh Convos by Storyburgh",
+    "imageCaption": "Season 3, Episode 7 of The Pittsburgh Convos. Artwork: Storyburgh."
+  },
+  {
     "slug": "pittsburgh-strava-running-routes",
     "title": "10 Pittsburgh Running Routes Worth Saving on Strava",
     "description": "Ten routes Pittsburgh runners actually use, from the Saturday Montour Trail run in McMurray to the North Shore, with distances from the trail pages. Not an official Strava ranking.",
@@ -400,6 +414,18 @@ export const ARTICLES: ArticleMeta[] = [
     "minutes": 7,
     "updated": "2026-10-29",
     "published": "2026-10-29"
+  },
+  {
+    "slug": "saltymf-goat-podcast",
+    "title": "I Hit My Goals in Tech and Still Wasn't Happy",
+    "description": "On The SaltyMF GOAT, Brad Banyas and I got into what happens after you sell a company, my grandma's records, and why it always comes back to the garage.",
+    "topic": "community",
+    "minutes": 4,
+    "updated": "2026-12-22",
+    "published": "2026-12-22",
+    "image": "/podcasts/podcast-saltymf-goat.jpg",
+    "imageAlt": "Episode artwork for Nick Merich on The SaltyMF GOAT podcast",
+    "imageCaption": "The SaltyMF GOAT with Brad Banyas. Artwork: SaltyMF."
   },
   {
     "slug": "saturday-distance-from-mcmurray",
@@ -481,6 +507,18 @@ export const ARTICLES: ArticleMeta[] = [
     "minutes": 6,
     "updated": "2026-10-29",
     "published": "2026-10-29"
+  },
+  {
+    "slug": "ten-junk-miles-podcast",
+    "title": "Get a Chair and Make a Friend: Two Hours on Ten Junk Miles",
+    "description": "Scotty Kummer deletes most of the pitches he gets. He took mine, and we talked for two hours about ultras, music, last finishers and why I run when I hate running.",
+    "topic": "community",
+    "minutes": 4,
+    "updated": "2026-12-22",
+    "published": "2026-12-22",
+    "image": "/podcasts/podcast-ten-junk-miles.jpg",
+    "imageAlt": "Ten Junk Miles Long Run 277 artwork with Nick and Laura Merich",
+    "imageCaption": "Long Run 277 on Ten Junk Miles. That's Laura and me. Artwork: Ten Junk Miles."
   },
   {
     "slug": "trail-running-for-beginners",

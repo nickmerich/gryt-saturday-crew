@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { siteUrl } from "@/lib/site";
 import { PRESS_LINKS } from "@/lib/press";
@@ -35,13 +35,28 @@ function MaybeLink({ href, children }: { href: string | null; children: React.Re
   );
 }
 
-function Item({ outlet, kind, date, links }: { outlet: string; kind: string; date: string; links: { label: string; href: string | null }[] }) {
+type ItemLink = { label: string; href: string | null } | { label: string; article: string };
+
+function Item({ outlet, kind, date, links }: { outlet: string; kind: string; date: string; links: ItemLink[] }) {
   return (
     <article className="border-t-2 border-blue pt-6">
       <div className="eyebrow text-foreground/75 mb-3" style={body}>{kind} · {date}</div>
       <h3 className="text-3xl sm:text-4xl uppercase leading-none mb-5" style={condensed}>{outlet}</h3>
       <div className="flex flex-col gap-2">
-        {links.map((l) => <MaybeLink key={l.label} href={l.href}>{l.label}</MaybeLink>)}
+        {links.map((l) =>
+          "article" in l ? (
+            <Link
+              key={l.label}
+              to="/resources/articles/$slug"
+              params={{ slug: l.article }}
+              className="eyebrow text-foreground hover:text-foreground transition-colors"
+            >
+              {l.label} →
+            </Link>
+          ) : (
+            <MaybeLink key={l.label} href={l.href}>{l.label}</MaybeLink>
+          ),
+        )}
       </div>
     </article>
   );
@@ -86,7 +101,21 @@ function PressPage() {
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
           <h2 className="text-3xl sm:text-4xl font-semibold mb-8" style={{ fontFamily: "var(--font-display)" }}>In conversation</h2>
-          <Item outlet="The Founder Exhale" kind="Founder interview" date="August 1, 2026" links={[{ label: "Listen from 27:32, where Nick talks GRYT", href: PRESS_LINKS.founderExhaleEpisode }]} />
+          <div className="grid gap-10 md:grid-cols-2">
+            <Item outlet="Ten Junk Miles" kind="Podcast interview" date="December 15, 2026" links={[
+              { label: "Listen to Long Run 277", href: PRESS_LINKS.tenJunkMilesEpisode },
+              { label: "Read the story", article: "ten-junk-miles-podcast" },
+            ]} />
+            <Item outlet="The SaltyMF GOAT" kind="Podcast interview" date="December 10, 2026" links={[
+              { label: "Listen to the episode", href: PRESS_LINKS.saltyMfGoatEpisode },
+              { label: "Read the story", article: "saltymf-goat-podcast" },
+            ]} />
+            <Item outlet="The Pittsburgh Convos" kind="Podcast interview" date="December 4, 2026" links={[
+              { label: "Watch the episode", href: PRESS_LINKS.pittsburghConvosEpisode },
+              { label: "Read the story", article: "pittsburgh-convos-podcast" },
+            ]} />
+            <Item outlet="The Founder Exhale" kind="Founder interview" date="August 1, 2026" links={[{ label: "Listen from 27:32, where Nick talks GRYT", href: PRESS_LINKS.founderExhaleEpisode }]} />
+          </div>
         </section>
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
