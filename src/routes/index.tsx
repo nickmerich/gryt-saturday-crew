@@ -3841,6 +3841,9 @@ function AboutGrytText() {
         <p className="mt-3 text-base leading-relaxed text-foreground/75">
           Questions? <a href="mailto:nick@gryt.club" className="underline underline-offset-4">nick@gryt.club</a>.
         </p>
+        <p className="mt-3 text-base leading-relaxed text-foreground/75">
+          <a href="https://www.facebook.com/profile.php?id=61591393315472" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">GRYT on Facebook</a>.
+        </p>
       </div>
     </section>
   );

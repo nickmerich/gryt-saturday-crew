@@ -3,7 +3,8 @@
 ## Channel consistency
 - [x] Align FAQ and homepage plan distance; add homepage waiver, short founder line and existing contact email.
 - [x] Verified homepage links, distance copy and FAQ answer at 390px and 1280px; no overflow or page errors. No RSVP or email sent.
-- [ ] Add one Facebook group link. Waiting on owner’s exact group URL.
+- [x] Add one Facebook link using the owner's exact URL.
+- [x] Keep existing waiver prompts and legal wording unchanged, as confirmed by owner.
 - [ ] Update Facebook description and Instagram bio. No connected accounts available; provide matching copy for owner to paste.
 
 ## Homepage past runs archive
