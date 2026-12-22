@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { klaviyoConfig, subscribeToKlaviyo } from "@/lib/klaviyo.server";
 
 const bodySchema = z.object({
   email: z.string().trim().email().max(255),
@@ -23,8 +24,14 @@ export const Route = createFileRoute("/api/newsletter/subscribe")({
       POST: async ({ request }) => {
         const apiKey = process.env.BEEHIIV_API_KEY;
         const publicationId = process.env.BEEHIIV_PUBLICATION_ID;
-        if (!apiKey || !publicationId || !/^pub_[0-9a-fA-F-]+$/.test(publicationId)) {
-          console.error("Beehiiv credentials missing or publication id malformed");
+        const beehiivReady =
+          !!apiKey && !!publicationId && /^pub_[0-9a-fA-F-]+$/.test(publicationId);
+        const klaviyo = klaviyoConfig();
+        // Either list can take signups. With both set, Beehiiv stays the one that
+        // must succeed and Klaviyo is added alongside it. Removing the Beehiiv
+        // settings makes Klaviyo the only list.
+        if (!beehiivReady && !klaviyo) {
+          console.error("No newsletter provider is configured (Beehiiv or Klaviyo)");
           return Response.json(
             { ok: false, error: "Newsletter is not configured" },
             { status: 500, headers: CORS },
@@ -49,11 +56,23 @@ export const Route = createFileRoute("/api/newsletter/subscribe")({
           );
         }
 
-        const { email, source, utm_source, utm_medium, utm_campaign, referring_site } =
-          parsed.data;
+        const { email, source, utm_source, utm_medium, utm_campaign, referring_site } = parsed.data;
+
+        const klaviyoSource = utm_source ?? source ?? "grytrunclub.com";
+
+        if (!beehiivReady) {
+          const result = await subscribeToKlaviyo(klaviyo!, email, klaviyoSource);
+          if (result !== "ok") {
+            return Response.json(
+              { ok: false, error: "Subscription failed" },
+              { status: 502, headers: CORS },
+            );
+          }
+          return Response.json({ ok: true }, { status: 200, headers: CORS });
+        }
 
         const res = await fetch(
-          `https://api.beehiiv.com/v2/publications/${encodeURIComponent(publicationId)}/subscriptions`,
+          `https://api.beehiiv.com/v2/publications/${encodeURIComponent(publicationId!)}/subscriptions`,
           {
             method: "POST",
             headers: {
@@ -82,6 +101,9 @@ export const Route = createFileRoute("/api/newsletter/subscribe")({
             { status: 502, headers: CORS },
           );
         }
+
+        // Beehiiv accepted the signup. A Klaviyo problem is logged, not shown to the visitor.
+        if (klaviyo) await subscribeToKlaviyo(klaviyo, email, klaviyoSource);
 
         return Response.json({ ok: true }, { status: 200, headers: CORS });
       },
