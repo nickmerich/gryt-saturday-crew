@@ -13,7 +13,7 @@ export function PittsburghCapFeature({
   return (
     <section
       aria-label="The Pittsburgh GRYT Hat"
-      className={`grid gap-8 ${homepage ? "border border-foreground/15 bg-blue/10 p-5 sm:p-8 lg:p-12" : "border-y border-foreground/20 py-8 sm:py-10"} ${compact ? "sm:grid-cols-[240px_1fr]" : "md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14"}`}
+      className={`grid items-center gap-8 ${homepage ? "" : "border-y border-foreground/20 py-8 sm:py-10"} ${compact ? "sm:grid-cols-[240px_1fr]" : "md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14"}`}
     >
       <Link
         to="/shop/pittsburgh-cap"

@@ -1028,7 +1028,7 @@ function SaturdayPlan() {
   const keyCls = "eyebrow pt-1 text-foreground";
   const linkCls = "inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4";
   return (
-    <section id="details" aria-labelledby="plan-title" className="scroll-mt-[68px] border-t border-foreground/15 bg-background px-5 py-14 text-foreground sm:px-12 md:py-20 lg:px-24">
+    <section id="details" aria-labelledby="plan-title" className="scroll-mt-[68px] border-t border-foreground/15 bg-background px-5 pt-14 pb-12 text-foreground sm:px-12 md:pt-20 md:pb-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
         <h2 id="plan-title" className="display-condensed text-[clamp(44px,11vw,88px)]">The plan</h2>
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -3854,13 +3854,13 @@ function Landing() {
       <Reveal><FeaturedEvent /></Reveal>
       <Reveal><RSVP /></Reveal>
       <Reveal><SaturdayPlan /></Reveal>
-      <Reveal>
-        <div className="border-t border-foreground/15 px-5 py-14 sm:px-12 md:py-20 lg:px-24">
+      <div className="border-t border-foreground/10 bg-blue-tint px-5 py-12 sm:px-12 md:py-16 lg:px-24">
+        <Reveal>
           <div className="mx-auto max-w-[1180px]">
             <PittsburghCapFeature homepage />
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
       <Reveal><RunnerReviews /></Reveal>
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
