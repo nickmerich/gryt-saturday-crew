@@ -149,6 +149,16 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "cross-training-for-runners",
+    "title": "Cross-Training for Runners: Best Low-Impact Options",
+    "description": "Discover low impact cross training for runners: cycling, swimming, elliptical, and strength work that protect your joints and hold your fitness.",
+    "topic": "training",
+    "minutes": 9,
+    "updated": "2026-12-22",
+    "published": "2026-12-22",
+    "image": "/articles/cross-training-for-runners.webp"
+  },
+  {
     "slug": "easy-run-pace",
     "title": "Easy Run Pace: How to Tell If You're Running Too Hard",
     "description": "Easy run pace explained: the signs you're running your easy days too hard, why it happens, and simple ways to slow down so easy runs actually do their job.",
