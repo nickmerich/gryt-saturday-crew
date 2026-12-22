@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
+import { OFFICIAL_SAME_AS } from "@/lib/official-profiles";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 // Kept under 60 characters so the brand and the place both survive in search results.
@@ -139,10 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressRegion: "PA",
             addressCountry: "US",
           },
-          sameAs: [
-            "https://www.strava.com/clubs/1708552",
-            "https://www.instagram.com/grytrunclub/",
-          ],
+          sameAs: [...OFFICIAL_SAME_AS],
         }),
       },
     ],

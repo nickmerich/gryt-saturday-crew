@@ -103,6 +103,22 @@ export function nextSaturdayISODate(from: Date = nyNow()): string {
   return `${y}-${m}-${d}`;
 }
 
+/**
+ * Date the "next run" line last changed. It rolls at 7:00 AM ET on run day,
+ * so this is that morning, not the future run date and not today's date on
+ * every request.
+ */
+export function scheduleContentLastmod(from: Date = nyNow()): string {
+  const upcoming = upcomingRunSaturday(from);
+  const rolled = new Date(upcoming);
+  rolled.setDate(rolled.getDate() - 7);
+  let guard = 0;
+  while (SKIPPED_RUN_DATES.includes(toYMD(rolled)) && guard++ < 52) {
+    rolled.setDate(rolled.getDate() - 7);
+  }
+  return toYMD(rolled);
+}
+
 /** Downloadable .ics for the next Saturday 7:00 AM run (America/New_York). */
 export function nextSaturdayIcsDataUrl(from: Date = nyNow()): string {
   const sat = upcomingRunSaturday(from);

@@ -25,6 +25,7 @@ import { PastRunsArchive } from "@/components/site/PastRunsArchive";
 import { FeaturedEvent } from "@/components/site/FeaturedEvent";
 import { Button } from "@/components/ui/button";
 
+import { OFFICIAL_SAME_AS } from "@/lib/official-profiles";
 import { submitRecommendation } from "@/lib/recommendations.functions";
 import {
   getGoogleReviews,
@@ -191,10 +192,7 @@ export const Route = createFileRoute("/")({
               closes: "08:30",
             },
           ],
-          sameAs: [
-            "https://www.strava.com/clubs/1708552",
-            "https://www.instagram.com/grytrunclub/",
-          ],
+          sameAs: [...OFFICIAL_SAME_AS],
         }),
       },
       {
@@ -233,10 +231,7 @@ export const Route = createFileRoute("/")({
             "@id": "https://grytrunclub.com/#organization",
             name: "GRYT Run Club",
             url: SITE_URL,
-            sameAs: [
-              "https://www.strava.com/clubs/1708552",
-              "https://www.instagram.com/grytrunclub/",
-            ],
+            sameAs: [...OFFICIAL_SAME_AS],
           },
           location: {
             "@type": "Place",
