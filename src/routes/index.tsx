@@ -1399,9 +1399,8 @@ function RunnerHighlights() {
   return (
     <section id="gryt-100" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-6 py-12 sm:px-12 md:py-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
-        <p className="eyebrow text-foreground mb-4">The people who show up</p>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="runner-highlights-title" className="display-condensed text-6xl leading-none tracking-normal md:text-8xl">GRYT 100</h2>
+          <h2 id="runner-highlights-title" className="display-condensed text-[clamp(40px,10vw,76px)] leading-[0.95] tracking-normal">THE PEOPLE WHO SHOW UP.</h2>
           <p className="max-w-sm text-base leading-relaxed text-foreground/80">Different faces. Different paces. Saturdays together.</p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
