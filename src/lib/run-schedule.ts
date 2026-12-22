@@ -184,7 +184,7 @@ export const RUN_LOCAL_START = "07:00";
 export const RUN_LOCAL_END = "08:30";
 
 export const RUN_LOCATION = {
-  name: "Peterswood Park lot, Montour / Peters Trail",
+  name: "Valley Brook Road trailhead lot, Montour / Peters Trail",
   address: "212 Valley Brook Rd, McMurray, PA 15317",
   mapsUrl: "https://maps.google.com/?q=212+Valley+Brook+Rd,+McMurray,+PA+15317",
 } as const;

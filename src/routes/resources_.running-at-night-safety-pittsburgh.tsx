@@ -33,7 +33,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   { q: "Are Pittsburgh trails safe to run at night?", a: "Trails with regular foot traffic are generally safer than roads because you're separated from vehicle traffic. The main hazards are wet leaves, uneven footing, and sections that are genuinely dark. Know the route in daylight before you run it at night." },
   { q: "What should I do if I run into icy conditions mid-run?", a: "Shorten your stride, slow down, and move toward the center of the trail where ice is less likely to have formed. If you're uncertain about footing, turn around and take the shortest route back. No training run is worth a fall on ice." },
   { q: "Does running in a group actually make night running safer?", a: "Yes, in several concrete ways. A group is more visible to drivers than a solo runner. If someone goes down, help is right there. A no-drop policy means no one is isolated at the back of the pack. And the structure of a regular group makes preparation more consistent: you're not deciding whether to gear up, you're just showing up ready." },
-  { q: "How do I find other runners in Pittsburgh's South Hills?", a: "GRYT Run Club runs every Saturday at 7 AM from the Peterswood Park lot, 212 Valley Brook Road in McMurray. It's free, no-drop, with no pace requirement. RSVP at grytrunclub.com." },
+  { q: "How do I find other runners in Pittsburgh's South Hills?", a: "GRYT Run Club runs every Saturday at 7 AM from the trailhead lot at 212 Valley Brook Road in McMurray. It's free, no-drop, with no pace requirement. RSVP at grytrunclub.com." },
 ];
 
 export const Route = createFileRoute("/resources_/running-at-night-safety-pittsburgh")({
@@ -168,7 +168,7 @@ function NightRunPage() {
             <H2 id="group">Running with a group</H2>
             <p>This is the honest answer to most safety concerns: run with other people.</p>
             <p>A group is visible from a distance. You're louder, you take up more of the path, and if someone goes down, help is immediate. GRYT's no-drop policy means no one is left alone at the back of the pack. Every runner finishes with the crew.</p>
-            <p>The same social accountability that gets you out the door is also what keeps you safe once you're out there. If you want a consistent group in the South Hills, GRYT runs every Saturday at 7 AM from the Peterswood Park lot on the Montour / Peters Trail in McMurray. Free, no pace requirement. Details are on the <Link to="/" hash="join" className={link}>homepage</Link>.</p>
+            <p>The same social accountability that gets you out the door is also what keeps you safe once you're out there. If you want a consistent group in the South Hills, GRYT runs every Saturday at 7 AM from the Valley Brook Road lot on the Montour / Peters Trail in McMurray. Free, no pace requirement. Details are on the <Link to="/" hash="join" className={link}>homepage</Link>.</p>
 
             <H2 id="weather">Weather and seasonal conditions in Pittsburgh</H2>
             <H3>Fall and winter fog</H3>

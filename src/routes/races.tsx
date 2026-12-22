@@ -68,7 +68,7 @@ const RACES: Race[] = [
     location: "Peterswood Park, Peters Township",
     url: "https://www.thegratituderun.org/",
     blurb:
-      "A Thanksgiving morning 5K at 9:00 AM that supports local families. It starts at Peterswood Park, the same park GRYT meets at every Saturday.",
+      "A Thanksgiving morning 5K at 9:00 AM that supports local families. It starts at Peterswood Park in Peters Township, the same township GRYT meets in every Saturday.",
     tier: "local",
   },
   {
@@ -113,7 +113,7 @@ const FAQS = [
   },
   {
     q: "What's a good first race in the South Hills?",
-    a: "The Gratitude Run on Thanksgiving morning is a 5K at Peterswood Park, the same park GRYT starts from on Saturdays. If you've been coming on Saturdays, you already know the area.",
+    a: "The Gratitude Run on Thanksgiving morning is a 5K at Peterswood Park in Peters Township, the same township GRYT runs in on Saturdays. If you've been coming on Saturdays, you already know the area.",
   },
   {
     q: "How should I train for the Pittsburgh Marathon?",
@@ -238,7 +238,7 @@ function RacesPage() {
             Pittsburgh Races<br />2026-2027
           </h1>
           <p className="mt-7 max-w-[720px] text-foreground/75 text-lg md:text-xl leading-[1.55]">
-            Pick a goal. Then show up Saturday at 7 AM at Peterswood Park and train for it with people
+            Pick a goal. Then show up Saturday at 7 AM at 212 Valley Brook Road and train for it with people
             who'll notice if you don't come back.
           </p>
           <p className="mt-4 text-[12px] tracking-[0.2em] uppercase text-foreground/70 font-mono">
@@ -364,7 +364,7 @@ function RacesPage() {
               Marathon in May, this is where the miles happen.
             </p>
             <p>
-              GRYT Run Club runs it every Saturday at 7 AM from the Peterswood Park lot in McMurray. No
+              GRYT Run Club runs it every Saturday at 7 AM from the Valley Brook Road lot in McMurray. No
               cost, no pace requirement, no one gets dropped. Coffee after.
             </p>
           </div>

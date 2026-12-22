@@ -17,7 +17,7 @@ const SITE = "https://grytrunclub.com";
 const URL = `${SITE}/runs`;
 const TITLE = "Weekly Run Reports · gryt run club";
 const DESCRIPTION =
-  "Every GRYT Saturday, counted: runners, first-timers, people who came back, and Milestone Club moments from the free 7 AM run at Peterswood Park in McMurray.";
+  "Every GRYT Saturday, counted: runners, first-timers, people who came back, and Milestone Club moments from the free 7 AM run on the Montour Trail in McMurray.";
 
 export const Route = createFileRoute("/runs")({
   head: () => ({

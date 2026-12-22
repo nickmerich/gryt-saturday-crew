@@ -9,7 +9,7 @@ export const Route = createFileRoute("/checkin")({
       {
         name: "description",
         content:
-          "Scan-to-check-in for the GRYT Run Club Saturday run at Peterswood Park. Type your name to mark yourself here.",
+          "Scan-to-check-in for the GRYT Run Club Saturday run at 212 Valley Brook Road, McMurray. Type your name to mark yourself here.",
       },
       { name: "robots", content: "noindex,nofollow" },
       // The scanned code is in the URL; never pass it on to another site.

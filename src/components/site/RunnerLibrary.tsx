@@ -26,7 +26,7 @@ export function TwoDoors() {
           Here to run
         </span>
         <span className="mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
-          Saturday, 7 AM. Peterswood Park lot.
+          Saturday, 7 AM. Valley Brook Road lot.
         </span>
         <span className="mt-3 block text-[15px] leading-[1.6] text-ink/80">
           Free, no-drop, every pace. RSVP takes about two minutes.

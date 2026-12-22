@@ -132,7 +132,7 @@ export function SaturdayInvite() {
     <aside className="mt-14 border border-blue bg-blue/[0.07] p-6 md:p-8">
       <p className="eyebrow text-foreground mb-3">Put it to use Saturday</p>
       <p className="text-[18px] md:text-[20px] font-bold leading-[1.35]">
-        Every Saturday, 7 AM, Peterswood Park lot, 212 Valley Brook Road, McMurray. Free, no-drop,
+        Every Saturday, 7 AM, 212 Valley Brook Road, McMurray. Free, no-drop,
         every pace.
       </p>
       <p className="mt-2 text-foreground/75 text-[15px]">
