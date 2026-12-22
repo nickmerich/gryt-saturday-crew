@@ -222,11 +222,11 @@ const PLAYBOOKS: Playbook[] = [
   },
   {
     slug: "fleet-feet-pittsburgh-vs-independent-run-clubs",
-    title: "GRYT Run Club vs Fleet Feet Pittsburgh: Which Free Run Club Fits You?",
+    title: "Fleet Feet Pittsburgh PA vs Independent Run Clubs",
     category: "Community",
     readTime: "9 min read",
     description:
-      "Fleet Feet Pittsburgh's store-backed club vs independent run clubs like GRYT: schedules, cost, South Hills options, and who each one fits.",
+      "Compare fleet feet pittsburgh pa club runs, paid training, and 3D shoe fitting with independent run clubs. Get a schedule table and a guide to choosing.",
     body: [],
     href: "/resources/playbooks/fleet-feet-pittsburgh-vs-independent-run-clubs",
   },
