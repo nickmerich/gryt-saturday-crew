@@ -380,6 +380,17 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "running-buddy-app",
+    "title": "Running Buddy App: How to Choose One That Fits You",
+    "description": "Find the right running buddy app for your pace, schedule, and safety needs. Learn how to compare 1-on-1 matching, group runs, and verified partners.",
+    "topic": "community",
+    "minutes": 10,
+    "updated": "2026-12-27",
+    "published": "2026-12-27",
+    "image": "/articles/running-buddy-app.webp",
+    "imageAlt": "Two runners jogging side by side on a park trail at sunrise, using a running buddy app"
+  },
+  {
     "slug": "running-form-tips",
     "title": "Running Form Tips: Fix These 5 Habits on Your Next Run",
     "description": "Five running form tips to fix overstriding, posture, foot path, arm swing, and head position, plus a simple cadence check you can try on your next run.",
