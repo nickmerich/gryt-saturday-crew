@@ -25,6 +25,17 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "5-km-near-me",
+    "title": "5 km Near Me: Find a Route and Plan Your Run Easily",
+    "description": "Searching 5 km near me? Learn how to build a safe 5 km loop from your door, send it to your watch, and know the distance in miles and track laps.",
+    "topic": "community",
+    "minutes": 8,
+    "updated": "2026-12-28",
+    "published": "2026-12-28",
+    "image": "/articles/5-km-near-me.webp",
+    "imageAlt": "Runner jogging a looping 5 km route through a city park with a route map on a phone"
+  },
+  {
     "slug": "5k-speed-workouts",
     "title": "Speed Workouts for a 5K: 4 Sessions That Make Race Pace Familiar",
     "description": "Four speed workouts for 5K training: 400m repeats, tempo intervals, a ladder, and mile repeats, plus how to set target pace and fit them in.",
