@@ -241,7 +241,7 @@ function RacesPage() {
             Pick a goal. Then show up Saturday at 7 AM at 212 Valley Brook Road and train for it with people
             who'll notice if you don't come back.
           </p>
-          <p className="mt-4 text-[12px] tracking-[0.2em] uppercase text-foreground/70 font-mono">
+          <p className="mt-4 text-sm text-foreground/70">
             Every date checked against the official race site · {VERIFIED}
           </p>
 
@@ -295,7 +295,7 @@ function RacesPage() {
                       <div className="flex items-start justify-between gap-4">
                         <p className="eyebrow text-foreground mb-2">{r.date}</p>
                         {w != null ? (
-                          <p className="shrink-0 text-[11px] tracking-[0.18em] uppercase font-mono bg-foreground/10 px-2 py-1">
+                          <p className="shrink-0 text-sm font-semibold text-foreground/75">
                             {w <= 0 ? "This week" : `${w} wk${w === 1 ? "" : "s"} out`}
                           </p>
                         ) : null}
@@ -310,14 +310,14 @@ function RacesPage() {
                           href={r.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-foreground text-sm font-bold uppercase tracking-[0.12em] hover:text-foreground transition-colors"
+                          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4 hover:decoration-2"
                         >
                           Race site ↗
                         </a>
                         {r.guide ? (
                           <Link
                             to={r.guide as any}
-                            className="text-foreground text-sm font-bold uppercase tracking-[0.12em] hover:text-foreground transition-colors"
+                            className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4 hover:decoration-2"
                           >
                             Our race guide →
                           </Link>
