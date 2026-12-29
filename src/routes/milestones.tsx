@@ -257,9 +257,11 @@ function Lookup() {
                 return (
                   <span
                     key={m}
-                    className={`px-3 py-1.5 text-[13px] border ${earned ? "bg-blue text-ink border-blue font-bold" : "border-foreground/25 text-foreground/70"}`}
+                    className={`px-3 py-1.5 text-[13px] border ${earned ? "bg-blue text-ink border-ink font-bold" : "border-foreground/25 text-foreground/70"}`}
                   >
+                    {earned ? <span aria-hidden="true">✓ </span> : null}
                     {m}
+                    <span className="sr-only">{earned ? " earned" : " not yet"}</span>
                   </span>
                 );
               })}
