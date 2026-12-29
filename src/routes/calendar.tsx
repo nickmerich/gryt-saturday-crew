@@ -291,7 +291,7 @@ function CalendarPage() {
             </a>
             <Link
               to="/faq"
-              className="border border-foreground/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background hover:text-ink transition-colors"
+              className="border border-foreground/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               First time? Read this
