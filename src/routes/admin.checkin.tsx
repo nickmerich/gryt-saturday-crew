@@ -462,12 +462,12 @@ function CheckinPage() {
                       }}
                       className="shrink-0 flex items-center gap-2"
                     >
-                      <span id={`undo-q-${encodeURIComponent(row.key)}`} className="sr-only">
+                      <span id={"checkin-undo-question"} className="sr-only">
                         Undo check-in for {row.name}?
                       </span>
                       <button
                         type="button"
-                        aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
+                        aria-describedby={"checkin-undo-question"}
                         disabled={mutation.isPending || !editable}
                         onClick={() => {
                           setConfirmUndo(null);
@@ -480,7 +480,7 @@ function CheckinPage() {
                       <button
                         ref={keepButton}
                         type="button"
-                        aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
+                        aria-describedby={"checkin-undo-question"}
                         onClick={() => dismissUndo(row.key)}
                         className="min-h-11 border-2 border-foreground/25 px-3 text-xs uppercase tracking-wider text-foreground"
                       >
