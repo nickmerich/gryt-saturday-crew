@@ -1481,7 +1481,7 @@ function RSVPWaiverBlock({
   if (waiver) {
     return (
       <div className="border border-ink p-4 flex items-center gap-3 bg-background/5">
-        <span className="w-7 h-7 bg-blue flex items-center justify-center text-ink text-[12px] font-bold shrink-0">✓</span>
+        <span aria-hidden="true" className="w-7 h-7 bg-blue flex items-center justify-center text-ink text-[12px] font-bold shrink-0">✓</span>
         <div>
           <p className="text-[13px] font-semibold text-ink">Waiver completed</p>
           <p className="text-[11px] text-ink/60">Signed {waiver.signed_on} · Covered through Dec 31, 2026</p>
@@ -1492,7 +1492,7 @@ function RSVPWaiverBlock({
 
   return (
     <div>
-      <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-2">
+      <div className="text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-2">
         Last step · Sign the 2026 waiver
       </div>
       <p className="text-[13px] leading-[1.55] text-ink/70 mb-3">
@@ -1949,7 +1949,7 @@ function InlineWaiver({
 }
 
 const inlineInputCls =
-  "w-full bg-background border border-foreground/25 px-3.5 py-2.5 text-foreground text-[15px] focus:outline-none focus:border-blue";
+  "w-full bg-background border border-n-500 px-3.5 py-2.5 text-foreground text-base focus:border-ink";
 
 function InlineField({
   label,
@@ -3870,17 +3870,17 @@ function Landing() {
       <Reveal><RunnerReviews /></Reveal>
       <AboutGrytText />
       <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-4">
-          <Link to="/about" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">About →</Link>
-          <Link to="/partners" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Partners →</Link>
-          <Link to="/faq" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run questions →</Link>
-          <Link to="/resources" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Running guides →</Link>
-          <Link to="/runs" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Run reports →</Link>
-          <Link to="/milestones" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Milestone Club →</Link>
-          <Link to="/press" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Press & conversations →</Link>
-          <Link to="/shop" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Shop →</Link>
-          <Link to="/review" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Leave a review →</Link>
-          <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className="text-sm text-foreground underline underline-offset-4 hover:text-foreground">Strava club →</a>
+        <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-0">
+          <Link to="/about" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">About →</Link>
+          <Link to="/partners" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Partners →</Link>
+          <Link to="/faq" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Run questions →</Link>
+          <Link to="/resources" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Running guides →</Link>
+          <Link to="/runs" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Run reports →</Link>
+          <Link to="/milestones" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Milestone Club →</Link>
+          <Link to="/press" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Press & conversations →</Link>
+          <Link to="/shop" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Shop →</Link>
+          <Link to="/review" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Leave a review →</Link>
+          <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Strava club →</a>
         </div>
       </section>
       <Footer />

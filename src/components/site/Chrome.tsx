@@ -173,7 +173,7 @@ function RecommendationsBar() {
 
   if (done) {
     return (
-      <div className="border-t border-foreground/15 pt-10 pb-2">
+      <div role="status" className="border-t border-foreground/15 pt-10 pb-2">
         <p className="eyebrow text-foreground">THANKS — WE GOT IT.</p>
         <p className="text-sm text-foreground/70 mt-2">
           Nick and Laura read every suggestion.
@@ -191,7 +191,7 @@ function RecommendationsBar() {
             key={p.label}
             disabled={submitting}
             onClick={() => send(p.category, p.label)}
-            className="inline-flex items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
+            className="inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
           >
             {p.label}
           </button>
@@ -220,7 +220,7 @@ function RecommendationsBar() {
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
             placeholder="I wish we had..."
-            className="w-full bg-transparent border-0 border-b-2 border-foreground/20 text-foreground placeholder:text-foreground/55 pb-2 pt-1 text-base focus:outline-none focus:border-blue transition-colors"
+            className="min-h-11 w-full bg-transparent border-0 border-b-2 border-n-500 text-foreground placeholder:text-n-500 pb-2 pt-1 text-base focus:border-ink transition-colors"
           />
         </div>
         <button
@@ -231,7 +231,7 @@ function RecommendationsBar() {
           {submitting ? "Sending..." : "Send idea →"}
         </button>
       </form>
-      {error && <p className="text-sm text-red-400 mt-3">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-800 mt-3">{error}</p>}
     </div>
   );
 }
@@ -243,36 +243,36 @@ export function SiteFooter() {
         <div className="flex justify-between gap-10 flex-wrap items-start pb-12 border-b border-foreground/15">
           <div>
             <MissionStamp size="md" align="left" className="text-foreground" />
-            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-0 mt-4">
               <a
                 href={STRAVA_CLUB}
                 target="_blank"
                 rel="noopener"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Strava
               </a>
               <a
                 href="/about"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 About
               </a>
               <a
                 href="/press"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Press
               </a>
               <a
                 href="/calendar"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Calendar
               </a>
               <a
                 href="/resources"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Resources
               </a>
@@ -280,39 +280,39 @@ export function SiteFooter() {
                 href="https://www.instagram.com/grytrunclub/"
                 target="_blank"
                 rel="noopener"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Instagram
               </a>
               <Link
                 to="/privacy"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Privacy
               </Link>
-              <Link to="/partners" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Partners</Link>
-              <Link to="/review" className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors">Leave a review</Link>
+              <Link to="/partners" className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors">Partners</Link>
+              <Link to="/review" className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors">Leave a review</Link>
               <Link
                 to="/terms"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Terms
               </Link>
               <a
                 href="/terms#sms"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Text terms
               </a>
               <a
                 href="/faq"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 FAQ
               </a>
               <a
                 href="/shop"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Shop
               </a>
@@ -320,7 +320,7 @@ export function SiteFooter() {
                 href={insuranceAsset.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="eyebrow text-foreground/75 hover:text-foreground/70 transition-colors"
+                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
                 Proof of Insurance
               </a>
@@ -339,7 +339,7 @@ export function SiteFooter() {
                 href={insuranceAsset.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-2 hover:text-foreground transition-colors"
+                className="text-foreground underline underline-offset-2 hover:decoration-ink transition-colors"
               >
                 View proof of insurance (PDF)
               </a>
@@ -368,7 +368,7 @@ export function SiteFooter() {
             href="https://nick.pop.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground/75 hover:text-foreground/70 underline underline-offset-2 decoration-foreground/20 hover:decoration-blue transition-colors"
+            className="text-foreground/75 hover:text-foreground underline underline-offset-2 decoration-foreground/20 hover:decoration-blue transition-colors"
           >
             Nick Merich
           </a>
@@ -380,7 +380,7 @@ export function SiteFooter() {
             href="https://www.musicnerd.xyz/"
             target="_blank"
             rel="noopener"
-            className="underline underline-offset-4 hover:text-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+            className="underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             Music Nerd
           </a>
