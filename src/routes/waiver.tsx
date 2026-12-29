@@ -480,7 +480,7 @@ function WaiverPage() {
                 type="button"
                 onClick={() => setStep((s) => (s > 0 ? ((s - 1) as 0 | 1 | 2) : s))}
                 disabled={step === 0}
-                className="text-[13px] font-bold tracking-[0.1em] uppercase px-4 py-3 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                className="active:translate-y-px motion-reduce:active:translate-y-0 text-[13px] font-bold tracking-[0.1em] uppercase px-4 py-3 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 Back
               </button>
@@ -492,7 +492,7 @@ function WaiverPage() {
                     setStep((s) => ((s + 1) as 0 | 1 | 2))
                   }
                   disabled={step === 0 ? !step1Valid : !step2Valid}
-                  className="text-[13px] font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="active:translate-y-px motion-reduce:active:translate-y-0 text-[13px] font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   style={{ fontFamily: "var(--font-body)" }}
                 >
                   Next →
@@ -501,7 +501,7 @@ function WaiverPage() {
                 <button
                   type="submit"
                   disabled={!canSubmit}
-                  className="text-[13px] font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="active:translate-y-px motion-reduce:active:translate-y-0 text-[13px] font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   style={{ fontFamily: "var(--font-body)" }}
                 >
                   {submitting ? "Signing…" : "Sign the 2026 waiver"}
@@ -643,7 +643,7 @@ function SignedView({ record }: { record: SignedRecord }) {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/"
-              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors"
+              className="active:translate-y-px motion-reduce:active:translate-y-0 inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Back to the run
@@ -651,14 +651,14 @@ function SignedView({ record }: { record: SignedRecord }) {
             <button
               onClick={downloadPdf}
               disabled={downloading}
-              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+              className="active:translate-y-px motion-reduce:active:translate-y-0 inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
               style={{ fontFamily: "var(--font-body)" }}
             >
               {downloading ? "Preparing…" : "Download PDF copy"}
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/20 text-foreground/70 hover:bg-foreground hover:text-background transition-colors"
+              className="active:translate-y-px motion-reduce:active:translate-y-0 inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/20 text-foreground/70 hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Print

@@ -99,7 +99,7 @@ function AuthPage() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="min-h-12 w-full bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider hover:bg-ink hover:text-paper disabled:opacity-50"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 min-h-12 w-full bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {status === 'sending' ? 'Sending…' : 'Send magic link'}
           </button>
@@ -116,7 +116,7 @@ function AuthPage() {
         <button
           type="button"
           onClick={google}
-          className="mt-4 min-h-12 w-full flex items-center justify-center gap-2 border border-n-500 bg-white text-ink px-4 py-2.5 text-sm font-medium hover:bg-blue-tint hover:border-ink"
+          className="active:translate-y-px motion-reduce:active:translate-y-0 mt-4 min-h-12 w-full flex items-center justify-center gap-2 border border-n-500 bg-white text-ink px-4 py-2.5 text-sm font-medium hover:bg-blue-tint hover:border-ink"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

@@ -362,7 +362,7 @@ function Nav() {
         <div className="flex items-center gap-2">
           <a
             href="#join"
-            className="hidden md:inline-flex bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 hidden md:inline-flex bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
@@ -978,7 +978,7 @@ function RSVP() {
                 onClick={submit}
                 disabled={submitting}
                 aria-describedby={error ? "rsvp-error" : undefined}
-                className="w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="active:translate-y-px motion-reduce:active:translate-y-0 w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 {submitting ? "Sending…" : "I'm in."}
@@ -1184,7 +1184,7 @@ function RSVPConfirmation({
               href={DAY_CAL[d]}
               target="_blank"
               rel="noopener"
-              className="flex items-center justify-between gap-3 min-h-12 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper transition-colors"
+              className="active:translate-y-px motion-reduce:active:translate-y-0 flex items-center justify-between gap-3 min-h-12 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper transition-colors"
             >
               <span>Add {DAY_LABEL[d]}</span>
               <span className="text-xs tracking-[0.1em] uppercase opacity-70">7:00 AM</span>
@@ -1193,7 +1193,7 @@ function RSVPConfirmation({
           <a
             href={nextSaturdayIcsDataUrl()}
             download={nextSaturdayIcsFilename()}
-            className="flex items-center justify-between gap-3 min-h-12 border border-[#d8d4cb] px-3.5 py-2.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 flex items-center justify-between gap-3 min-h-12 border border-[#d8d4cb] px-3.5 py-2.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
           >
             <span>Download .ics (Apple, Outlook)</span>
             <span className="text-xs tracking-[0.1em] uppercase opacity-70">One run</span>
@@ -1237,13 +1237,13 @@ function RSVPConfirmation({
         href={STRAVA_CLUB}
         target="_blank"
         rel="noopener"
-        className="text-[13px] font-bold tracking-[0.1em] uppercase py-4 bg-transparent text-ink border-[1.5px] border-ink text-center hover:bg-ink hover:text-paper transition-colors block mt-4"
+        className="active:translate-y-px motion-reduce:active:translate-y-0 text-[13px] font-bold tracking-[0.1em] uppercase py-4 bg-transparent text-ink border-[1.5px] border-ink text-center hover:bg-ink hover:text-paper transition-colors block mt-4"
       >
         Join the Strava club
       </a>
       <button
         onClick={onReset}
-        className="mt-4 min-h-12 w-full bg-transparent text-sm font-semibold text-ink/70 hover:text-ink underline"
+        className="active:translate-y-px motion-reduce:active:translate-y-0 mt-4 min-h-12 w-full bg-transparent text-sm font-semibold text-ink/70 hover:text-ink underline"
       >
         RSVP someone else
       </button>
@@ -1755,7 +1755,7 @@ function InlineWaiver({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="text-sm font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors"
+                className="active:translate-y-px motion-reduce:active:translate-y-0 text-sm font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 I've read it → Your info
@@ -1862,7 +1862,7 @@ function InlineWaiver({
                 type="button"
                 disabled={!step2Valid}
                 onClick={() => setStep(3)}
-                className="text-sm font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="active:translate-y-px motion-reduce:active:translate-y-0 text-sm font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 Continue → Sign
@@ -1935,7 +1935,7 @@ function InlineWaiver({
                   !form.agree_fitness ||
                   !form.agree_adult
                 }
-                className="text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="active:translate-y-px motion-reduce:active:translate-y-0 text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 {submitting ? "Signing…" : "Sign the 2026 waiver"}

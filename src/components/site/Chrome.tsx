@@ -89,7 +89,7 @@ export function SiteNav() {
         <div className="flex items-center gap-2">
           <a
             href="/#join"
-            className="bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
@@ -191,7 +191,7 @@ function RecommendationsBar() {
             key={p.label}
             disabled={submitting}
             onClick={() => send(p.category, p.label)}
-            className="inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
           >
             {p.label}
           </button>
@@ -350,7 +350,7 @@ export function SiteFooter() {
         <div className="border-t border-foreground/15 pt-10 pb-2">
           <Link
             to="/resources/recap"
-            className="inline-flex items-center gap-3 px-5 py-3 border border-blue text-foreground text-[12px] tracking-[0.22em] uppercase hover:bg-blue hover:text-ink transition-colors"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex items-center gap-3 px-5 py-3 border border-blue text-foreground text-[12px] tracking-[0.22em] uppercase hover:bg-blue hover:text-ink transition-colors"
             style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-blue" aria-hidden="true" />
