@@ -77,7 +77,7 @@ function OperatorQueue() {
   }
   return <main className={`min-h-screen p-5 md:p-10 ${light ? 'bg-paper text-ink' : 'bg-background text-foreground'}`}>
     <div className="max-w-7xl mx-auto">
-      <header className="flex flex-wrap justify-between gap-4 border-b border-current/20 pb-6"><a href="/" className="font-bold">GRYT / FIELD DESK</a><nav className="flex flex-wrap gap-5 text-sm"><a href="/admin/members">Members</a><a href="/inquire">Inquiry pages</a><button onClick={() => setLight(!light)}>{light ? 'Dark mode' : 'Light mode'}</button></nav></header>
+      <header className="flex flex-wrap justify-between gap-4 border-b border-current/20 pb-6"><a href="/" className="font-bold">GRYT / FIELD DESK</a><nav className="flex flex-wrap gap-5 text-sm"><a href="/admin/members">Members</a><a href="/inquire">Inquiry pages</a></nav></header>
       <p className="eyebrow mt-8">ATTENDEES / VENDORS / BRANDS</p><h1 className="text-xl font-bold mt-2">Operator queue</h1>
       <p className="mt-2 mb-6 opacity-75">Every request gets a next step. Interest is not attendance. Budget is not revenue.</p>
       {access !== 'admin' ? <section className="border border-current/25 p-6"><h2 className="font-bold">{access === 'loading' ? 'Checking access…' : access === 'denied' ? 'Admin access required' : 'Sign in to manage inquiries'}</h2><p className="my-3">Only existing GRYT admin-allowlisted accounts can access contact details and updates.</p>{access === 'out' && <a href="/auth?next=%2Fadmin%2Finquiries" className="underline">Continue to sign in</a>}</section> : <>
