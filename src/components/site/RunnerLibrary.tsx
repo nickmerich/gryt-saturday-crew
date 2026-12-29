@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { LIBRARY, PATHS, TOPICS, byId, inSeason, type LibraryEntry, type Topic } from "@/lib/library";
+import { parseLibraryTopic } from "@/lib/library-topic";
 
 const mono = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" } as const;
 const focusRing =
@@ -116,14 +117,14 @@ export function StartHere() {
 /* ─────────────  Library with filters  ───────────── */
 
 export function Library() {
-  const [topic, setTopic] = useState<Topic | "all">("all");
+  const searchStr = useLocation({ select: (l) => l.searchStr });
+  const [topic, setTopic] = useState<Topic | "all">(() => parseLibraryTopic(searchStr));
   const [q, setQ] = useState("");
 
-  // Allow deep links like /resources?topic=safety#library
+  // Sync deep links like /resources?topic=safety#library on route search changes
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("topic");
-    if (t && TOPICS.some((x) => x.id === t)) setTopic(t as Topic);
-  }, []);
+    setTopic(parseLibraryTopic(searchStr));
+  }, [searchStr]);
 
   function pick(t: Topic | "all") {
     setTopic(t);
