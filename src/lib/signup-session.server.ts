@@ -84,7 +84,8 @@ async function linkedSignature(id: string) {
     .select("season, signed_on")
     .eq("id", id)
     .maybeSingle();
-  return error ? null : data;
+  if (error) throw error;
+  return data;
 }
 
 // A session can outlive a season. Check its exact signature, not the signing
@@ -97,7 +98,11 @@ export async function currentSessionWaiver(
   try {
     const row = await lookup(waiverId);
     return row?.season === ACTIVE_WAIVER.season ? { signedOn: row.signed_on } : null;
-  } catch {
+  } catch (error) {
+    // Log only a database status code, never the query, user data or error text.
+    const code = (error as { code?: unknown } | null)?.code;
+    console.error("signup_session_waiver_lookup_failed",
+      typeof code === "string" && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(code) ? code : "unknown");
     return null;
   }
 }

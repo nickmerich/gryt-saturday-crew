@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, spyOn, test } from "bun:test";
 import { currentSessionWaiver } from "../src/lib/signup-session.server";
 import { ACTIVE_WAIVER } from "../src/lib/waiver-season";
 
@@ -17,9 +17,34 @@ test("no linked id means no signature lookup", async () => {
   expect(calls).toBe(0);
 });
 
-test("a missing or unreadable signature returns no badge without throwing away the session", async () => {
-  expect(await currentSessionWaiver("gone", async () => null)).toBeNull();
-  expect(await currentSessionWaiver("unavailable", async () => { throw new Error("offline"); })).toBeNull();
+test("missing signatures stay quiet; thrown lookup errors log only a safe code and fail closed", async () => {
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  try {
+    expect(await currentSessionWaiver("gone", async () => null)).toBeNull();
+    expect(log).not.toHaveBeenCalled();
+    for (const code of ["PGRST204", "private@example.invalid", undefined]) {
+      const error = Object.assign(new Error("private@example.invalid"), { code });
+      expect(await currentSessionWaiver("private-id", async () => { throw error; })).toBeNull();
+    }
+    expect(log.mock.calls).toEqual([
+      ["signup_session_waiver_lookup_failed", "PGRST204"],
+      ["signup_session_waiver_lookup_failed", "unknown"],
+      ["signup_session_waiver_lookup_failed", "unknown"],
+    ]);
+  } finally {
+    log.mockRestore();
+  }
+});
+
+test("a database lookup error logs once and leaves the session prefill intact", () => {
+  const child = Bun.spawnSync([process.execPath, "tests/fixtures/waiver-returning-rsvp.ts", "lookup-error"]);
+  expect(child.exitCode).toBe(0);
+  expect(child.stderr.toString().trim()).toBe("signup_session_waiver_lookup_failed 42703");
+  expect(JSON.parse(child.stdout.toString()).summary).toMatchObject({
+    waiver: null,
+    name: "Sample Runner",
+    contact: "new@example.invalid",
+  });
 });
 
 test("January RSVP reusing December's session keeps prefill but not the old waiver badge", () => {

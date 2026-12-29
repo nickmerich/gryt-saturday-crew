@@ -48,6 +48,9 @@ mock.module("@/integrations/supabase/client.server", () => ({
         gt(key: string, value: string) { match &&= row[key] > value; return this; },
         async maybeSingle() {
           if (match) reads.push(table);
+          if (table === "waiver_signatures" && process.argv[2] === "lookup-error") {
+            return { data: null, error: { code: "42703", message: "sample@example.invalid" } };
+          }
           return { data: match ? row : null };
         },
       };
