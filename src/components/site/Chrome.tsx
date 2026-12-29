@@ -93,8 +93,8 @@ export function SiteNav() {
               key={l.href}
               href={to(l.href)}
               aria-current={isCurrent(l.href) ? "page" : undefined}
-              className={`eyebrow transition-colors hover:text-foreground hover:underline underline-offset-4 ${
-                isCurrent(l.href) ? "text-foreground" : "text-foreground/80"
+              className={`text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
+                isCurrent(l.href) ? "text-foreground underline decoration-blue decoration-2" : "text-foreground/80"
               }`}
             >
               {l.label}
@@ -193,7 +193,7 @@ export function RecommendationsBar() {
   if (done) {
     return (
       <div role="status" className="border-t border-foreground/15 pt-10 pb-2">
-        <p className="eyebrow text-foreground">THANKS — WE GOT IT.</p>
+        <p className="text-base font-semibold text-foreground">THANKS — WE GOT IT.</p>
         <p className="text-sm text-foreground/70 mt-2">
           Nick and Laura read every suggestion.
         </p>
@@ -203,14 +203,14 @@ export function RecommendationsBar() {
 
   return (
     <div className="border-t border-foreground/15 pt-10 pb-2">
-      <p className="eyebrow text-foreground/70 mb-4">WHAT SHOULD WE DO NEXT?</p>
+      <h2 className="font-condensed text-3xl font-bold uppercase leading-none mb-5">What should we do next?</h2>
       <div className="flex flex-wrap gap-2.5 mb-4">
         {pills.map((p) => (
           <button
             key={p.label}
             disabled={submitting}
             onClick={() => send(p.category, p.label)}
-            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
           >
             {p.label}
           </button>
@@ -228,9 +228,9 @@ export function RecommendationsBar() {
         <div className="flex-1 min-w-[240px]">
           <label
             htmlFor="rec-custom"
-            className="eyebrow text-foreground/70 block mb-1.5"
+            className="block text-sm font-semibold text-foreground mb-1.5"
           >
-            OR WRITE YOUR OWN
+            Or write your own
           </label>
           <input
             id="rec-custom"
@@ -261,7 +261,7 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
   const [here, setHere] = useState("");
   useEffect(() => setHere(window.location.pathname), []);
   const linkCls = "inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline-offset-4 hover:underline";
-  const headCls = "eyebrow mb-2 text-foreground";
+  const headCls = "mb-2 text-sm font-bold text-foreground";
   return (
     <footer className={`border-t-4 border-blue bg-background px-5 pt-14 text-foreground sm:px-12 md:pb-16 md:pt-20 lg:px-24 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
       <div className="mx-auto max-w-[1180px]">
@@ -317,11 +317,11 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
             </p>
           </nav>
         </div>
-        <div className="flex justify-between gap-4 pt-8 flex-wrap eyebrow text-foreground/70">
+        <div className="flex justify-between gap-4 pt-8 flex-wrap text-sm text-foreground/70">
           <span>© 2026 GRYT Run Club. All rights reserved.</span>
           <span>Built by Laura & Nick Merich.</span>
         </div>
-        <div className="pt-3 eyebrow text-foreground/75">
+        <div className="pt-3 text-sm text-foreground/75">
           Designed, written, and shipped by{" "}
           <a
             href="https://nick.pop.site"

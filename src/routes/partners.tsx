@@ -67,7 +67,7 @@ function PartnersPage() {
       <img src={crewImg} alt="GRYT runners on the trail bridge" className="absolute inset-0 h-full w-full object-cover"/>
       <div className="absolute inset-0 bg-background/75"/>
       <div className="relative mx-auto max-w-[1180px] px-6 py-16 sm:px-12 md:py-24">
-        <p className="eyebrow text-foreground">GRYT Run Club</p><h1 className="mt-5 font-condensed text-5xl sm:text-7xl uppercase leading-none">Our partners</h1>
+        <h1 className="font-condensed text-5xl sm:text-7xl uppercase leading-none">Our partners</h1>
         <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-foreground/85">GRYT runs with brands, local businesses, and places that show up for the crew. Here's who's helping us do hard things together.</p>
       </div>
     </header>
@@ -78,7 +78,7 @@ function PartnersPage() {
       })}
       <section className="py-8 border-b border-foreground/15"><p className="font-condensed text-xl sm:text-2xl leading-relaxed">50+ events in two years. 104 members. 248 signups for our first artist-led 5K.</p><a href="https://grytrun.com" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex gap-2 items-center text-sm text-foreground underline underline-offset-4">See the Run Takoma recap<ArrowUpRight size={16} aria-hidden/></a></section>
       <section id="become-a-partner" className="py-12 md:py-16 grid md:grid-cols-[0.8fr_1.2fr] gap-10 md:gap-16">
-        <div><p className="eyebrow text-foreground">Partner with GRYT</p><h2 className="mt-4 font-condensed text-4xl uppercase leading-tight">Want to partner with GRYT?</h2><p className="mt-5 text-foreground/70 leading-relaxed">We work with brands and local businesses that want to meet real people in person. Hydration, fuel, gear, coffee, venues, and presenting partners for creator-led events from 50 to 1,000 people.</p></div>
+        <div><h2 className="font-condensed text-4xl uppercase leading-tight">Want to partner with GRYT?</h2><p className="mt-5 text-foreground/70 leading-relaxed">We work with brands and local businesses that want to meet real people in person. Hydration, fuel, gear, coffee, venues, and presenting partners for creator-led events from 50 to 1,000 people.</p></div>
         <div><PartnerForm/><p className="mt-6 text-sm text-foreground/75">Or email <a href="mailto:nick@grytrunclub.com" className="text-foreground underline underline-offset-4">nick@grytrunclub.com</a>.</p></div>
       </section>
       {data.some(p => p.is_affiliate) && <p className="pb-8 text-xs text-foreground/75">Some links on this page are affiliate links. GRYT may earn a commission at no cost to you.</p>}

@@ -709,7 +709,6 @@ function RSVP() {
       />
       <div className="relative mx-auto grid max-w-[1080px] items-start gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
         <div className="min-w-0">
-          <div className="eyebrow text-blue mb-4">Save your spot</div>
           {skippedThisWeek() ? (
             <div className="mb-5 border border-brand/60 bg-brand/10 px-4 py-3 text-[15px] leading-[1.5] text-paper">
               <span className="eyebrow text-blue block mb-1">Run cancelled</span>
@@ -738,7 +737,7 @@ function RSVP() {
               <div className="display-condensed text-ink text-[32px] mb-5">
                 I'm in this week
               </div>
-              <label className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-2">
+              <label className="block text-sm font-semibold text-ink mb-2">
                 This week's run
               </label>
               <div className="flex flex-col gap-2 mb-4">
@@ -765,7 +764,7 @@ function RSVP() {
                 },
               ].map((f) => (
                 <div key={f.label}>
-                  <label htmlFor={`rsvp-${f.type}`} className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+                  <label htmlFor={`rsvp-${f.type}`} className="block text-sm font-semibold text-ink mb-1.5">
                     {f.label}
                   </label>
                   <input
@@ -782,7 +781,7 @@ function RSVP() {
                   />
                 </div>
               ))}
-              <div id="rsvp-pace-label" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <div id="rsvp-pace-label" className="block text-sm font-semibold text-ink mb-1.5">
                 Your pace
               </div>
               <div role="group" aria-labelledby="rsvp-pace-label" aria-description="Required" aria-describedby={error ? "rsvp-error" : undefined} className="grid grid-cols-2 gap-2 mb-4">
@@ -802,7 +801,7 @@ function RSVP() {
                   </button>
                 ))}
               </div>
-              <label id="rsvp-party-label" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <label id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
                 How many coming?
               </label>
               <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 mb-4">
@@ -842,9 +841,9 @@ function RSVP() {
                   First time running with us
                 </span>
               </button>
-              <label htmlFor="rsvp-song" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <label htmlFor="rsvp-song" className="block text-sm font-semibold text-ink mb-1.5">
                 One song that gets you out the door?{" "}
-                <span className="normal-case tracking-normal font-semibold text-ink/70">Optional</span>
+                <span className="font-normal text-ink/70">Optional</span>
               </label>
               <input
                 id="rsvp-song"
@@ -883,7 +882,7 @@ function RSVP() {
               ) : (
                 <div className="mb-1" />
               )}
-              <label htmlFor="rsvp-source" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <label htmlFor="rsvp-source" className="block text-sm font-semibold text-ink mb-1.5">
                 How'd you find us?
               </label>
               <select
