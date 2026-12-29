@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * End-to-end coverage for the 2026 waiver flow.
+ * End-to-end coverage for the 2027 waiver flow.
  *
  * Verifies that an adult signer can complete the form and that the
  * "Waiver completed" badge renders with the correct signed date and
- * 2026 coverage confirmation after submission.
+ * 2027 coverage confirmation after submission.
  */
 test.describe("Waiver flow", () => {
   test("adult can sign and sees Waiver completed badge with signed date", async ({
@@ -41,7 +41,7 @@ test.describe("Waiver flow", () => {
 
     // Success state should appear with the dated coverage confirmation.
     await expect(
-      page.getByText(/Waiver signed.*covered through Dec 31, 2026/i),
+      page.getByText(/Waiver signed.*covered through Dec 31, 2027/i),
     ).toBeVisible({ timeout: 15_000 });
 
     // Signed date should be today (server returns ISO date in UTC).
