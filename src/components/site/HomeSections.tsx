@@ -25,7 +25,7 @@ export function useScrollReveal() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px 40px 0px" },
     );
     for (const el of els) {
       if (el.getBoundingClientRect().top < window.innerHeight) continue;
@@ -135,7 +135,7 @@ export function StickyRsvpBar() {
   return (
     <div
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-paper/20 bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`on-dark fixed inset-x-0 bottom-0 z-40 border-t border-paper/20 bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
     >
       <a
         href="#join"

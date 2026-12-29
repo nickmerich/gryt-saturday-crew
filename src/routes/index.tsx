@@ -798,20 +798,20 @@ function RSVP() {
           </Link>
         </div>
 
-        <div className="min-w-0 scroll-mt-24 bg-paper text-ink p-5 sm:p-7 md:p-9 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
+        <div className="on-light min-w-0 scroll-mt-24 bg-paper text-ink p-5 sm:p-7 md:p-9 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start">
           {!submitted ? (
             <div>
               <div className="display-condensed text-ink text-[32px] mb-5">
                 I'm in this week
               </div>
-              <label className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-2">
+              <label className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-2">
                 This week's run
               </label>
               <div className="flex flex-col gap-2 mb-4">
                 <div className="flex items-center gap-3 border-[1.5px] border-ink bg-white px-3.5 py-3">
-                  <span className="w-5 h-5 flex items-center justify-center bg-ink text-paper text-[11px]">✓</span>
+                  <span aria-hidden="true" className="w-5 h-5 flex items-center justify-center bg-ink text-paper text-[11px]">✓</span>
                   <span className="text-sm font-semibold text-ink">Saturday · GRYT Run</span>
-                  <span className="text-xs text-ink/55 ml-auto">7:00 AM</span>
+                  <span className="text-xs text-ink/70 ml-auto">7:00 AM</span>
                 </div>
               </div>
               {[
@@ -831,25 +831,27 @@ function RSVP() {
                 },
               ].map((f) => (
                 <div key={f.label}>
-                  <label htmlFor={`rsvp-${f.type}`} className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+                  <label htmlFor={`rsvp-${f.type}`} className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                     {f.label}
                   </label>
                   <input
                     id={`rsvp-${f.type}`}
+                    aria-required="true"
+                    aria-describedby={error ? "rsvp-error" : undefined}
                     type={f.type}
                     inputMode={f.type === "email" ? "email" : "text"}
                     autoComplete={f.type === "email" ? "email" : "given-name"}
                     value={f.value}
                     onChange={(e) => f.set(e.target.value)}
                     placeholder={f.placeholder}
-                    className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-4 outline-none focus:border-ink"
+                    className="w-full text-base text-ink bg-white border-[1.5px] border-n-500 min-h-12 px-3.5 py-3 mb-4 placeholder:text-n-500 focus:border-ink"
                   />
                 </div>
               ))}
-              <div id="rsvp-pace-label" className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <div id="rsvp-pace-label" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                 Your pace
               </div>
-              <div role="group" aria-labelledby="rsvp-pace-label" className="grid grid-cols-2 gap-2 mb-4">
+              <div role="group" aria-labelledby="rsvp-pace-label" aria-description="Required" aria-describedby={error ? "rsvp-error" : undefined} className="grid grid-cols-2 gap-2 mb-4">
                 {RSVP_PACES.map((p) => (
                   <button
                     key={p.value}
@@ -859,17 +861,17 @@ function RSVP() {
                     className={`min-h-12 border-[1.5px] px-2 py-3 text-sm font-bold transition-colors ${
                       pace === p.value
                         ? "border-ink bg-blue text-ink"
-                        : "border-[#cfcabe] bg-white text-ink hover:border-ink"
+                        : "border-n-500 bg-white text-ink hover:border-ink"
                     }`}
                   >
                     {p.label}
                   </button>
                 ))}
               </div>
-              <label className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55 mb-1.5">
+              <label id="rsvp-party-label" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                 How many coming?
               </label>
-              <div className="flex gap-2 mb-4">
+              <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 mb-4">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
@@ -879,7 +881,7 @@ function RSVP() {
                     className={`flex-1 min-h-12 border-[1.5px] py-3 text-base font-bold transition-colors ${
                       partySize === n
                         ? "border-ink bg-blue text-ink"
-                        : "border-[#cfcabe] bg-white text-ink hover:border-ink"
+                        : "border-n-500 bg-white text-ink hover:border-ink"
                     }`}
                   >
                     {n === 5 ? "5+" : n}
@@ -891,10 +893,11 @@ function RSVP() {
                 onClick={() => setFirstTimer((v) => !v)}
                 aria-pressed={firstTimer}
                 className={`w-full min-h-12 flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
-                  firstTimer ? "border-ink bg-white" : "border-[#cfcabe] bg-white hover:border-ink"
+                  firstTimer ? "border-ink bg-white" : "border-n-500 bg-white hover:border-ink"
                 }`}
               >
                 <span
+                  aria-hidden="true"
                   className={`w-4 h-4 shrink-0 flex items-center justify-center text-[10px] border-[1.5px] border-ink ${
                     firstTimer ? "bg-ink text-white" : "bg-white text-transparent"
                   }`}
@@ -905,7 +908,7 @@ function RSVP() {
                   First time running with us
                 </span>
               </button>
-              <label htmlFor="rsvp-song" className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <label htmlFor="rsvp-song" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                 One song that gets you out the door?{" "}
                 <span className="normal-case tracking-normal font-semibold text-ink/70">Optional</span>
               </label>
@@ -917,7 +920,7 @@ function RSVP() {
                 autoComplete="off"
                 placeholder="Song and artist, like Dreams - Fleetwood Mac"
                 aria-describedby="rsvp-song-help"
-                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-1.5 outline-none focus:border-ink"
+                className="w-full text-base text-ink bg-white border-[1.5px] border-n-500 min-h-12 px-3.5 py-3 mb-1.5 placeholder:text-n-500 focus:border-ink"
               />
               <p id="rsvp-song-help" className="text-xs leading-[1.5] text-ink/60 mb-3">
                 It goes on this week's GRYT Run #{canonicalOccurrence().runNumber} playlist.
@@ -928,10 +931,11 @@ function RSVP() {
                   onClick={() => setSongCreditOk((v) => !v)}
                   aria-pressed={songCreditOk}
                   className={`w-full min-h-12 flex items-center gap-3 border-[1.5px] px-3.5 py-3 mb-4 text-left transition-colors ${
-                    songCreditOk ? "border-ink bg-white" : "border-[#cfcabe] bg-white hover:border-ink"
+                    songCreditOk ? "border-ink bg-white" : "border-n-500 bg-white hover:border-ink"
                   }`}
                 >
                   <span
+                    aria-hidden="true"
                     className={`w-4 h-4 shrink-0 flex items-center justify-center text-[10px] border-[1.5px] border-ink ${
                       songCreditOk ? "bg-ink text-white" : "bg-white text-transparent"
                     }`}
@@ -945,14 +949,14 @@ function RSVP() {
               ) : (
                 <div className="mb-1" />
               )}
-              <label htmlFor="rsvp-source" className="block text-[11px] font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
+              <label htmlFor="rsvp-source" className="block text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-1.5">
                 How'd you find us?
               </label>
               <select
                 id="rsvp-source"
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                className="w-full text-base text-ink bg-white border-[1.5px] border-[#cfcabe] min-h-12 px-3.5 py-3 mb-4 outline-none focus:border-ink"
+                className="w-full text-base text-ink bg-white border-[1.5px] border-n-500 min-h-12 px-3.5 py-3 mb-4 placeholder:text-n-500 focus:border-ink"
               >
                 <option value="">Pick one</option>
                 <option value="Friend">A friend</option>
@@ -967,17 +971,18 @@ function RSVP() {
                 <option value="Other">Other</option>
               </select>
               {error && (
-                <div className="text-[13px] text-[#b23a2e] mb-3.5">{error}</div>
+                <div id="rsvp-error" role="alert" className="text-[13px] text-[#b23a2e] mb-3.5">{error}</div>
               )}
               <button
                 onClick={submit}
                 disabled={submitting}
+                aria-describedby={error ? "rsvp-error" : undefined}
                 className="w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 {submitting ? "Sending…" : "I'm in."}
               </button>
-              <p className="mt-3.5 text-xs leading-[1.5] text-ink/55 text-center">
+              <p className="mt-3.5 text-xs leading-[1.5] text-ink/70 text-center">
                 Free, always. One reminder Friday, one Saturday. Unsubscribe anytime.
               </p>
               <p className="mt-2 text-xs leading-[1.5] text-ink/70 text-center">
@@ -1141,34 +1146,34 @@ function RSVPConfirmation({
   ];
 
   return (
-    <div role="status" aria-live="polite">
+    <div className="rsvp-confirm-in" role="status" aria-live="polite">
       <div className="flex items-center gap-2.5 mb-3.5">
-        <span className="w-[34px] h-[34px] bg-blue flex items-center justify-center display-condensed text-ink text-xl">
+        <span aria-hidden="true" className="rsvp-check-pop shrink-0 w-[34px] h-[34px] bg-blue flex items-center justify-center display-condensed text-ink text-xl">
           ✓
         </span>
-        <span className="display-condensed text-ink text-[24px]">
+        <span className="min-w-0 [overflow-wrap:anywhere] display-condensed text-ink text-[24px]">
           You're in, {firstName}.
         </span>
       </div>
 
       <div className="border-[1.5px] border-ink mb-5">
-        <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-foreground bg-background px-3.5 py-2">
+        <div className="text-xs font-bold tracking-[0.14em] uppercase text-foreground bg-background px-3.5 py-2">
           Your confirmation
         </div>
         <dl className="divide-y divide-[#d8d4cb]">
           {rows.map(([label, value]) => (
             <div key={label} className="flex gap-3 px-3.5 py-2.5">
-              <dt className="w-[76px] shrink-0 text-[10px] font-bold tracking-[0.14em] uppercase text-ink/55 pt-[3px]">
+              <dt className="w-[84px] shrink-0 text-xs font-bold tracking-[0.14em] uppercase text-ink/70 pt-[3px]">
                 {label}
               </dt>
-              <dd className="text-[13px] leading-[1.5] text-ink/85">{value}</dd>
+              <dd className="min-w-0 [overflow-wrap:anywhere] text-[13px] leading-[1.5] text-ink/85">{value}</dd>
             </div>
           ))}
         </dl>
       </div>
 
       <div className="border-y border-[#d8d4cb] py-4 mb-5 flex flex-col gap-3">
-        <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-ink/55">
+        <div className="text-xs font-bold tracking-[0.14em] uppercase text-ink/70">
           Add to your calendar
         </div>
         <div className="flex flex-col gap-2">
@@ -1178,7 +1183,7 @@ function RSVPConfirmation({
               href={DAY_CAL[d]}
               target="_blank"
               rel="noopener"
-              className="flex items-center justify-between gap-3 min-h-12 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-background hover:text-foreground transition-colors"
+              className="flex items-center justify-between gap-3 min-h-12 border-[1.5px] border-ink px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper transition-colors"
             >
               <span>Add {DAY_LABEL[d]}</span>
               <span className="text-xs tracking-[0.1em] uppercase opacity-70">7:00 AM</span>
@@ -1196,7 +1201,7 @@ function RSVPConfirmation({
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           <Link
             to="/saturday"
-            className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink hover:text-ink/70 underline underline-offset-4"
+            className="text-xs font-bold uppercase tracking-[0.14em] text-ink hover:decoration-ink underline underline-offset-4"
           >
             Saturday details, weather &amp; coffee →
           </Link>
@@ -1206,13 +1211,13 @@ function RSVPConfirmation({
               href={STRAVA_EVENT_URL[d]}
               target="_blank"
               rel="noopener"
-              className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/70 hover:text-ink underline underline-offset-4"
+              className="text-xs font-bold uppercase tracking-[0.14em] text-ink/70 hover:text-ink underline underline-offset-4"
             >
               Open Saturday on Strava →
             </a>
           ))}
         </div>
-        <div className="text-xs text-ink/55">
+        <div className="text-xs text-ink/70">
           Recurring weekly event. Shows up every Saturday.
         </div>
       </div>
@@ -1231,17 +1236,17 @@ function RSVPConfirmation({
         href={STRAVA_CLUB}
         target="_blank"
         rel="noopener"
-        className="text-[13px] font-bold tracking-[0.1em] uppercase py-4 bg-transparent text-ink border-[1.5px] border-ink text-center hover:bg-background hover:text-foreground transition-colors block mt-4"
+        className="text-[13px] font-bold tracking-[0.1em] uppercase py-4 bg-transparent text-ink border-[1.5px] border-ink text-center hover:bg-ink hover:text-paper transition-colors block mt-4"
       >
         Join the Strava club
       </a>
       <button
         onClick={onReset}
-        className="mt-4 min-h-12 w-full bg-transparent text-sm font-semibold text-ink/70 underline"
+        className="mt-4 min-h-12 w-full bg-transparent text-sm font-semibold text-ink/70 hover:text-ink underline"
       >
         RSVP someone else
       </button>
-      <p className="mt-3 text-[11px] leading-[1.5] text-ink/45 text-center">
+      <p className="mt-3 text-xs leading-[1.5] text-ink/70 text-center">
         Your details stay on this device and in our private roster. Nothing personal is ever put in the web address.
       </p>
     </div>
