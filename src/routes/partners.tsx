@@ -63,12 +63,13 @@ function PartnerForm() {
 function PartnersPage() {
   const { data } = useSuspenseQuery(partnersQuery)
   return <main className="bg-background text-foreground"><SiteNav/>
-    <header className="relative overflow-hidden border-b border-foreground/15">
-      <img src={crewImg} alt="GRYT runners on the trail bridge" className="absolute inset-0 h-full w-full object-cover"/>
-      <div className="absolute inset-0 bg-background/75"/>
-      <div className="relative wrap py-16 md:py-24">
-        <h1 className="font-condensed text-5xl sm:text-7xl uppercase leading-none">Our partners</h1>
-        <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-foreground/85">GRYT runs with brands, local businesses, and places that show up for the crew. Here's who's helping us do hard things together.</p>
+    <header className="border-b border-foreground/15">
+      <div className="wrap grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:py-20">
+        <div className="min-w-0">
+          <h1 className="font-condensed text-5xl sm:text-7xl uppercase leading-none">Our partners</h1>
+          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-foreground/85">GRYT runs with brands, local businesses, and places that show up for the crew. Here's who's helping us do hard things together.</p>
+        </div>
+        <img src={crewImg} alt="GRYT runners on the trail bridge" className="aspect-[4/3] w-full object-cover"/>
       </div>
     </header>
     <div className="wrap">
