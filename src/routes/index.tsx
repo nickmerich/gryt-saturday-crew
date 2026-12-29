@@ -346,14 +346,15 @@ function Nav() {
     ["/shop", "Shop"],
   ];
   return (
-    <nav className="sticky top-0 z-50 bg-background border-b border-foreground/15">
+    <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
+      <a className="skip-link" href="#gryt-content">Skip to content</a>
       <div className="flex items-center justify-between px-5 sm:px-8 md:px-12 h-[68px]">
         <a href="#top" aria-label="GRYT Run Club home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
         <div className="hidden lg:flex items-center gap-7">
           {links.map(([href, label]) => (
-            <a key={href} href={href} className="eyebrow text-foreground/80 hover:text-foreground/70 transition-colors">
+            <a key={href} href={href} className="eyebrow text-foreground/80 hover:text-foreground hover:underline underline-offset-4 transition-colors">
               {label}
             </a>
           ))}
@@ -372,7 +373,7 @@ function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex flex-col justify-center items-center w-11 h-11 border border-foreground/25 text-foreground hover:border-blue hover:text-foreground/70 transition-colors"
+            className="lg:hidden inline-flex flex-col justify-center items-center w-11 h-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
           >
             <span className={`block h-[2px] w-5 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
             <span className={`block h-[2px] w-5 bg-current mt-1 transition-opacity ${open ? "opacity-0" : ""}`} />
@@ -388,7 +389,7 @@ function Nav() {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className="eyebrow text-foreground/85 hover:text-foreground/70 transition-colors py-3 border-b border-foreground/10 last:border-b-0"
+                className="eyebrow min-h-11 text-foreground/85 hover:text-foreground hover:underline underline-offset-4 transition-colors py-3 border-b border-foreground/10 last:border-b-0"
               >
                 {label}
               </a>
@@ -3852,6 +3853,7 @@ function Landing() {
   return (
     <main className="bg-background text-foreground">
       <Nav />
+      <div id="gryt-content" tabIndex={-1} className="scroll-mt-[69px]" />
       <Hero />
       <Reveal><RunnerHighlights /></Reveal>
       <Reveal><FirstSaturday /></Reveal>
