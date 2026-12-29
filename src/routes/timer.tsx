@@ -207,11 +207,9 @@ function TimerPage() {
             Event Clock
           </div>
           <div
-            className="font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight"
-            style={{
-              color: startAt === null ? "#a8a39d" : "#89cff0",
-              textShadow: startAt !== null ? "0 0 30px rgba(137,207,240,0.25)" : "none",
-            }}
+            className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
+              startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
+            }`}
           >
             {formatDuration(elapsedMs)}
           </div>
