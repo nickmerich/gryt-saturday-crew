@@ -218,7 +218,7 @@ function RunsPage() {
           Every mile, broken down.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/70">
-          Connect Strava to see your recent runs with pace, elevation gain, and mile-by-mile splits —
+          Connect Strava to see your recent runs with pace, elevation gain, and mile-by-mile splits,
           then turn any of them into a shareable recap graphic.
         </p>
 

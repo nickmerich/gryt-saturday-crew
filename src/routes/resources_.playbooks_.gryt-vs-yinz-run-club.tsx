@@ -47,11 +47,11 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Do I need to be fast to join GRYT?",
-    a: "No. Walkers, joggers, and runners all show up. No pace requirement, and no one gets dropped. If it's your first time, arrive ten minutes early — a founder or regular will introduce you before the run starts.",
+    a: "No. Walkers, joggers, and runners all show up. No pace requirement, and no one gets dropped. If it's your first time, arrive ten minutes early. A founder or regular will introduce you before the run starts.",
   },
   {
     q: "How big is GRYT compared to Yinz?",
-    a: "Yinz has over 2,500 members and is Pittsburgh's largest free run club. GRYT is smaller and newer — 33 Strava members, 7 to 15 people on a typical Saturday. The smaller size means you'll know people quickly.",
+    a: "Yinz has over 2,500 members and is Pittsburgh's largest free run club. GRYT is smaller and newer: 33 Strava members, 7 to 15 people on a typical Saturday. The smaller size means you'll know people quickly.",
   },
   {
     q: "What happens after the run at GRYT?",
@@ -195,7 +195,7 @@ function ArticlePage() {
             <h2 id="what-gryt-is" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">What GRYT Run Club Is</h2>
             <p>GRYT Run Club meets every Saturday at 7 AM on the Montour / Peters Trail in McMurray, PA. Four miles out and back on a flat, beginner-friendly trail. Walkers, joggers, and runners all show up. No one gets dropped. After the run, people hang out in the parking lot with coffee.</p>
             <p>Always free. No membership, no fees, no upsell.</p>
-            <p>Laura and Nick Merich founded GRYT and have 27 marathon finishes between them. On a typical Saturday, 7 to 15 people show up. The Strava club has 33 members. It's a smaller group — and that's part of what makes it work.</p>
+            <p>Laura and Nick Merich founded GRYT and have 27 marathon finishes between them. On a typical Saturday, 7 to 15 people show up. The Strava club has 33 members. It's a smaller group, and that's part of what makes it work.</p>
             <p>The 7 AM start is intentional. You're done by 8:15. The rest of Saturday is still yours.</p>
 
             <h2 id="real-differences" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">The Real Differences</h2>
@@ -206,7 +206,7 @@ function ArticlePage() {
 
             <h3 id="day-and-time" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Day and Time</h3>
             <p>Yinz runs Wednesday evenings at 6:30 PM and trail runs every other Saturday morning. GRYT runs every Saturday at 7 AM, every week.</p>
-            <p>Wednesday evenings work well if you don't have kids or your schedule is flexible. For parents, 6:30 PM is often the hardest hour of the day — dinner, homework, bedtime. Getting out the door consistently at that time is hard to sustain.</p>
+            <p>Wednesday evenings work well if you don't have kids or your schedule is flexible. For parents, 6:30 PM is often the hardest hour of the day: dinner, homework, bedtime. Getting out the door consistently at that time is hard to sustain.</p>
             <p>Saturday at 7 AM is different. The kids aren't up yet. The day hasn't started. You can run four miles, drink coffee in a parking lot with people you actually like, and still be home before 9.</p>
 
             <h3 id="group-size" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Group Size and Feel</h3>
@@ -221,7 +221,7 @@ function ArticlePage() {
             <p>You live in or near Pittsburgh proper. Wednesday evenings work for you. You want a massive community, rotating locations, and a lot of energy. You're comfortable in a big group and don't need the same faces every week. Yinz is a great club and a strong fit for that profile.</p>
 
             <h2 id="who-gryt" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Who Should Run with GRYT</h2>
-            <p>You live in the South Hills — McMurray, Peters Township, Upper St. Clair, Bethel Park. Saturday mornings work better than Wednesday evenings. You have kids, or a job that makes weeknight runs hard to stick with. You used to be an athlete and you miss having a group, but you're not chasing a PR right now. You want to know the people you run with.</p>
+            <p>You live in the South Hills (McMurray, Peters Township, Upper St. Clair, Bethel Park). Saturday mornings work better than Wednesday evenings. You have kids, or a job that makes weeknight runs hard to stick with. You used to be an athlete and you miss having a group, but you're not chasing a PR right now. You want to know the people you run with.</p>
             <p>You want coffee after, not a bar.</p>
             <p>If that sounds like you, GRYT is closer, more convenient, and built specifically for that version of you.</p>
 

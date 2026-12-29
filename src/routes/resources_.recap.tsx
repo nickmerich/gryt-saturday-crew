@@ -137,7 +137,7 @@ function RecapGeneratorPage() {
   async function challengeFriend() {
     const url = shareUrl ?? (await generateShareLink());
     if (!url) return;
-    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn — post yours. ${url}`;
+    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn, post yours. ${url}`;
     if (navigator.share) {
       try {
         await navigator.share({ text });
@@ -362,7 +362,7 @@ function RecapGeneratorPage() {
       setPhotoUrl(null);
       setShowCrop(false);
       toast.error("That image format isn't supported here.", {
-        description: "HEIC photos from iPhone often fail — save it as JPEG and try again.",
+        description: "HEIC photos from iPhone often fail. Save it as JPEG and try again.",
       });
     };
     img.src = photoUrl;
