@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { paceLabel } from '@/lib/rsvp-pace'
 import { isAdminEmail } from '@/lib/admin/allowlist'
-import type { RosterEntry } from './types'
+import { ACTIVE_WAIVER_SEASON, seasonOfSignature } from '@/lib/waiver-season'
+import type { RosterEntry, RosterWaiver } from './types'
 
 function json(data: unknown, status = 200) {
   return Response.json(data, {
@@ -54,27 +55,68 @@ export async function adminRoster(request: Request) {
   const actor = await admin(request, db)
   if (!actor) return json({ error: 'Sign in with an existing GRYT admin account.' }, 403)
 
-  const [rsvpResult, waiverResult] = await Promise.all([
+  const [rsvpResult, [currentResult, pastResult]] = await Promise.all([
     db.from('rsvps').select('id,name,contact,event_label,pace,created_at').order('created_at', { ascending: false }).limit(2000),
-    db.from('waiver_signatures').select('full_name,email,signed_on,season,waiver_version').order('signed_on', { ascending: false }).limit(2000),
+    loadRosterWaivers(db),
   ])
 
-  if (rsvpResult.error || waiverResult.error) {
+  if (rsvpResult.error || currentResult.error || pastResult.error) {
     return json({ error: 'The roster could not be loaded right now. Please try again.' }, 503)
   }
 
-  const waiversByEmail = new Map<string, { signedOn: string; season: number; version: string }>()
-  const waiversByName = new Map<string, { signedOn: string; season: number; version: string }>()
-  for (const row of waiverResult.data ?? []) {
-    const record = { signedOn: row.signed_on as string, season: row.season as number, version: row.waiver_version as string }
+  const roster = buildRoster((rsvpResult.data ?? []) as Row[], [...(currentResult.data ?? []), ...(pastResult.data ?? [])] as Row[])
+  return json({
+    season: ACTIVE_WAIVER_SEASON,
+    roster,
+    totals: {
+      people: roster.length,
+      rsvps: rsvpResult.data?.length ?? 0,
+      withWaiver: roster.filter((entry) => entry.waiver).length,
+    },
+  })
+}
+
+type Row = Record<string, unknown>
+
+/**
+ * Active-season and earlier signatures as two season-filtered queries, so the
+ * 2,000-row limit never lets older seasons push current signatures out.
+ */
+export function loadRosterWaivers(db: SupabaseClient) {
+  const columns = 'full_name,email,signed_on,season,waiver_version'
+  return Promise.all([
+    db.from('waiver_signatures').select(columns).eq('season', ACTIVE_WAIVER_SEASON).order('signed_on', { ascending: false }).limit(2000),
+    db.from('waiver_signatures').select(columns).lt('season', ACTIVE_WAIVER_SEASON).order('signed_on', { ascending: false }).limit(2000),
+  ])
+}
+
+/** Same matching rules as before (email, else name), within one set of rows. */
+function waiverLookup(rows: Row[]) {
+  const byEmail = new Map<string, RosterWaiver>()
+  const byName = new Map<string, RosterWaiver>()
+  for (const row of rows) {
+    const record = { signedOn: row.signed_on as string, season: seasonOfSignature(row), version: row.waiver_version as string }
     const email = normalizeEmail((row.email as string) ?? '')
     const name = normalizeName((row.full_name as string) ?? '')
-    if (email && !waiversByEmail.has(email)) waiversByEmail.set(email, record)
-    if (name && !waiversByName.has(name)) waiversByName.set(name, record)
+    if (email && !byEmail.has(email)) byEmail.set(email, record)
+    if (name && !byName.has(name)) byName.set(name, record)
   }
+  return (kind: RosterEntry['contactKind'], name: string, contact: string): RosterWaiver | null =>
+    (kind === 'email' ? byEmail.get(normalizeEmail(contact)) : undefined) ?? byName.get(normalizeName(name)) ?? null
+}
+
+/**
+ * Group RSVPs (newest first) into runners. `waiver` is the active season only;
+ * `pastWaiver` keeps the newest earlier-season signature visible, so a 2026
+ * signer reads as "no 2027 waiver" with their 2026 date still shown.
+ */
+export function buildRoster(rsvps: Row[], waivers: Row[], season = ACTIVE_WAIVER_SEASON): RosterEntry[] {
+  // The season is checked before matching, so identity rules never mix seasons.
+  const current = waiverLookup(waivers.filter((row) => seasonOfSignature(row) === season))
+  const past = waiverLookup(waivers.filter((row) => seasonOfSignature(row) < season))
 
   const entries = new Map<string, RosterEntry>()
-  for (const row of rsvpResult.data ?? []) {
+  for (const row of rsvps) {
     const name = ((row.name as string) ?? '').trim()
     const contact = ((row.contact as string) ?? '').trim()
     const createdAt = row.created_at as string
@@ -93,11 +135,6 @@ export async function adminRoster(request: Request) {
     }
 
     const kind = contactKind(contact)
-    const waiver =
-      (kind === 'email' ? waiversByEmail.get(normalizeEmail(contact)) : undefined) ??
-      waiversByName.get(normalizeName(name)) ??
-      null
-
     entries.set(key, {
       key,
       name: name || '(no name given)',
@@ -108,17 +145,10 @@ export async function adminRoster(request: Request) {
       rsvpCount: 1,
       pace: paceLabel(row.pace),
       eventLabels: (row.event_label as string) ? [row.event_label as string] : [],
-      waiver,
+      waiver: current(kind, name, contact),
+      pastWaiver: past(kind, name, contact),
     })
   }
 
-  const roster = Array.from(entries.values()).sort((a, b) => b.lastRsvp.localeCompare(a.lastRsvp))
-  return json({
-    roster,
-    totals: {
-      people: roster.length,
-      rsvps: rsvpResult.data?.length ?? 0,
-      withWaiver: roster.filter((entry) => entry.waiver).length,
-    },
-  })
+  return Array.from(entries.values()).sort((a, b) => b.lastRsvp.localeCompare(a.lastRsvp))
 }

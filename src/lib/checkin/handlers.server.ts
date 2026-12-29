@@ -3,6 +3,7 @@ import { isAdminEmail } from "@/lib/admin/allowlist";
 import { getOccurrence, nyDateKey, occurrenceFor, type RunOccurrence } from "@/lib/run-schedule";
 import { finishedRunDates, summarizeStreaks } from "@/lib/streaks";
 import { contactKind, identityKey, normalizeEmail, normalizeName } from "./identity";
+import { seasonForRunDate, signatureCountsForSeason } from "@/lib/waiver-season";
 import {
   checkAdminReadDate,
   checkAdminWriteDate,
@@ -116,6 +117,28 @@ async function audit(db: Db, entry: Row) {
  * Owner: list
  * ------------------------------------------------------------------------ */
 
+export type WaiverRow = {
+  full_name: unknown;
+  email: unknown;
+  signed_on: unknown;
+  season?: number | null;
+  waiver_version?: string | null;
+};
+
+/**
+ * Signatures for one waiver season, newest first. The season is filtered in
+ * the query, so the 2,000-row limit only ever counts that season's rows and
+ * older seasons can never push current signatures out of the list.
+ */
+export function loadSeasonWaivers(db: Db, season: number) {
+  return db
+    .from("waiver_signatures")
+    .select("full_name,email,signed_on,season,waiver_version")
+    .eq("season", season)
+    .order("signed_on", { ascending: false })
+    .limit(2000);
+}
+
 /**
  * Who has a signed waiver. Rows are newest first.
  *
@@ -126,12 +149,13 @@ async function audit(db: Db, entry: Row) {
  *   which is safer than a false "signed".
  * - Phone or no contact: the same name counts, as before.
  */
-export function waiverMatcher(
-  rows: Array<{ full_name: unknown; email: unknown; signed_on: unknown }>,
-) {
+export function waiverMatcher(rows: WaiverRow[], season?: number) {
   const byEmailName = new Map<string, string>();
   const byName = new Map<string, string>();
   for (const row of rows) {
+    // Only signatures for this run's season count, checked before matching so
+    // an older signature can never stand in for a missing current one.
+    if (season !== undefined && !signatureCountsForSeason(row, season)) continue;
     const email = normalizeEmail(typeof row.email === "string" ? row.email : "");
     const name = normalizeName(typeof row.full_name === "string" ? row.full_name : "");
     const signedOn = String(row.signed_on ?? "");
@@ -161,15 +185,17 @@ export function waiverMatcher(
 export function mergePeople(args: {
   occurrence: RunOccurrence;
   rsvps: Row[];
-  waivers: Array<{ full_name: unknown; email: unknown; signed_on: unknown }>;
+  waivers: WaiverRow[];
   checkins: Row[];
 }): Map<string, CheckinPerson> {
   const { occurrence } = args;
+  // A run counts signatures from its own season (the year of its date), so
+  // reopening a December 2026 run still honors 2026 signatures.
   const label = `Run #${occurrence.runNumber}`;
   // RSVPs are matched by event label when present, otherwise by the nine days
   // leading into the run — that covers the whole sign-up window for this week.
   const windowStart = new Date(new Date(occurrence.startUtc).getTime() - 9 * 864e5).toISOString();
-  const waiverFor = waiverMatcher(args.waivers);
+  const waiverFor = waiverMatcher(args.waivers, seasonForRunDate(occurrence.localDate));
   const people = new Map<string, CheckinPerson>();
 
   for (const row of args.rsvps) {
@@ -277,11 +303,7 @@ export async function checkinList(request: Request) {
       .select("id,name,contact,event_label,party_size,first_timer,created_at")
       .order("created_at", { ascending: false })
       .limit(1000),
-    db
-      .from("waiver_signatures")
-      .select("full_name,email,signed_on")
-      .order("signed_on", { ascending: false })
-      .limit(2000),
+    loadSeasonWaivers(db, seasonForRunDate(occurrence.localDate)),
     db.from("run_checkins").select("*").eq("event_id", occurrence.id),
     trackingStatus(db),
   ]);
@@ -295,11 +317,7 @@ export async function checkinList(request: Request) {
   const people = mergePeople({
     occurrence,
     rsvps: (rsvpResult.data ?? []) as Row[],
-    waivers: (waiverResult.data ?? []) as Array<{
-      full_name: unknown;
-      email: unknown;
-      signed_on: unknown;
-    }>,
+    waivers: (waiverResult.data ?? []) as WaiverRow[],
     checkins: (checkinResult.data ?? []) as Row[],
   });
 
