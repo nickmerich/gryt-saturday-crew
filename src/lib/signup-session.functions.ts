@@ -31,6 +31,7 @@ export const loadSignupSession = createServerFn({ method: "GET" }).handler(
     const {
       readSignupToken,
       getSignupSession,
+      currentSessionWaiver,
     } = await import("@/lib/signup-session.server");
 
     const token = readSignupToken(getRequestHeader("cookie"));
@@ -45,7 +46,7 @@ export const loadSignupSession = createServerFn({ method: "GET" }).handler(
       contactKind: contact ? (contact.includes("@") ? "email" : "phone") : null,
       eventLabel: row.event_label,
       rsvpAt: row.rsvp_id ? row.created_at : null,
-      waiver: row.waiver_id ? { signedOn: row.waiver_signed_on } : null,
+      waiver: await currentSessionWaiver(row.waiver_id),
     };
   },
 );
