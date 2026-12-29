@@ -100,7 +100,7 @@ function SignIn() {
           {status === 'sending' ? 'Sending…' : 'Send magic link'}
         </button>
         {status === 'sent' && <p className="text-xs text-foreground">Check your inbox.</p>}
-        {status === 'error' && <p className="text-xs text-red-400">{msg}</p>}
+        {status === 'error' && <p className="text-xs text-red-700">{msg}</p>}
       </form>
     </div>
   )
@@ -220,7 +220,7 @@ function AdminRosterPage() {
 
       {isLoading && <div className="px-6 sm:px-12 py-12 text-muted-foreground text-sm">Loading roster…</div>}
       {error && (
-        <div className="px-6 sm:px-12 py-12 text-red-400 text-sm">
+        <div className="px-6 sm:px-12 py-12 text-red-700 text-sm">
           {error instanceof Error ? error.message : "Couldn't load the roster."}
         </div>
       )}
@@ -243,11 +243,11 @@ function AdminRosterPage() {
               </div>
               <div className="min-w-[150px]">
                 {row.waiver ? (
-                  <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider bg-green-500/20 text-green-300">
+                  <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium uppercase tracking-wider border border-green-700/40 bg-green-50 text-green-900">
                     Waiver · {formatDay(row.waiver.signedOn)}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider bg-amber-500/20 text-amber-200">
+                  <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium uppercase tracking-wider border border-amber-700/40 bg-amber-100 text-amber-900">
                     No waiver on file
                   </span>
                 )}
