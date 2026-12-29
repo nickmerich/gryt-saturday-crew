@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CheckinMutationResponse, CheckinPerson, CheckinResponse } from "@/lib/checkin/types";
 import { adminDefaultRunDate, recentRunDates } from "@/lib/checkin/run-dates";
 import {
@@ -17,7 +17,9 @@ import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
 import {
   checkinEmptyMessage,
   errorRowKey,
+  keepArmedUndo,
   namesToTarget,
+  UNDO_CONFIRM_MS,
   partyGuestLabel,
   writeSection,
 } from "@/lib/admin/organizer-ui";
@@ -158,6 +160,19 @@ function CheckinPage() {
       return row.name.toLowerCase().includes(query) || row.contact.toLowerCase().includes(query);
     });
   }, [data, q, onlyMissing]);
+
+  // An armed undo disarms when the list changes under it, the view changes, or after a pause.
+  useEffect(() => {
+    setConfirmUndo((key) => keepArmedUndo(key, data?.people ?? []));
+  }, [data]);
+  useEffect(() => {
+    setConfirmUndo(null);
+  }, [q, onlyMissing]);
+  useEffect(() => {
+    if (confirmUndo === null) return;
+    const timer = setTimeout(() => setConfirmUndo(null), UNDO_CONFIRM_MS);
+    return () => clearTimeout(timer);
+  }, [confirmUndo]);
 
   const event = data?.event;
   const firstTimersHere = useMemo(
@@ -461,13 +476,15 @@ function CheckinPage() {
                 <button
                   type="button"
                   disabled={mutation.isPending || !editable}
-                  onClick={() =>
+                  onClick={() => {
+                    setConfirmUndo(null);
                     mutation.mutate({
                       action: "check-in",
                       personKey: row.key,
                       name: row.name,
                       contact: row.contact,
-                    })
+                    });
+                  }
                   }
                   className="shrink-0 min-w-[7.5rem] bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
                 >

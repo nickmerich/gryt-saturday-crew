@@ -81,3 +81,18 @@ export function memberFlagsView(
   const note = sync.status === "pending" ? "Checking…" : sync.status === "error" ? "Couldn't check" : null;
   return { issues, note, ok: issues.length === 0 && note === null };
 }
+
+/** How long an armed "Yes, undo" stays up before it quietly disarms. */
+export const UNDO_CONFIRM_MS = 8000;
+
+/**
+ * Keeps an armed undo only while that person is still on the list and still checked in.
+ * A refetch that removes or un-checks them disarms it, so "Yes, undo" never points at a stale row.
+ */
+export function keepArmedUndo(
+  armedKey: string | null,
+  people: { key: string; checkedIn: boolean }[],
+): string | null {
+  if (armedKey === null) return null;
+  return people.some((p) => p.key === armedKey && p.checkedIn) ? armedKey : null;
+}

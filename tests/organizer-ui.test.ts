@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   checkinEmptyMessage,
   errorRowKey,
+  keepArmedUndo,
   memberFlagsView,
   namesToTarget,
   partyGuestLabel,
@@ -97,5 +98,22 @@ describe("write section", () => {
     expect(writeSection({ action: "check-in", personKey: "a" })).toBe("row");
     expect(writeSection({ action: "undo", personKey: "a" })).toBe("row");
     expect(writeSection(undefined)).toBeNull();
+  });
+});
+
+describe("keepArmedUndo", () => {
+  const people = [
+    { key: "a", checkedIn: true },
+    { key: "b", checkedIn: false },
+  ];
+  test("keeps an undo armed for a checked-in person", () => {
+    expect(keepArmedUndo("a", people)).toBe("a");
+  });
+  test("disarms when the person is no longer checked in or gone", () => {
+    expect(keepArmedUndo("b", people)).toBeNull();
+    expect(keepArmedUndo("z", people)).toBeNull();
+  });
+  test("nothing armed stays nothing", () => {
+    expect(keepArmedUndo(null, people)).toBeNull();
   });
 });
