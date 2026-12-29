@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { getOccurrence, nyNow, occurrenceFor, occurrenceDateLong, occurrenceTime, occurrenceCalendarUrl, upcomingOccurrences } from "@/lib/run-schedule";
+import { calendarSaturdayState, type CalendarCellRunState } from "@/lib/calendar-cell";
 
 const SAT = { day: 6, time: "7:00 AM", label: "Saturday Long Run", short: "SAT 7 AM" };
 
@@ -119,13 +120,14 @@ function CalendarPage() {
   const cells = useMemo(() => {
     const first = new Date(cursor.y, cursor.m, 1).getDay();
     const days = new Date(cursor.y, cursor.m + 1, 0).getDate();
-    const out: ({ d: number; run: typeof SAT | null; isToday: boolean } | null)[] = [];
+    const out: ({ d: number; run: CalendarCellRunState | null; isToday: boolean } | null)[] = [];
     for (let i = 0; i < first; i++) out.push(null);
     for (let d = 1; d <= days; d++) {
       const dow = new Date(cursor.y, cursor.m, d).getDay();
+      const localDate = `${cursor.y}-${pad(cursor.m + 1)}-${pad(d)}`;
       out.push({
         d,
-        run: dow === SAT.day && !["cancelled", "draft"].includes(occurrenceFor(`${cursor.y}-${pad(cursor.m + 1)}-${pad(d)}`, instant).status) ? SAT : null,
+        run: dow === SAT.day ? calendarSaturdayState(localDate, instant) : null,
         isToday:
           d === today.getDate() &&
           cursor.m === today.getMonth() &&
@@ -133,7 +135,7 @@ function CalendarPage() {
       });
     }
     return out;
-  }, [cursor, today]);
+  }, [cursor, today, now]);
 
   function shift(delta: number) {
     setCursor((c) => {
@@ -262,14 +264,16 @@ function CalendarPage() {
                     {cell.run && (
                       <div
                         className={`mt-2 px-0.5 sm:px-1.5 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] leading-tight ${
-                          cell.run === SAT
+                          cell.run.kind === "upcoming"
                             ? "bg-blue text-ink font-bold"
-                            : "border border-foreground/35 text-foreground/85"
+                            : "border border-foreground/30 text-foreground/70"
                         }`}
                         style={{ fontFamily: "var(--font-body)" }}
                       >
-                        {cell.run.time}
-                        <span className="block opacity-80">Long run</span>
+                        {cell.run.kind !== "cancelled" && cell.run.time}
+                        <span className={cell.run.kind === "cancelled" ? "block font-semibold" : "block opacity-80"}>
+                          {cell.run.label}
+                        </span>
                       </div>
                     )}
                   </>
