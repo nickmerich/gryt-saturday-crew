@@ -92,3 +92,48 @@ export function signatureCountsForSeason(
 ): boolean {
   return seasonOfSignature(row) === season;
 }
+
+/** A signed receipt the browser keeps after a signature. */
+export type StoredWaiverReceipt = {
+  id: string;
+  signed_on: string;
+  name: string;
+  guardian?: string;
+  season: number;
+};
+
+/**
+ * Parses a receipt saved in browser storage. Receipts saved before seasons
+ * were tracked have no season and are FIRST_WAIVER_SEASON receipts.
+ */
+export function parseStoredWaiverReceipt(raw: string | null | undefined): StoredWaiverReceipt | null {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw);
+    if (!v?.id || !v?.signed_on || !v?.name) return null;
+    return {
+      id: String(v.id),
+      signed_on: String(v.signed_on),
+      name: String(v.name),
+      ...(typeof v.guardian === "string" && v.guardian ? { guardian: v.guardian } : {}),
+      season: seasonOfSignature({ season: v.season }),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The active season's receipt, or null. Reads only the active season's key
+ * and never touches older keys, so a 2026 receipt cannot mark 2027 signed.
+ */
+export function activeStoredWaiverReceipt(
+  storage: Pick<Storage, "getItem">,
+): StoredWaiverReceipt | null {
+  try {
+    const receipt = parseStoredWaiverReceipt(storage.getItem(ACTIVE_WAIVER.storageKey));
+    return receipt && receipt.season === ACTIVE_WAIVER_SEASON ? receipt : null;
+  } catch {
+    return null;
+  }
+}
