@@ -412,133 +412,133 @@ function CheckinPage() {
         <div className="divide-y divide-foreground/10">
           {filtered.map((row) => (
             <div key={row.key} className="px-5 sm:px-12 py-3">
-            <div className="flex items-center gap-3">
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-medium break-words">{row.name}</span>
-                  {isFirstTimer(row) && (
-                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-blue text-ink">
-                      First run
-                    </span>
-                  )}
-                  {(row.source === "walk-in" || row.source === "paper") && (
-                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
-                      {row.source === "paper" ? "Paper" : "Walk-in"}
-                    </span>
-                  )}
-                  {row.source === "self" && (
-                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
-                      Scanned in
-                    </span>
-                  )}
-                  {row.streakCurrent > 1 && (
-                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider border border-blue text-foreground">
-                      {row.streakCurrent} in a row
-                    </span>
-                  )}
-                  {!row.waiverSignedOn && (
-                    <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-amber-100 text-amber-900">
-                      No waiver
-                    </span>
-                  )}
-                </div>
-                <div className="text-xs text-muted-foreground mt-0.5 break-all">
-                  {row.contact || "No contact given"}
-                  {row.partySize > 1 ? ` · ${partyGuestLabel(row.partySize)}` : ""}
-                  {row.broughtBy ? ` · brought by ${row.broughtBy}` : ""}
-                </div>
-              </div>
-              {row.checkedIn ? (
-                armedUndoMatches(confirmUndo, row, editable) ? (
-                  <div
-                    ref={undoGroup}
-                    role="group"
-                    aria-label={`Undo check-in for ${row.name}?`}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape") {
-                        e.preventDefault();
-                        dismissUndo(row.key);
-                      }
-                    }}
-                    className="shrink-0 flex items-center gap-2"
-                  >
-                    <span id={`undo-q-${encodeURIComponent(row.key)}`} className="sr-only">
-                      Undo check-in for {row.name}?
-                    </span>
-                    <button
-                      type="button"
-                      aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
-                      disabled={mutation.isPending || !editable}
-                      onClick={() => {
-                        setConfirmUndo(null);
-                        mutation.mutate({ action: "undo", personKey: row.key });
-                      }}
-                      className="min-h-11 border-2 border-ink bg-ink text-white px-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
-                    >
-                      Yes, undo
-                    </button>
-                    <button
-                      ref={keepButton}
-                      type="button"
-                      aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
-                      onClick={() => dismissUndo(row.key)}
-                      className="min-h-11 border-2 border-foreground/25 px-3 text-xs uppercase tracking-wider text-foreground"
-                    >
-                      Keep
-                    </button>
-                  </div>
-                ) : (
-                  <div className="shrink-0 flex items-center gap-1">
-                    <span className="inline-flex min-h-11 items-center border-2 border-green-700 bg-green-50 text-green-900 px-3 text-xs uppercase tracking-wider">
-                      <span aria-hidden="true">✓&nbsp;</span>Here
-                    </span>
-                    {pendingKey === row.key ? (
-                      <span role="status" className="min-w-11 px-2 text-xs uppercase tracking-wider text-muted-foreground">
-                        Saving…
+              <div className="flex items-center gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-medium break-words">{row.name}</span>
+                    {isFirstTimer(row) && (
+                      <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-blue text-ink">
+                        First run
                       </span>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled={mutation.isPending || !editable}
-                        ref={(el) => {
-                          if (el) undoButtons.current.set(row.key, el);
-                          else undoButtons.current.delete(row.key);
-                        }}
-                        onClick={() =>
-                          setConfirmUndo({ key: row.key, name: row.name, checkedInAt: row.checkedInAt })
-                        }
-                        aria-label={`Undo check-in for ${row.name}`}
-                        className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
-                      >
-                        Undo
-                      </button>
+                    )}
+                    {(row.source === "walk-in" || row.source === "paper") && (
+                      <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
+                        {row.source === "paper" ? "Paper" : "Walk-in"}
+                      </span>
+                    )}
+                    {row.source === "self" && (
+                      <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-foreground/10">
+                        Scanned in
+                      </span>
+                    )}
+                    {row.streakCurrent > 1 && (
+                      <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider border border-blue text-foreground">
+                        {row.streakCurrent} in a row
+                      </span>
+                    )}
+                    {!row.waiverSignedOn && (
+                      <span className="px-1.5 py-0.5 text-[11px] uppercase tracking-wider bg-amber-100 text-amber-900">
+                        No waiver
+                      </span>
                     )}
                   </div>
-                )
-              ) : (
-                <button
-                  type="button"
-                  disabled={mutation.isPending || !editable}
-                  onClick={() => {
-                    setConfirmUndo(null);
-                    mutation.mutate({
-                      action: "check-in",
-                      personKey: row.key,
-                      name: row.name,
-                      contact: row.contact,
-                    });
-                  }}
-                  className="shrink-0 min-w-[7.5rem] bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
-                >
-                  {pendingKey === row.key ? "Saving…" : "Check in"}
-                </button>
+                  <div className="text-xs text-muted-foreground mt-0.5 break-all">
+                    {row.contact || "No contact given"}
+                    {row.partySize > 1 ? ` · ${partyGuestLabel(row.partySize)}` : ""}
+                    {row.broughtBy ? ` · brought by ${row.broughtBy}` : ""}
+                  </div>
+                </div>
+                {row.checkedIn ? (
+                  armedUndoMatches(confirmUndo, row, editable) ? (
+                    <div
+                      ref={undoGroup}
+                      role="group"
+                      aria-label={`Undo check-in for ${row.name}?`}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          e.preventDefault();
+                          dismissUndo(row.key);
+                        }
+                      }}
+                      className="shrink-0 flex items-center gap-2"
+                    >
+                      <span id={`undo-q-${encodeURIComponent(row.key)}`} className="sr-only">
+                        Undo check-in for {row.name}?
+                      </span>
+                      <button
+                        type="button"
+                        aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
+                        disabled={mutation.isPending || !editable}
+                        onClick={() => {
+                          setConfirmUndo(null);
+                          mutation.mutate({ action: "undo", personKey: row.key });
+                        }}
+                        className="min-h-11 border-2 border-ink bg-ink text-white px-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
+                      >
+                        Yes, undo
+                      </button>
+                      <button
+                        ref={keepButton}
+                        type="button"
+                        aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
+                        onClick={() => dismissUndo(row.key)}
+                        className="min-h-11 border-2 border-foreground/25 px-3 text-xs uppercase tracking-wider text-foreground"
+                      >
+                        Keep
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="shrink-0 flex items-center gap-1">
+                      <span className="inline-flex min-h-11 items-center border-2 border-green-700 bg-green-50 text-green-900 px-3 text-xs uppercase tracking-wider">
+                        <span aria-hidden="true">✓&nbsp;</span>Here
+                      </span>
+                      {pendingKey === row.key ? (
+                        <span role="status" className="min-w-11 px-2 text-xs uppercase tracking-wider text-muted-foreground">
+                          Saving…
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={mutation.isPending || !editable}
+                          ref={(el) => {
+                            if (el) undoButtons.current.set(row.key, el);
+                            else undoButtons.current.delete(row.key);
+                          }}
+                          onClick={() =>
+                            setConfirmUndo({ key: row.key, name: row.name, checkedInAt: row.checkedInAt })
+                          }
+                          aria-label={`Undo check-in for ${row.name}`}
+                          className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
+                        >
+                          Undo
+                        </button>
+                      )}
+                    </div>
+                  )
+                ) : (
+                  <button
+                    type="button"
+                    disabled={mutation.isPending || !editable}
+                    onClick={() => {
+                      setConfirmUndo(null);
+                      mutation.mutate({
+                        action: "check-in",
+                        personKey: row.key,
+                        name: row.name,
+                        contact: row.contact,
+                      });
+                    }}
+                    className="shrink-0 min-w-[7.5rem] bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
+                  >
+                    {pendingKey === row.key ? "Saving…" : "Check in"}
+                  </button>
+                )}
+              </div>
+              {errorKey === row.key && (
+                <p role="alert" className="mt-2 text-sm text-red-700">
+                  {errorText}
+                </p>
               )}
-            </div>
-            {errorKey === row.key && (
-              <p role="alert" className="mt-2 text-sm text-red-700">
-                {errorText}
-              </p>
-            )}
             </div>
           ))}
           {filtered.length === 0 && (
