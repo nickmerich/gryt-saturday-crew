@@ -55,12 +55,12 @@ import photo6 from "@/assets/photos/run-club-6.jpg.asset.json";
 import photoBridge from "@/assets/photos/run-club-bridge.jpg.asset.json";
 import photo7 from "@/assets/photos/run-club-7.jpg.asset.json";
 import photo8 from "@/assets/photos/run-club-8.jpg.asset.json";
-import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
 import { SupportBlock } from "@/components/SupportBlock";
 import { BringAFriend } from "@/components/site/BringAFriend";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { PittsburghCapFeature } from "@/components/shop/PittsburghCapFeature";
 import { FirstSaturday, Reveal, StickyRsvpBar, useScrollReveal } from "@/components/site/HomeSections";
+import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 
 const heroImgAsset = photo1;
 // Crew photo from the latest Saturday run. The upload is a 1 MB JPEG, so the page
@@ -331,73 +331,6 @@ function MissionStamp({
         />
       </span>
     </div>
-  );
-}
-
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const links: Array<[string, string]> = [
-    ["#details", "Let's Run"],
-    ["#first", "Start Here"],
-    ["/resources", "Learn"],
-    ["/races", "Races"],
-    ["/about", "About"],
-    ["/faq", "FAQ"],
-    ["/shop", "Shop"],
-  ];
-  return (
-    <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
-      <a className="skip-link" href="#gryt-content">Skip to content</a>
-      <div className="flex items-center justify-between px-5 sm:px-8 md:px-12 h-[68px]">
-        <a href="#top" aria-label="GRYT Run Club home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <GrytBrand />
-        </a>
-        <div className="hidden lg:flex items-center gap-7">
-          {links.map(([href, label]) => (
-            <a key={href} href={href} className="eyebrow text-foreground/80 hover:text-foreground hover:underline underline-offset-4 transition-colors">
-              {label}
-            </a>
-          ))}
-        </div>
-        <div className="flex items-center gap-2">
-          <a
-            href="#join"
-            className="active:translate-y-px motion-reduce:active:translate-y-0 hidden md:inline-flex bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            RSVP This Saturday
-          </a>
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex flex-col justify-center items-center w-11 h-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
-          >
-            <span className={`block h-[2px] w-5 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
-            <span className={`block h-[2px] w-5 bg-current mt-1 transition-opacity ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-[2px] w-5 bg-current mt-1 transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
-          </button>
-        </div>
-      </div>
-      {open && (
-        <div id="mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background">
-          <div className="flex flex-col px-5 py-3">
-            {links.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                onClick={() => setOpen(false)}
-                className="eyebrow min-h-11 text-foreground/85 hover:text-foreground hover:underline underline-offset-4 transition-colors py-3 border-b border-foreground/10 last:border-b-0"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
   );
 }
 
@@ -2646,54 +2579,6 @@ function RecommendationsBar() {
   );
 }
 
-function Footer() {
-  const linkCls = "inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline-offset-4 hover:underline";
-  const headCls = "eyebrow mb-2 text-foreground";
-  return (
-    <footer className="border-t-4 border-blue bg-background px-5 pb-28 pt-14 text-foreground sm:px-12 md:pb-16 md:pt-20 lg:px-24">
-      <div className="mx-auto max-w-[1180px]">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:gap-8">
-          <div className="col-span-2 min-w-0 md:col-span-1">
-            <GrytBrand size="footer" />
-            <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
-            <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
-              Pittsburgh, PA · Saturdays · 7 AM · Montour / Peters Trail.
-            </p>
-            <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
-              Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.
-            </p>
-            <a href="#join" className="btn-primary mt-6 min-h-12">RSVP for Saturday</a>
-          </div>
-          <nav aria-label="Follow GRYT" className="flex min-w-0 flex-col">
-            <h2 className={headCls}>Follow</h2>
-            <a href="https://www.instagram.com/grytrunclub/" target="_blank" rel="noopener" className={linkCls}>Instagram</a>
-            <a href={STRAVA_CLUB} target="_blank" rel="noopener" className={linkCls}>Strava</a>
-            <a href={STRAVA_CLUB} target="_blank" rel="noopener" className={linkCls}>Group Message</a>
-            <Link to="/review" className={linkCls}>Leave a review</Link>
-          </nav>
-          <nav aria-label="Partners and shop" className="flex min-w-0 flex-col">
-            <h2 className={headCls}>Partners and shop</h2>
-            <Link to="/partners" hash="become-a-partner" className={linkCls}>Partner with GRYT</Link>
-            <Link to="/partners" className={linkCls}>Partners</Link>
-            <Link to="/shop/pittsburgh-cap" className={linkCls}>The Pittsburgh GRYT Hat</Link>
-            <Link to="/shop" className={linkCls}>Shop</Link>
-          </nav>
-          <nav aria-label="Run details and policies" className="flex min-w-0 flex-col">
-            <h2 className={headCls}>The run</h2>
-            <a href="/faq" className={linkCls}>FAQ</a>
-            <Link to="/about" className={linkCls}>About</Link>
-            <Link to="/privacy" className={linkCls}>Privacy</Link>
-            <Link to="/terms" className={linkCls}>Terms</Link>
-            <a href="/terms#sms" className={linkCls}>Text terms</a>
-            <a href={insuranceAsset.url} target="_blank" rel="noopener noreferrer" className={linkCls}>Proof of Insurance</a>
-          </nav>
-        </div>
-        <div className="eyebrow pt-8 text-foreground/75">© 2026 GRYT Run Club. All rights reserved.</div>
-      </div>
-    </footer>
-  );
-}
-
 function Testimonial() {
   const testimonials = [
     {
@@ -3852,8 +3737,7 @@ function Landing() {
   useScrollReveal();
   return (
     <main className="bg-background text-foreground">
-      <Nav />
-      <div id="gryt-content" tabIndex={-1} className="scroll-mt-[69px]" />
+      <SiteNav />
       <Hero />
       <Reveal><RunnerHighlights /></Reveal>
       <Reveal><FirstSaturday /></Reveal>
@@ -3883,7 +3767,7 @@ function Landing() {
           <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Strava club →</a>
         </div>
       </section>
-      <Footer />
+      <SiteFooter stickyBarSpace />
       <StickyRsvpBar />
     </main>
   );
