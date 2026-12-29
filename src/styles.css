@@ -56,6 +56,10 @@
   --primary-foreground: var(--ink);
   --border: rgba(17, 17, 17, 0.12);
   --ring: #111111;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root { color-scheme: light; }
@@ -329,6 +333,61 @@ body.photos-color .photo-hover:hover {
 
 /* Dark bands (hero, RSVP): the default near-black focus ring would vanish. */
 .on-dark :focus-visible { outline-color: var(--blue); }
+/* Light card inside a dark band: restore the near-black focus ring. */
+.on-dark .on-light :focus-visible { outline-color: var(--ink); }
+
+/* Skip link: visually hidden until keyboard focus, then fixed top-left above sticky nav. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip-link:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* One-shot RSVP confirmation entrance (transform + opacity only). */
+@keyframes rsvp-confirm-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rsvp-check-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.rsvp-confirm-in {
+  animation: rsvp-confirm-in 220ms var(--ease-out) both;
+}
+.rsvp-check-pop {
+  animation: rsvp-check-pop 200ms var(--ease-out) 80ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-confirm-in,
+  .rsvp-check-pop {
+    animation: none;
+  }
+}
 
 /* Scroll-in for homepage blocks. Classes are added by useScrollReveal only
    after the page is interactive, so content is never hidden without scripts. */
