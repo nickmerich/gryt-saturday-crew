@@ -97,12 +97,12 @@ function OperatorQueue() {
         </div>
         <p className="text-sm opacity-70 mb-4">Page {page + 1} · {visible.length} shown from {records.length} loaded. Filters, summary counts and exports apply to this page of up to 100 records. Dates use Eastern time.</p>
         {query.isPending && <p role="status">Loading inquiries…</p>}
-        {query.error && <p role="alert" className="border border-red-400 p-4">{query.error.message}</p>}
+        {query.error && <p role="alert" className="border border-red-700/40 bg-red-50 p-4 text-red-800">{query.error.message}</p>}
         {!query.isPending && !query.error && !visible.length && <section className="border border-current/25 p-6"><h2 className="font-bold">{records.length ? 'No matches on this page.' : 'No inquiries yet.'}</h2><p className="mt-2">No sample records are inserted in production. Check intake activation or clear your filters.</p></section>}
         <div className="grid gap-3">{visible.map(r => <article key={r.id} className="border border-current/25 p-4 grid md:grid-cols-[2fr_1fr_1fr_2fr_auto] gap-4 items-center">
           <div className="min-w-0"><strong>{r.payload.organization || r.payload.name}</strong><p className="text-sm break-all mt-1">{r.payload.organization && `${r.payload.name} · `}{r.payload.email}</p><small className="opacity-65 capitalize">{r.kind}</small></div>
           <div><small className="opacity-65 block">Status</small>{r.stage}</div><div><small className="opacity-65 block">Owner</small>{r.owner || 'Unassigned'}</div>
-          <div><small className="opacity-65 block">Next action</small><p className="break-words">{r.next_action || 'Not set'}</p><small className={isOverdue(r, today) ? 'text-red-400' : 'opacity-65'}>{r.due || 'No follow-up date'}{isOverdue(r, today) ? ' · Overdue' : ''}</small></div>
+          <div><small className="opacity-65 block">Next action</small><p className="break-words">{r.next_action || 'Not set'}</p><small className={isOverdue(r, today) ? 'text-red-700' : 'opacity-65'}>{r.due || 'No follow-up date'}{isOverdue(r, today) ? ' · Overdue' : ''}</small></div>
           <button className={button} onClick={() => open(r)} aria-label={`Open ${r.payload.name}`}>Open</button>
         </article>)}</div>
         <div className="flex gap-3 mt-5"><button disabled={page === 0 || query.isFetching} onClick={() => setPage(page - 1)} className={button}>Previous page</button><button disabled={!query.data || (page + 1) * 100 >= query.data.total || query.isFetching} onClick={() => setPage(page + 1)} className={button}>Next page</button></div>
@@ -119,7 +119,7 @@ function OperatorQueue() {
             <label className="block">Next action<input name="next_action" defaultValue={selected.next_action} maxLength={500} className={input}/></label>
             <label className="block">Follow-up date<input name="due" type="date" defaultValue={selected.due || ''} className={input}/></label>
             <label className="block">Add internal note<textarea name="note" maxLength={2000} className={input}/></label>
-            {saveError && <div role="alert" className="text-red-400"><p>{saveError}</p><button type="button" className="underline mt-2" onClick={async () => { const result = await query.refetch(); const fresh = result.data?.records.find(r => r.id === selected.id); if (fresh) open(fresh) }}>Reload inquiry (discards unsaved edits)</button></div>}
+            {saveError && <div role="alert" className="text-red-700"><p>{saveError}</p><button type="button" className="underline mt-2" onClick={async () => { const result = await query.refetch(); const fresh = result.data?.records.find(r => r.id === selected.id); if (fresh) open(fresh) }}>Reload inquiry (discards unsaved edits)</button></div>}
             <button className="bg-blue text-ink p-3 font-bold disabled:opacity-40" disabled={saving}>{saving ? 'Saving…' : 'Save triage'}</button><p role="status">{message}</p>
           </form>
           <section className="mt-6"><h3 className="font-bold">Internal notes</h3>{!selected.notes.length && <p className="mt-2 opacity-65">No notes yet.</p>}{[...selected.notes].reverse().map((n, i) => <div key={i} className="border-b border-current/20 py-3"><small className="break-all opacity-65">{easternTime(n.at)} · {n.actor}</small><p className="whitespace-pre-wrap break-words mt-1">{n.text}</p></div>)}</section>
