@@ -217,7 +217,7 @@ function AboutPage() {
             width={883}
             height={1176}
             alt="Laura with her 2020 Boston Marathon virtual bib, next to Nick"
-            className="w-full h-auto"
+            className="w-full h-auto grayscale contrast-[1.1]"
             loading="lazy"
           />
           <div className="grid gap-12">
