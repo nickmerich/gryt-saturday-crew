@@ -137,7 +137,7 @@ function RecapGeneratorPage() {
   async function challengeFriend() {
     const url = shareUrl ?? (await generateShareLink());
     if (!url) return;
-    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn, post yours. ${url}`;
+    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn. Post yours. ${url}`;
     if (navigator.share) {
       try {
         await navigator.share({ text });

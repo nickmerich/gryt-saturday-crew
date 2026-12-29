@@ -153,7 +153,7 @@ const PLAYBOOKS: Playbook[] = [
       "Plenty of local running clubs are completely free. No membership fees, no gear requirements, no subscription. If a club is charging you monthly to run outside with other people, it's worth asking what exactly you're paying for.",
       "Free clubs tend to attract people who are there for the right reasons. They're not protecting an investment. They just want to run with good people.",
       "The Post-Run Matters as Much as the Miles",
-      "This sounds small, but it isn't. The 15 minutes in the parking lot after the run, coffee, water, people catching their breath and actually talking, that's where the consistency comes from. That's the part that makes you want to come back.",
+      "This sounds small, but it isn't. The 15 minutes in the parking lot after the run (coffee, water, people catching their breath and actually talking): that's where the consistency comes from. That's the part that makes you want to come back.",
       "Look for a club that has some version of this. A coffee spot nearby, a loose hang after, anything that extends the run into something social. The miles get you fit. The parking lot keeps you coming.",
       "If You're in the South Hills, There's Already a Standing Invite",
       "GRYT Run Club runs every Saturday at 7 AM on the Montour/Peters Trail in McMurray, PA. It's free, always. No pace requirement. Nobody gets dropped. The run is about 4 miles out and back on a flat, beginner-friendly trail, and there's coffee after in the lot.",

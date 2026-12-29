@@ -26,7 +26,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "How much does a running club cost?",
-    a: "GRYT is free. There is no membership fee, no dues, and nothing to buy. Some clubs are store-affiliated or charge seasonal dues, so ask before you go so there are no surprises.",
+    a: "GRYT is free. There is no membership fee, no dues, and nothing to buy. Some clubs are store-affiliated or charge seasonal dues. Ask before you go so there are no surprises.",
   },
   {
     q: "Do I have to run the whole distance?",
@@ -297,7 +297,7 @@ function ShouldYouJoinPage() {
             </p>
             <Bullets
               items={[
-                "Come ten minutes early. Stand near the trail sign, and someone will say hey.",
+                "Come ten minutes early. Stand near the trail sign. Someone will say hey.",
                 "Wear shoes you've already run in. First-run day is not new-shoe day.",
                 "Bring water and layers you can leave in the car.",
                 "Turn around whenever you want. It's an out-and-back.",

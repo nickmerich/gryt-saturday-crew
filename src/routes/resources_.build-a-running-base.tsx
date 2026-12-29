@@ -403,7 +403,7 @@ function RunningBasePage() {
             </p>
             <p>
               GRYT Run Club meets Saturday mornings at 7 AM in Pittsburgh's
-              South Hills, on the Montour / Peters Trail in McMurray, roughly 4
+              South Hills: the Montour / Peters Trail in McMurray, roughly 4
               miles. There's no pace requirement, no membership fee, and no one
               gets left behind. If you're in the base-building phase, that's
               exactly the right environment. Easy miles with a group go by

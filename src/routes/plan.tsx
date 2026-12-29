@@ -205,7 +205,7 @@ function PlanPage() {
 
             {status === "loading" && (
               <p className="text-ink/70">
-                Coach is working. Hold tight, this takes a minute.
+                Coach is working. Hold tight. This takes a minute.
               </p>
             )}
 

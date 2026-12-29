@@ -239,7 +239,7 @@ function PreRunNutritionPage() {
               ]}
             />
             <p>
-              Keep fat and fiber moderate. Both slow digestion, which is useful at
+              Keep fat and fiber moderate. Both slow digestion: useful at
               dinner, not when you're about to run. You don't need to eliminate
               them, just don't make them the centerpiece.
             </p>

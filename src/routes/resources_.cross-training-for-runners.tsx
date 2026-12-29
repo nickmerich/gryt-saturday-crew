@@ -42,7 +42,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "What cross-training is best for comeback runners returning after a long break?",
-    a: "The elliptical and cycling are the best starting points. Both let you build aerobic fitness without the impact load that running places on joints and connective tissue. That matters because cardiovascular fitness returns faster than tissue tolerance, and cross-training lets you bridge that gap without getting hurt.",
+    a: "The elliptical and cycling are the best starting points. Both let you build aerobic fitness without the impact load that running places on joints and connective tissue. That matters because cardiovascular fitness returns faster than tissue tolerance. Cross-training lets you bridge that gap without getting hurt.",
   },
   {
     q: "How does cross-training help with race preparation?",
@@ -281,7 +281,7 @@ function CrossTrainingPage() {
               main variable is intensity. An easy 45-minute ride at a
               conversational pace is genuine active recovery. A hard 60-minute
               interval session on a stationary bike is a training stimulus. Both
-              have their place, just don't confuse them.
+              have their place. Just don't confuse them.
             </p>
             <p>
               For runners building toward something like the Pittsburgh Great

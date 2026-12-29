@@ -51,7 +51,7 @@ const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "What should I eat before the EQT Pittsburgh 10 Miler?",
-    a: "Stick with what you've practiced in training. A light meal two to three hours before the race, something familiar and easy to digest. Don't try anything new on race morning.",
+    a: "Stick with what you've practiced in training. A light meal two to three hours before the race: something familiar, easy to digest. Don't try anything new on race morning.",
   },
   {
     q: "Can beginners run the EQT Pittsburgh 10 Miler?",
