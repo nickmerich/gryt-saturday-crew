@@ -25,7 +25,7 @@ export function useScrollReveal() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px 40px 0px" },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     for (const el of els) {
       if (el.getBoundingClientRect().top < window.innerHeight) continue;

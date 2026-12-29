@@ -692,7 +692,7 @@ function Stepper({ step }: { step: 0 | 1 | 2 }) {
       </div>
       <div className="h-1.5 bg-foreground/15 relative overflow-hidden">
         <div
-          className="absolute inset-0 origin-left bg-blue transition-transform duration-250 ease-[var(--ease-out)] motion-reduce:transition-none"
+          className="absolute inset-0 origin-left bg-blue transition-transform duration-250 ease-[var(--ease-gryt-out)] motion-reduce:transition-none"
           style={{ transform: `scaleX(${pct / 100})` }}
         />
       </div>
