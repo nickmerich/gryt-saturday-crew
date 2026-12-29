@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   checkinEmptyMessage,
+  armedUndoMatches,
   errorRowKey,
   keepArmedUndo,
   memberFlagsView,
@@ -103,17 +104,30 @@ describe("write section", () => {
 
 describe("keepArmedUndo", () => {
   const people = [
-    { key: "a", checkedIn: true },
-    { key: "b", checkedIn: false },
+    { key: "a", name: "Ana", checkedIn: true, checkedInAt: "2026-12-26T12:05:00Z" },
+    { key: "b", name: "Ben", checkedIn: false, checkedInAt: null },
   ];
-  test("keeps an undo armed for a checked-in person", () => {
-    expect(keepArmedUndo("a", people)).toBe("a");
+  const armedA = { key: "a", name: "Ana", checkedInAt: "2026-12-26T12:05:00Z" };
+  test("keeps the same record armed, even after the list reorders", () => {
+    expect(keepArmedUndo(armedA, people, true)).toBe(armedA);
+    expect(keepArmedUndo(armedA, [...people].reverse(), true)).toBe(armedA);
   });
   test("disarms when the person is no longer checked in or gone", () => {
-    expect(keepArmedUndo("b", people)).toBeNull();
-    expect(keepArmedUndo("z", people)).toBeNull();
+    expect(keepArmedUndo({ key: "b", name: "Ben", checkedInAt: null }, people, true)).toBeNull();
+    expect(keepArmedUndo({ key: "z", name: "Zed", checkedInAt: null }, people, true)).toBeNull();
+  });
+  test("disarms when the same key now shows a different name", () => {
+    expect(keepArmedUndo({ ...armedA, name: "Anna" }, people, true)).toBeNull();
+  });
+  test("disarms when the same key was checked in again at a new time", () => {
+    expect(keepArmedUndo({ ...armedA, checkedInAt: "2026-12-26T12:01:00Z" }, people, true)).toBeNull();
+  });
+  test("disarms when the run stops being editable", () => {
+    expect(keepArmedUndo(armedA, people, false)).toBeNull();
+    expect(armedUndoMatches(armedA, people[0], false)).toBe(false);
   });
   test("nothing armed stays nothing", () => {
-    expect(keepArmedUndo(null, people)).toBeNull();
+    expect(keepArmedUndo(null, people, true)).toBeNull();
+    expect(armedUndoMatches(null, people[0], true)).toBe(false);
   });
 });

@@ -85,14 +85,36 @@ export function memberFlagsView(
 /** How long an armed "Yes, undo" stays up before it quietly disarms. */
 export const UNDO_CONFIRM_MS = 8000;
 
+/** The attendance record an undo is armed for, as it was shown when armed. UI state only. */
+export type ArmedUndo = { key: string; name: string; checkedInAt: string | null };
+
+type UndoRow = { key: string; name: string; checkedIn: boolean; checkedInAt: string | null };
+
 /**
- * Keeps an armed undo only while that person is still on the list and still checked in.
- * A refetch that removes or un-checks them disarms it, so "Yes, undo" never points at a stale row.
+ * True only when this row is still the same attendance record that was armed: same key,
+ * still checked in, same displayed name, same check-in time, and the run is still editable.
+ */
+export function armedUndoMatches(armed: ArmedUndo | null, row: UndoRow, editable: boolean): boolean {
+  return (
+    armed !== null &&
+    editable &&
+    row.key === armed.key &&
+    row.checkedIn &&
+    row.name === armed.name &&
+    row.checkedInAt === armed.checkedInAt
+  );
+}
+
+/**
+ * Keeps an armed undo only while its record is still on the list unchanged. Anything else
+ * disarms it, so "Yes, undo" never points at a row that changed under it.
  */
 export function keepArmedUndo(
-  armedKey: string | null,
-  people: { key: string; checkedIn: boolean }[],
-): string | null {
-  if (armedKey === null) return null;
-  return people.some((p) => p.key === armedKey && p.checkedIn) ? armedKey : null;
+  armed: ArmedUndo | null,
+  people: UndoRow[],
+  editable: boolean,
+): ArmedUndo | null {
+  if (armed === null) return null;
+  const person = people.find((p) => p.key === armed.key);
+  return person && armedUndoMatches(armed, person, editable) ? armed : null;
 }

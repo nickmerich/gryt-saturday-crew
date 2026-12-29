@@ -16,8 +16,10 @@ import { CheckinAdminGate } from "@/components/site/CheckinAdminGate";
 import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
 import {
   checkinEmptyMessage,
+  armedUndoMatches,
   errorRowKey,
   keepArmedUndo,
+  type ArmedUndo,
   namesToTarget,
   UNDO_CONFIRM_MS,
   partyGuestLabel,
@@ -125,7 +127,12 @@ function CheckinPage() {
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [notice, setNotice] = useState("");
   // Person key whose undo is waiting for a second tap. UI state only.
-  const [confirmUndo, setConfirmUndo] = useState<string | null>(null);
+  const [confirmUndo, setConfirmUndo] = useState<ArmedUndo | null>(null);
+  // Focus goes to Keep when an undo is armed, and back to that row's Undo when it is dismissed.
+  const undoButtons = useRef(new Map<string, HTMLButtonElement>());
+  const keepButton = useRef<HTMLButtonElement | null>(null);
+  const undoGroup = useRef<HTMLDivElement | null>(null);
+  const [restoreUndoKey, setRestoreUndoKey] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const queryKey = ["admin", "checkin", date];
 
@@ -162,17 +169,34 @@ function CheckinPage() {
   }, [data, q, onlyMissing]);
 
   // An armed undo disarms when the list changes under it, the view changes, or after a pause.
+  // A refresh only disarms; it never moves focus.
   useEffect(() => {
-    setConfirmUndo((key) => keepArmedUndo(key, data?.people ?? []));
+    setConfirmUndo((armed) => keepArmedUndo(armed, data?.people ?? [], data?.editable ?? false));
   }, [data]);
   useEffect(() => {
     setConfirmUndo(null);
   }, [q, onlyMissing]);
   useEffect(() => {
     if (confirmUndo === null) return;
-    const timer = setTimeout(() => setConfirmUndo(null), UNDO_CONFIRM_MS);
+    keepButton.current?.focus();
+    const { key } = confirmUndo;
+    const timer = setTimeout(() => {
+      // Bring focus back only if it is still inside the question.
+      const inside = undoGroup.current?.contains(document.activeElement) ?? false;
+      setConfirmUndo(null);
+      if (inside) setRestoreUndoKey(key);
+    }, UNDO_CONFIRM_MS);
     return () => clearTimeout(timer);
   }, [confirmUndo]);
+  useEffect(() => {
+    if (restoreUndoKey === null) return;
+    undoButtons.current.get(restoreUndoKey)?.focus();
+    setRestoreUndoKey(null);
+  }, [restoreUndoKey]);
+  const dismissUndo = (key: string) => {
+    setConfirmUndo(null);
+    setRestoreUndoKey(key);
+  };
 
   const event = data?.event;
   const firstTimersHere = useMemo(
@@ -425,14 +449,25 @@ function CheckinPage() {
                 </div>
               </div>
               {row.checkedIn ? (
-                confirmUndo === row.key ? (
+                armedUndoMatches(confirmUndo, row, editable) ? (
                   <div
+                    ref={undoGroup}
                     role="group"
                     aria-label={`Undo check-in for ${row.name}?`}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        dismissUndo(row.key);
+                      }
+                    }}
                     className="shrink-0 flex items-center gap-2"
                   >
+                    <span id={`undo-q-${encodeURIComponent(row.key)}`} className="sr-only">
+                      Undo check-in for {row.name}?
+                    </span>
                     <button
                       type="button"
+                      aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
                       disabled={mutation.isPending || !editable}
                       onClick={() => {
                         setConfirmUndo(null);
@@ -443,8 +478,10 @@ function CheckinPage() {
                       Yes, undo
                     </button>
                     <button
+                      ref={keepButton}
                       type="button"
-                      onClick={() => setConfirmUndo(null)}
+                      aria-describedby={`undo-q-${encodeURIComponent(row.key)}`}
+                      onClick={() => dismissUndo(row.key)}
                       className="min-h-11 border-2 border-foreground/25 px-3 text-xs uppercase tracking-wider text-foreground"
                     >
                       Keep
@@ -463,7 +500,13 @@ function CheckinPage() {
                       <button
                         type="button"
                         disabled={mutation.isPending || !editable}
-                        onClick={() => setConfirmUndo(row.key)}
+                        ref={(el) => {
+                          if (el) undoButtons.current.set(row.key, el);
+                          else undoButtons.current.delete(row.key);
+                        }}
+                        onClick={() =>
+                          setConfirmUndo({ key: row.key, name: row.name, checkedInAt: row.checkedInAt })
+                        }
                         aria-label={`Undo check-in for ${row.name}`}
                         className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
                       >
@@ -484,8 +527,7 @@ function CheckinPage() {
                       name: row.name,
                       contact: row.contact,
                     });
-                  }
-                  }
+                  }}
                   className="shrink-0 min-w-[7.5rem] bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
                 >
                   {pendingKey === row.key ? "Saving…" : "Check in"}
