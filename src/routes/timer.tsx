@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { encodePayload, formatDuration } from "@/lib/timer-share";
+import { guardTimerUnload, shouldWarnBeforeLeaving } from "@/lib/timer-guard";
 
 
 export const Route = createFileRoute("/timer")({
@@ -122,6 +123,13 @@ function TimerPage() {
   }, [participants]);
 
   const pending = participants.filter((p) => p.finishMs === null);
+  const warnBeforeLeaving = shouldWarnBeforeLeaving(startAt, results.length);
+
+  useEffect(() => {
+    if (!warnBeforeLeaving) return;
+    window.addEventListener("beforeunload", guardTimerUnload);
+    return () => window.removeEventListener("beforeunload", guardTimerUnload);
+  }, [warnBeforeLeaving]);
 
   const exportCsv = () => {
     const rows = [
@@ -299,12 +307,14 @@ function TimerPage() {
                 <button
                   onClick={() => captureFinish(p.id)}
                   disabled={startAt === null}
-                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
+                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-background transition-colors"
                 >
                   Finish
                 </button>
                 <button
-                  onClick={() => removeParticipant(p.id)}
+                  onClick={() => {
+                    if (confirm(`Remove ${p.name} from this event?`)) removeParticipant(p.id);
+                  }}
                   aria-label={`Remove ${p.name}`}
                   className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-lg leading-none"
                 >
@@ -353,7 +363,7 @@ function TimerPage() {
               <span>Pl</span>
               <span>Bib</span>
               <span>Name</span>
-              <span className="text-right">Time</span>
+              <span className="pr-[calc(2.75rem+0.5rem)] text-right">Time</span>
             </div>
             <ul className="divide-y divide-foreground/10">
               {results.length === 0 && (
