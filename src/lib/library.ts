@@ -258,7 +258,7 @@ export const LIBRARY: LibraryEntry[] = [
     topic: "racing",
     kind: "guide",
     minutes: 7,
-    updated: "2026-10-20",
+    updated: "2026-12-20",
     seasonal: "fall-race",
   },
 
