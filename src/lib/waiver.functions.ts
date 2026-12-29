@@ -1,10 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createHash } from "crypto";
 import { z } from "zod";
+import { ACTIVE_WAIVER, waiverSeasonInfo } from "./waiver-season";
 
 
 
 const WaiverInput = z.object({
+  // Optional in transport so an old page receives an actionable error below.
+  waiver_version: z.string().optional(),
   full_name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
@@ -60,6 +63,11 @@ export const signWaiver = createServerFn({ method: "POST" })
     }
   })
   .handler(async ({ data }) => {
+    // The client acknowledges the release it displayed, never chooses the season.
+    if (data.waiver_version !== ACTIVE_WAIVER.version) {
+      logWaiver("stale_release", { season: ACTIVE_WAIVER.season });
+      throw new Error("This page is out of date. Refresh and sign again.");
+    }
     const emailHash = hashEmail(data.email);
     const startedAt = Date.now();
     logWaiver("attempt", { emailHash });
@@ -131,12 +139,12 @@ export const signWaiver = createServerFn({ method: "POST" })
         is_minor: isMinor,
         guardian_name: isMinor ? guardianName : null,
         guardian_relationship: isMinor ? guardianRelationship : null,
-        season: 2026,
-        waiver_version: "gryt-run-club-2026-v1",
+        season: ACTIVE_WAIVER.season,
+        waiver_version: ACTIVE_WAIVER.version,
         user_agent: userAgent,
         ip_hash: ipHash,
       })
-      .select("id, signed_on")
+      .select("id, signed_on, season, waiver_version")
       .single();
 
     if (error) {
@@ -156,7 +164,7 @@ export const signWaiver = createServerFn({ method: "POST" })
       emailHash,
       id: row.id,
       signed_on: row.signed_on,
-      season: 2026,
+      season: row.season,
       durationMs: Date.now() - startedAt,
     });
 
@@ -192,6 +200,7 @@ export const signWaiver = createServerFn({ method: "POST" })
       const { sendInternalTransactionalEmail } = await import(
         "@/lib/email/send-internal.server"
       );
+      const coverage = waiverSeasonInfo(row.season);
       void sendInternalTransactionalEmail({
         templateName: "waiver-confirmation",
         recipientEmail: data.email.trim().toLowerCase(),
@@ -199,6 +208,10 @@ export const signWaiver = createServerFn({ method: "POST" })
         templateData: {
           name: data.full_name.trim(),
           signedOn: row.signed_on,
+          season: row.season,
+          version: row.waiver_version,
+          coverageEndShort: coverage.coverageEndShort,
+          coverageEndLong: coverage.coverageEndLong,
           confirmationId: row.id,
           waiverUrl: "https://grytrunclub.com/waiver",
         },
@@ -217,5 +230,5 @@ export const signWaiver = createServerFn({ method: "POST" })
       });
     }
 
-    return { id: row.id as string, signed_on: row.signed_on as string };
+    return { id: row.id as string, signed_on: row.signed_on as string, season: row.season };
   });
