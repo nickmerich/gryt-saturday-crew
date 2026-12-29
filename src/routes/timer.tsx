@@ -207,11 +207,9 @@ function TimerPage() {
             Event Clock
           </div>
           <div
-            className="font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight"
-            style={{
-              color: startAt === null ? "#a8a39d" : "#89cff0",
-              textShadow: startAt !== null ? "0 0 30px rgba(137,207,240,0.25)" : "none",
-            }}
+            className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
+              startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
+            }`}
           >
             {formatDuration(elapsedMs)}
           </div>
@@ -247,7 +245,7 @@ function TimerPage() {
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 grid gap-10 lg:grid-cols-2">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
         {/* Participants */}
         <section>
           <SectionHeader
@@ -260,24 +258,24 @@ function TimerPage() {
               e.preventDefault();
               addParticipant();
             }}
-            className="mt-6 grid grid-cols-[80px_1fr_auto] gap-2"
+            className="mt-6 grid grid-cols-[80px_minmax(0,1fr)_auto] gap-2"
           >
             <input
               value={bib}
               onChange={(e) => setBib(e.target.value)}
               placeholder="Bib"
-              className="bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
               inputMode="numeric"
             />
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Runner name"
-              className="bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
             />
             <button
               type="submit"
-              className="px-4 py-2 bg-paper text-ink font-condensed uppercase tracking-widest text-xs hover:bg-blue transition-colors"
+              className="min-h-11 px-4 py-2 bg-paper text-ink border border-ink font-condensed uppercase tracking-widest text-xs hover:bg-blue transition-colors"
             >
               Add
             </button>
@@ -301,14 +299,14 @@ function TimerPage() {
                 <button
                   onClick={() => captureFinish(p.id)}
                   disabled={startAt === null}
-                  className="px-3 py-1.5 bg-blue text-ink font-condensed uppercase tracking-widest text-[11px] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
+                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
                 >
                   Finish
                 </button>
                 <button
                   onClick={() => removeParticipant(p.id)}
                   aria-label={`Remove ${p.name}`}
-                  className="text-foreground/60 hover:text-foreground text-lg leading-none px-2"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-lg leading-none"
                 >
                   ×
                 </button>
@@ -324,7 +322,7 @@ function TimerPage() {
 
         {/* Results */}
         <section>
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeader
               eyebrow="02 · Results"
               title={`Finishers (${results.length})`}
@@ -351,7 +349,7 @@ function TimerPage() {
 
 
           <div className="mt-6 border border-foreground/10">
-            <div className="grid grid-cols-[48px_64px_1fr_120px] gap-2 px-4 py-2 bg-background text-[10px] tracking-[0.22em] uppercase text-foreground/70">
+            <div className="grid grid-cols-[40px_56px_minmax(0,1fr)_auto] gap-2 px-4 py-2 bg-background text-[10px] tracking-[0.22em] uppercase text-foreground/70">
               <span>Pl</span>
               <span>Bib</span>
               <span>Name</span>
@@ -366,7 +364,7 @@ function TimerPage() {
               {results.map((p, i) => (
                 <li
                   key={p.id}
-                  className="grid grid-cols-[48px_64px_1fr_120px] gap-2 items-center px-4 py-3"
+                  className="grid grid-cols-[40px_56px_minmax(0,1fr)_auto] gap-2 items-center px-4 py-3"
                 >
                   <span className="font-condensed text-lg text-foreground tabular-nums">
                     {i + 1}
@@ -379,8 +377,9 @@ function TimerPage() {
                     {formatDuration(p.finishMs)}
                     <button
                       onClick={() => undoFinish(p.id)}
-                      className="text-foreground/60 hover:text-foreground text-xs uppercase tracking-widest"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-xs uppercase tracking-widest"
                       title="Undo finish"
+                      aria-label={`Undo finish for ${p.name}`}
                     >
                       ↺
                     </button>
@@ -391,7 +390,7 @@ function TimerPage() {
           </div>
 
           <p className="mt-4 text-[11px] text-foreground/70 leading-relaxed">
-            Local session only — data lives in this browser tab. Export the CSV
+            Local session only. Data lives in this browser tab. Export the CSV
             before closing.
           </p>
         </section>

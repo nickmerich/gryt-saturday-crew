@@ -246,9 +246,7 @@ function CalendarPage() {
             {cells.map((cell, i) => (
               <div
                 key={i}
-                className={`bg-background min-h-[86px] sm:min-h-[104px] p-1 sm:p-2 ${
-                  cell?.run ? "" : "opacity-70"
-                }`}
+                className={`bg-background min-h-[86px] sm:min-h-[104px] p-1 sm:p-2`}
               >
                 {cell && (
                   <>
@@ -256,7 +254,7 @@ function CalendarPage() {
                       className={`text-sm ${
                         cell.isToday
                           ? "inline-flex h-6 w-6 items-center justify-center bg-blue text-ink font-bold"
-                          : "text-foreground/70"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {cell.d}
@@ -291,7 +289,7 @@ function CalendarPage() {
             </a>
             <Link
               to="/faq"
-              className="border border-foreground/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background hover:text-ink transition-colors"
+              className="border border-foreground/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               First time? Read this

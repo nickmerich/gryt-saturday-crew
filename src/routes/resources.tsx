@@ -52,15 +52,8 @@ type Involvement =
 function ResourcesPage() {
   return (
     <>
-      <a
-        href="#resources-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue focus:text-ink focus:text-[12px] focus:tracking-[0.2em] focus:uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
-        style={mono}
-      >
-        Skip to content
-      </a>
+      <SiteNav />
       <main id="resources-main" className="bg-background text-foreground">
-        <SiteNav />
         <div className="mx-auto max-w-[1240px] px-6 lg:px-10 pt-16 md:pt-24 pb-24">
           <Masthead />
           <TwoDoors />
@@ -72,14 +65,14 @@ function ResourcesPage() {
           <ShareYourStory />
           <GetInvolved />
         </div>
-        <SiteFooter />
       </main>
+      <SiteFooter />
     </>
   );
 }
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+  "focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2";
 const focusRingLight =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-blue";
 
@@ -232,14 +225,14 @@ const CONVERSATIONS: Array<{
 function Conversations() {
   return (
     <section className="mb-24 md:mb-32">
-      <div className="flex flex-col md:flex-row gap-12 md:gap-20">
-        <aside className="md:w-1/4 shrink-0">
-          <div className="md:sticky md:top-24">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] gap-12 lg:gap-16">
+        <aside className="min-w-0">
+          <div className="lg:sticky lg:top-24">
             <span className="text-foreground text-[12px] tracking-[0.22em] uppercase mb-4 block" style={mono}>
               § 02
             </span>
             <h2
-              className="uppercase text-[clamp(36px,4.5vw,64px)] leading-[0.9] tracking-tight"
+              className="uppercase text-[clamp(32px,3.6vw,52px)] leading-[0.92] tracking-tight"
               style={{ fontFamily: "var(--font-condensed)" }}
             >
               Conversations
@@ -258,7 +251,7 @@ function Conversations() {
           </div>
         </aside>
 
-        <div className="md:w-3/4 space-y-16 md:space-y-20">
+        <div className="min-w-0 space-y-16 md:space-y-20">
           {CONVERSATIONS.map((c, i) => (
             <article
               key={c.n}
@@ -736,7 +729,7 @@ function GetInvolved() {
 /* ─────────────────────  PARTNER FORM  ────────────────────── */
 
 const swissInput =
-  `w-full bg-background border border-foreground/40 px-4 py-3.5 text-[15px] text-foreground placeholder:text-foreground/55 focus:outline-none focus:border-blue transition-colors ${focusRing}`;
+  `w-full bg-background border border-foreground/40 px-4 py-3.5 text-[15px] text-foreground placeholder:text-foreground/65 focus:border-ink transition-colors ${focusRing}`;
 const swissLabel =
   "block text-[11px] tracking-[0.22em] uppercase text-foreground/85 mb-2";
 
@@ -857,7 +850,7 @@ function PartnerForm() {
           placeholder="Tell us what you have in mind."
         />
       </div>
-      {error && <p role="alert" className="sm:col-span-2 text-[14px] text-red-300">{error}</p>}
+      {error && <p role="alert" className="sm:col-span-2 text-[14px] text-[#b23a2e]">{error}</p>}
       <div className="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
         <p className="text-[12px] tracking-[0.2em] uppercase text-foreground/75" style={mono}>
           Nick reads every note.
@@ -1017,7 +1010,7 @@ function ShareYourStory() {
                   className={`mt-1 h-4 w-4 accent-[var(--blue)] ${focusRing}`} />
                 <span>It's okay to email me about featuring this story.</span>
               </label>
-              {error && <p role="alert" className="sm:col-span-2 text-[14px] text-red-300">{error}</p>}
+              {error && <p role="alert" className="sm:col-span-2 text-[14px] text-[#b23a2e]">{error}</p>}
               <div className="sm:col-span-2">
                 <button type="submit" disabled={submitting}
                   className={`px-7 py-4 min-h-[44px] border border-foreground text-[12px] tracking-[0.22em] uppercase hover:bg-blue hover:border-blue hover:text-ink transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${focusRing}`}

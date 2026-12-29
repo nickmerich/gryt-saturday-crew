@@ -38,7 +38,7 @@ export const Route = createFileRoute("/runs")({
 
 function RunsIndex() {
   const fetchReports = useServerFn(getRunReports);
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryKey: RUN_REPORTS_QUERY_KEY,
     queryFn: () => fetchReports(),
     staleTime: 5 * 60 * 1000,
@@ -46,6 +46,7 @@ function RunsIndex() {
   const reports = data?.reports ?? [];
   const totals = data?.totals;
   const hasData = !!data?.ok && reports.length > 0;
+  const loadFailed = data?.ok === false || (isError && data?.ok !== true);
 
   return (
     <main className="bg-background text-foreground">
@@ -89,6 +90,10 @@ function RunsIndex() {
             <p className="text-foreground/75" role="status">
               Loading reports…
             </p>
+          ) : loadFailed ? (
+            <div role="alert" className="border-l-4 border-amber-500 bg-amber-50 p-6 md:p-8 max-w-[720px]">
+              <p className="font-bold text-[18px]">We couldn't load reports. Try refreshing.</p>
+            </div>
           ) : hasData ? (
             <ol className="grid gap-px bg-foreground/20 border border-foreground/20">
               {reports.map((r) => {

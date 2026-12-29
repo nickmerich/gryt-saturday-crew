@@ -83,7 +83,7 @@ function RunReportPage() {
   // Upcoming until the run has actually finished (Saturday ~8:30 AM).
   const isFuture = date >= nyDateKey() && occurrenceFor(date).status !== "completed";
   const fetchReports = useServerFn(getRunReports);
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryKey: RUN_REPORTS_QUERY_KEY,
     queryFn: () => fetchReports(),
     staleTime: 5 * 60 * 1000,
@@ -121,6 +121,10 @@ function RunReportPage() {
             <p className="mt-10 text-foreground/75" role="status">
               Loading the report…
             </p>
+          ) : data?.ok === false || (isError && data?.ok !== true) ? (
+            <div role="alert" className="mt-10 border-l-4 border-amber-500 bg-amber-50 p-6 md:p-8">
+              <p className="font-bold text-[20px]">We couldn't load reports. Try refreshing.</p>
+            </div>
           ) : report ? (
             <>
               <div

@@ -86,7 +86,7 @@ function SignIn() {
           {status === 'sending' ? 'Sending…' : 'Send magic link'}
         </button>
         {status === 'sent' && <p className="text-xs text-foreground">Check your inbox.</p>}
-        {status === 'error' && <p className="text-xs text-red-400">{msg}</p>}
+        {status === 'error' && <p className="text-xs text-red-700">{msg}</p>}
       </form>
     </div>
   )
@@ -230,7 +230,7 @@ function StravaConnectPage() {
         ) : null}
 
         {config && (!config.clientIdConfigured || !config.clientSecretConfigured) ? (
-          <p className="mt-6 border border-red-400/50 px-4 py-3 text-sm text-red-300">
+          <p className="mt-6 border border-red-700/40 bg-red-50 px-4 py-3 text-sm text-red-800">
             The Strava application ID and secret are not both saved yet. Tell Nick and they can be
             added before you try this.
           </p>
@@ -274,7 +274,7 @@ function StravaConnectPage() {
         ) : null}
 
         {exchange.state === 'error' ? (
-          <p className="mt-8 border border-red-400/50 px-4 py-3 text-sm text-red-300">
+          <p className="mt-8 border border-red-700/40 bg-red-50 px-4 py-3 text-sm text-red-800">
             {exchange.message}
           </p>
         ) : null}

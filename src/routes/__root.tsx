@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { OFFICIAL_SAME_AS } from "@/lib/official-profiles";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
 
 // Kept under 60 characters so the brand and the place both survive in search results.
 export const SITE_TITLE = "GRYT Run Club · Free Pittsburgh Running Group, South Hills";
@@ -189,6 +190,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster position="bottom-right" />
     </QueryClientProvider>
   );
 }
