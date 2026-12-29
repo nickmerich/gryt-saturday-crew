@@ -84,23 +84,27 @@ function AuthPage() {
         </p>
 
         <form onSubmit={submit} className="mt-6 space-y-3">
+          <label htmlFor="sign-in-email" className="block text-sm font-semibold">Email address</label>
           <input
+            id="sign-in-email"
+            autoComplete="email"
+            spellCheck={false}
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue"
+            className="min-h-12 w-full bg-background border border-n-500 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-ink"
           />
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 min-h-12 w-full bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {status === 'sending' ? 'Sending…' : 'Send magic link'}
           </button>
-          {status === 'sent' && <p className="text-xs text-foreground">Check your inbox.</p>}
-          {status === 'error' && <p className="text-xs text-red-400">{msg}</p>}
+          {status === 'sent' && <p role="status" className="text-sm text-foreground">Check your inbox.</p>}
+          {status === 'error' && <p role="alert" className="text-sm text-red-800">{msg}</p>}
         </form>
 
         <div className="mt-6 flex items-center gap-3">
@@ -112,7 +116,7 @@ function AuthPage() {
         <button
           type="button"
           onClick={google}
-          className="mt-4 w-full flex items-center justify-center gap-2 bg-white text-black px-4 py-2.5 text-sm font-medium hover:bg-foreground/90"
+          className="active:translate-y-px motion-reduce:active:translate-y-0 mt-4 min-h-12 w-full flex items-center justify-center gap-2 border border-n-500 bg-white text-ink px-4 py-2.5 text-sm font-medium hover:bg-blue-tint hover:border-ink"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
