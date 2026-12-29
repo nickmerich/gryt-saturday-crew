@@ -201,8 +201,8 @@ function Page() {
               </div>
             </div>
             <div className="self-start px-6 py-10 md:sticky md:top-20 md:p-10 lg:p-14">
-              <p className="font-condensed text-sm tracking-[0.16em]">
-                GRYT · PITTSBURGH · 75 MADE
+              <p className="font-condensed text-base uppercase">
+                Pittsburgh, 75 made
               </p>
               <h1 className="my-5 font-condensed text-5xl font-bold uppercase leading-[0.95] lg:text-6xl">
                 The Pittsburgh GRYT Hat
@@ -244,7 +244,7 @@ function Page() {
                       onChange={() => setFulfillment(value)}
                       className="size-5 accent-white focus-visible:outline-2 focus-visible:outline-white"
                     />
-                    {value === "shipping" ? "US shipping · $5" : "Saturday pickup · Free"}
+                    {value === "shipping" ? "US shipping, $5" : "Saturday pickup, free"}
                   </label>
                 ))}
               </fieldset>

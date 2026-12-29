@@ -193,7 +193,7 @@ export function RecommendationsBar() {
   if (done) {
     return (
       <div role="status" className="border-t border-foreground/15 pt-10 pb-2">
-        <p className="text-base font-semibold text-foreground">THANKS — WE GOT IT.</p>
+        <p className="text-base font-semibold text-foreground">Thanks. We got it.</p>
         <p className="text-sm text-foreground/70 mt-2">
           Nick and Laura read every suggestion.
         </p>
@@ -267,10 +267,10 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
       <div className="mx-auto max-w-[1180px]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
           <div className="col-span-2 min-w-0 md:col-span-1">
-            <GrytBrand size="footer" />
+            <div><GrytBrand size="footer" /></div>
             <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
             <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
-              Pittsburgh, PA · Saturdays · 7 AM · Montour / Peters Trail.
+              Saturdays at 7 AM at 212 Valley Brook Road, McMurray, PA 15317, on the Montour/Peters Trail.
             </p>
             <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
               Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.
@@ -334,7 +334,7 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
           .
         </div>
         <p className="pt-3 text-sm leading-relaxed text-foreground/70">
-          Executive produced by C.Y. Lee ·{" "}
+          Executive produced by C.Y. Lee,{" "}
           <a
             href="https://www.musicnerd.xyz/"
             target="_blank"

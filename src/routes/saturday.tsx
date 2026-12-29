@@ -100,7 +100,7 @@ function SaturdayPage() {
         <section className="border-b border-foreground/15 px-5 py-12 sm:px-12 md:py-16 lg:px-24">
           <div className="mx-auto max-w-[1180px]">
             <div className="eyebrow text-foreground/70 mb-3">
-              GRYT Run #{occ.runNumber} · {dateLong}
+              GRYT Run #{occ.runNumber}, {dateLong}
             </div>
             <h1 className="display-condensed text-[clamp(48px,12vw,96px)] leading-[0.94]">
               THIS SATURDAY. 7 AM.
@@ -250,7 +250,7 @@ function SaturdayPage() {
                   to="/resources/playbooks/saturday-runs-what-to-expect"
                   className="inline-flex min-h-11 items-center text-[14px] font-bold text-foreground underline underline-offset-4 hover:text-foreground/70"
                 >
-                  First Saturday guide →
+                  First Saturday guide
                 </Link>
               </div>
             </div>

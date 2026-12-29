@@ -143,7 +143,7 @@ function AboutPage() {
               RSVP Saturday
             </a>
             <p className="mt-4 text-sm font-semibold text-foreground/80" style={body}>
-              Saturdays, 7 AM · Montour / Peters Trail
+              Saturdays at 7 AM on the Montour/Peters Trail.
             </p>
             <p className="mt-1 text-sm text-foreground/75" style={body}>
               Free runs. All paces. No membership required.

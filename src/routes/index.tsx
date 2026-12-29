@@ -727,7 +727,7 @@ function RSVP() {
             to="/saturday"
             className="mt-5 inline-flex min-h-11 items-center text-[14px] font-semibold text-blue underline underline-offset-4 hover:text-paper transition-colors"
           >
-            See Saturday's run details, weather &amp; post-run coffee →
+            See Saturday's run details, weather &amp; post-run coffee
           </Link>
         </div>
 
@@ -743,7 +743,7 @@ function RSVP() {
               <div className="flex flex-col gap-2 mb-4">
                 <div className="flex items-center gap-3 border-[1.5px] border-ink bg-white px-3.5 py-3">
                   <span aria-hidden="true" className="w-5 h-5 flex items-center justify-center bg-ink text-paper text-[11px]">✓</span>
-                  <span className="text-sm font-semibold text-ink">Saturday · GRYT Run</span>
+                  <span className="text-sm font-semibold text-ink">Saturday GRYT Run</span>
                   <span className="text-xs text-ink/70 ml-auto">7:00 AM</span>
                 </div>
               </div>
@@ -1153,7 +1153,7 @@ function RSVPConfirmation({
             to="/saturday"
             className="text-xs font-bold uppercase tracking-[0.14em] text-ink hover:decoration-ink underline underline-offset-4"
           >
-            Saturday details, weather &amp; coffee →
+            Saturday details, weather &amp; coffee
           </Link>
           {days.map((d) => (
             <a
@@ -1163,7 +1163,7 @@ function RSVPConfirmation({
               rel="noopener"
               className="text-xs font-bold uppercase tracking-[0.14em] text-ink/70 hover:text-ink underline underline-offset-4"
             >
-              Open Saturday on Strava →
+              Open Saturday on Strava ↗
             </a>
           ))}
         </div>
@@ -1377,10 +1377,10 @@ function RunnerHighlights() {
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-foreground/20 pt-6">
           <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
-            <Link to="/resources/people-who-show-up-hileem">Read Hileem’s story <span aria-hidden="true">→</span></Link>
+            <Link to="/resources/people-who-show-up-hileem">Read Hileem’s story</Link>
           </Button>
           <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
-            <Link to="/resources">Explore runner stories <span aria-hidden="true">→</span></Link>
+            <Link to="/resources">Explore runner stories</Link>
           </Button>
         </div>
       </div>

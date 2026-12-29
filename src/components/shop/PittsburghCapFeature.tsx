@@ -32,7 +32,7 @@ export function PittsburghCapFeature({
         />
       </Link>
       <div className="min-w-0 self-center">
-        <p className="eyebrow">GRYT · 75 MADE</p>
+        <p className="eyebrow">75 made</p>
         <h2
           className={`mt-4 font-condensed font-bold uppercase leading-[0.98] ${compact ? "text-4xl" : "text-5xl sm:text-6xl"}`}
         >
