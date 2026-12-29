@@ -12,6 +12,7 @@ import {
   type StravaActivity,
 } from "@/lib/strava.functions";
 import { uploadRecap } from "@/lib/recap-share.functions";
+import { friendlyErrorMessage } from "@/lib/friendly-error";
 import { parseGarminFile, type ParsedActivity } from "@/lib/garmin-parse";
 import {
   CANVAS_H,
@@ -117,7 +118,7 @@ function RecapGeneratorPage() {
       return url;
     } catch (e) {
       setShareState("error");
-      toast.error(e instanceof Error ? e.message : "Couldn't create a link.");
+      toast.error(friendlyErrorMessage(e, "Couldn't create a share link. Please try again."));
       return null;
     }
   }, [uploadRecapFn]);
@@ -183,7 +184,7 @@ function RecapGeneratorPage() {
         setStravaState("ready");
         if (activities.length === 0) toast.message("No recent runs found.");
       } catch (err) {
-        const msg = err instanceof Error ? err.message : "Couldn't load runs.";
+        const msg = friendlyErrorMessage(err, "Couldn't load your runs. Please try again.");
         setStravaError(msg);
         setStravaState("error");
         toast.error(msg);
@@ -230,7 +231,7 @@ function RecapGeneratorPage() {
         setStravaAthlete(result.athlete);
         await loadActivities(result.accessToken);
       } catch (e) {
-        const msg = e instanceof Error ? e.message : "Couldn't connect to Strava.";
+        const msg = friendlyErrorMessage(e, "Couldn't connect to Strava. Please try again.");
         setStravaError(msg);
         setStravaState("error");
         toast.error(msg);
