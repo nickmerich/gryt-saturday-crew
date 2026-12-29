@@ -232,6 +232,17 @@ export const ARTICLES: ArticleMeta[] = [
     "published": "2026-10-29"
   },
   {
+    "slug": "how-to-start-running-when-overweight",
+    "title": "How to Start Running When Overweight: A First Month Plan",
+    "description": "Learn how to start running when overweight with a safe first month plan: medical clearance, walking base, run-walk intervals, and joint-friendly tips.",
+    "topic": "first-run",
+    "minutes": 10,
+    "updated": "2026-12-29",
+    "published": "2026-12-29",
+    "image": "/articles/how-to-start-running-when-overweight.webp",
+    "imageAlt": "A beginner runner in comfortable clothes walking briskly on a packed dirt trail at sunrise"
+  },
+  {
     "slug": "interval-training-for-beginners",
     "title": "Interval Training for Beginners: A Simple Format for Any Trail",
     "description": "Interval training for beginners made simple: a 1:2 format, a landmark version, a hill option, how hard to push, and a 4-week plan you can run on any trail.",
