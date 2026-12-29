@@ -116,10 +116,9 @@ function Page() {
       <Link
         to="/shop/checkout"
         search={{ sku: PITTSBURGH_SKU, quantity, fulfillment }}
-        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 hover:brightness-110"
-        style={{ background: "#E5AF36" }}
+        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 hover:brightness-110 bg-gold"
       >
-        {mobile ? "Get the cap · $30" : "Get the cap"}
+        {mobile ? "Get the hat, $30" : "Get the hat"}
       </Link>
     ) : (
       <button disabled className="min-h-14 w-full border border-current px-6 opacity-70">
@@ -211,7 +210,7 @@ function Page() {
               <p className="mt-2 text-sm leading-relaxed">
                 + $5 US shipping, or free pickup at a Saturday run
               </p>
-              <p role="status" className="mt-6 font-mono text-lg" style={{ color: "#E5AF36" }}>
+              <p role="status" className="mt-6 font-mono text-lg text-gold">
                 {capStockLabel(remaining)}
               </p>
               <label className="mt-6 block">

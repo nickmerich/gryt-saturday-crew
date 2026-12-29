@@ -52,7 +52,7 @@ export function PittsburghCapFeature({
           to="/shop/pittsburgh-cap"
           className="btn-primary mt-7 min-h-14 w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-auto"
         >
-          {homepage ? "Shop the hat" : "See the cap"}
+          {homepage ? "Shop the hat" : "See the hat"}
         </Link>
       </div>
     </section>
