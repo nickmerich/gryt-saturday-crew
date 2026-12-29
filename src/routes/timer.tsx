@@ -247,7 +247,7 @@ function TimerPage() {
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 grid gap-10 lg:grid-cols-2">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
         {/* Participants */}
         <section>
           <SectionHeader
@@ -260,20 +260,20 @@ function TimerPage() {
               e.preventDefault();
               addParticipant();
             }}
-            className="mt-6 grid grid-cols-[80px_1fr_auto] gap-2"
+            className="mt-6 grid grid-cols-[80px_minmax(0,1fr)_auto] gap-2"
           >
             <input
               value={bib}
               onChange={(e) => setBib(e.target.value)}
               placeholder="Bib"
-              className="bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
               inputMode="numeric"
             />
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Runner name"
-              className="bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-foreground/10 px-3 py-2 text-sm focus:outline-none focus:border-blue placeholder:text-foreground/55"
             />
             <button
               type="submit"
@@ -324,7 +324,7 @@ function TimerPage() {
 
         {/* Results */}
         <section>
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeader
               eyebrow="02 · Results"
               title={`Finishers (${results.length})`}
