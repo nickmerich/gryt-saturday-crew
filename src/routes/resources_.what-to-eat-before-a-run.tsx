@@ -2,58 +2,60 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import heroAsset from "@/assets/pre-run-nutrition.png.asset.json";
-import hero768Img from "@/assets/img/pre-run-nutrition-768.webp";
-import heroImg from "@/assets/img/pre-run-nutrition.webp";
+import heroImg from "@/assets/img/what-to-eat-before-a-run.webp";
 
 const SITE = "https://grytrunclub.com";
 const URL = `${SITE}/resources/what-to-eat-before-a-run`;
 const OG_IMAGE = `${SITE}${heroAsset.url}`;
 const TITLE = "What to Eat Before a Run: Timing & Portions · gryt run club";
 const DESCRIPTION =
-  "Pre-run nutrition that actually works: how long before a run to eat, portion sizes, foods that hold up, foods that cause problems, and what to eat after.";
+  "Wondering what should i eat before i run? Get exact timing and portion sizes for easy runs, tempo work, and long runs so you can skip the stomach trouble.";
 const PUBLISHED = "2026-08-31";
+const UPDATED = "2026-12-07";
+const OG_TITLE = "What to Eat Before a Run: Timing and Portions for Every Run Type";
+const OG_DESCRIPTION =
+  "A low-fat, low-fiber meal 3 to 4 hours out plus a small carb snack 30 to 60 minutes before covers most runs. Scale the portions to your distance and effort.";
 
 const SECTIONS: Array<{ id: string; label: string }> = [
-  { id: "one-rule", label: "The One Rule That Covers Most Situations" },
-  { id: "two-three", label: "Eating 2 to 3 Hours Before" },
-  { id: "thirty-sixty", label: "Eating 30 to 60 Minutes Before" },
-  { id: "morning", label: "Running First Thing in the Morning" },
-  { id: "works", label: "Foods That Consistently Work" },
-  { id: "problems", label: "Foods That Tend to Cause Problems" },
-  { id: "hydration", label: "Hydration Is Part of This" },
-  { id: "after", label: "What to Do After the Run" },
-  { id: "bigger-picture", label: "The Bigger Picture" },
+  { id: "start", label: "What Should I Eat Before I Run? Start With the Run Itself" },
+  { id: "timing", label: "How Long Before a Run Should You Eat?" },
+  { id: "carbs", label: "How Many Carbs Do You Need Before Running?" },
+  { id: "simple-vs-complex", label: "Simple vs. Complex Carbs" },
+  { id: "avoid", label: "What Food Should You Avoid Before a Run?" },
+  { id: "sensitive", label: "Sensitive-Stomach and Hot-Weather Plan" },
+  { id: "example", label: "A Worked Example: Saturday 7 AM With GRYT" },
   { id: "faqs", label: "FAQs" },
+  { id: "conclusion", label: "Conclusion" },
 ];
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "What should I eat before a morning run if I don't have much time?",
-    a: "A small, fast-digesting carbohydrate. Half a banana, a piece of toast, or a few dates all work. If your run is under 45 minutes, running on empty is fine too — as long as you ate well the night before.",
+    q: "Is it good to run on an empty stomach?",
+    a: "For a short, easy run of 30 to 45 minutes, yes. Your stored fuel from the night before is usually enough. For anything longer or harder, eat something small first, because running low on carbohydrates makes the effort feel heavier.",
   },
   {
-    q: "How long before a run should I eat a full meal?",
-    a: "At least two hours. Two to three is the standard window where most people can run without GI issues.",
+    q: "What should I eat 30 minutes before a run?",
+    a: "Pick one small, simple, low-fiber carb. Half a banana, a slice of white toast, or a few spoonfuls of applesauce all work. Avoid fat, fiber, and protein this close to the start, since they digest slowly and can sit heavy while you run.",
+  },
+  {
+    q: "What is the 80% rule for running?",
+    a: "There is no single official definition, and people use the phrase in different ways. It usually points to keeping most of your running at an easy, conversational effort. If you can talk in full sentences, you're in the right zone.",
   },
   {
     q: "Can I drink coffee before a run?",
-    a: "Yes, and many runners do. Caffeine can sharpen focus and improve performance. The main thing to watch is drinking it on a completely empty stomach, which causes nausea for some people. Pair it with something small if that's an issue.",
+    a: "Yes, for most people. One cup is usually fine. The trouble comes from several cups or coffee on a totally empty stomach, which can cause nausea or a rush to the bathroom. Pair it with a few bites of toast if that's you.",
   },
   {
-    q: "What foods should I avoid before running?",
-    a: "High-fat foods, high-fiber foods, and anything spicy are the main ones to cut close to a run. They slow digestion or irritate the GI tract during movement. Dairy is worth testing individually — it bothers some runners and not others.",
-  },
-  {
-    q: "Is it okay to run on an empty stomach?",
-    a: "For shorter, easier efforts, yes. Your stored glycogen can carry you through 30 to 45 minutes without a problem. For longer or harder runs, eating something small beforehand helps.",
+    q: "Are gels better than real food before a run?",
+    a: "Not for most pre-run needs. Real food works well for the meal and the snack, and it costs less. Gels and sports drinks earn their place on long runs, where they're easy to carry and swallow while moving. Test any gel on a training day first.",
   },
   {
     q: "What should I eat after a run to recover?",
-    a: "Carbohydrates and protein within 30 to 45 minutes of finishing. Chocolate milk, eggs on toast, a smoothie, or a grain bowl with protein all work. The timing matters more than the exact food.",
+    a: "Combine carbohydrates and protein within 30 to 45 minutes of finishing. Chocolate milk, eggs on toast, a smoothie with protein, or rice with chicken all work. Getting it in soon matters more than the exact food.",
   },
   {
     q: "Does what I eat the night before a morning run matter?",
-    a: "Yes, significantly. Your overnight glycogen stores come from what you ate the day before. A solid dinner with carbohydrates and protein sets you up better than trying to fuel entirely from a pre-run snack at 6 AM.",
+    a: "Yes. Your fuel for an early run comes mostly from the day before. A dinner built around carbs with some protein and little fat sets you up better than a rushed snack at 6 AM.",
   },
 ];
 
@@ -67,18 +69,19 @@ export const Route = createFileRoute("/resources_/what-to-eat-before-a-run")({
         content:
           "what to eat before a run, pre-run nutrition, running fueling, morning run empty stomach, pre run snack, runner hydration, Pittsburgh run club",
       },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: OG_TITLE },
+      { property: "og:description", content: OG_DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "og:url", content: URL },
       { property: "og:site_name", content: "gryt run club" },
       { property: "og:image", content: OG_IMAGE },
       { property: "article:published_time", content: PUBLISHED },
+      { property: "article:modified_time", content: UPDATED },
       { property: "article:author", content: "Nick Merich" },
       { property: "article:section", content: "Training" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:title", content: OG_TITLE },
+      { name: "twitter:description", content: OG_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -88,11 +91,10 @@ export const Route = createFileRoute("/resources_/what-to-eat-before-a-run")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
-          headline:
-            "What to Eat Before a Run: Timing, Portions, and Foods That Work",
+          headline: OG_TITLE,
           description: DESCRIPTION,
           datePublished: PUBLISHED,
-          dateModified: PUBLISHED,
+          dateModified: UPDATED,
           author: { "@type": "Person", name: "Nick Merich" },
           publisher: {
             "@type": "Organization",
@@ -131,6 +133,9 @@ export const Route = createFileRoute("/resources_/what-to-eat-before-a-run")({
   component: PreRunNutritionPage,
 });
 
+const LINK =
+  "text-foreground underline underline-offset-4 hover:text-foreground transition-colors";
+
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <h2 id={id} className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">
@@ -161,22 +166,25 @@ function PreRunNutritionPage() {
           >
             ← All resources
           </Link>
-          <p className="eyebrow text-foreground mt-8 mb-5">TRAINING · 7 MIN READ</p>
+          <p className="eyebrow text-foreground mt-8 mb-5">TRAINING · 8 MIN READ</p>
           <h1 className="display-condensed uppercase text-[clamp(38px,6.4vw,88px)] leading-[0.95]">
-            What to Eat Before a Run: Timing, Portions, and Foods That Work
+            What to Eat Before a Run: Timing &amp; Portions
           </h1>
+          <p className="mt-4 text-foreground/60 text-sm italic">
+            Updated December 7, 2026
+          </p>
           <p className="mt-7 text-foreground/75 text-lg md:text-xl leading-[1.55]">
-            Most pre-run nutrition mistakes aren't about eating the wrong thing.
-            They're about eating the right thing at the wrong time.
+            If you're asking what should I eat before I run, the short answer is
+            a balanced, low-fat, low-fiber meal 3 to 4 hours out, plus a small
+            carb snack like a banana or toast 30 to 60 minutes before if you
+            need it. Scale the portion to how far and how hard you're running,
+            and skip high-fat, high-fiber, and spicy foods that cause stomach
+            trouble.
           </p>
 
           <img
             src={heroImg}
-            srcSet={`${hero768Img} 768w, ${heroImg} 1536w`}
-            sizes="(max-width: 808px) 100vw, 760px"
-            alt="Runner heading toward the Pittsburgh skyline surrounded by pre-run foods: banana, toast with peanut butter, rice and chicken, energy bar, dates and chews"
-            width={1536}
-            height={1024}
+            alt="Banana, white toast, and a bowl of oatmeal laid out on a counter as simple pre-run foods"
             loading="lazy"
             className="mt-10 w-full border border-foreground/15"
           />
@@ -202,191 +210,265 @@ function PreRunNutritionPage() {
 
           <div className="mt-12 space-y-5 text-foreground/85 text-[16px] md:text-[17px] leading-[1.7]">
             <p>
-              Get the timing off and a perfectly fine meal becomes a side stitch
-              at mile two. Get the portions wrong and you're either dragging
-              through the first half or making an unplanned stop before you've
-              even warmed up. This guide covers both — plus the foods that
-              actually hold up when you're moving.
+              Most pre-run problems come from timing and portions, not from the
+              food itself. A fine meal eaten too late turns into a side stitch
+              at mile two.
+            </p>
+            <p>
+              <a href="https://grytrunclub.com/" className={LINK}>
+                GRYT Run Club
+              </a>{" "}
+              is a free, in-person running group that meets every Saturday at 7
+              AM on the Montour/Peters Trail in McMurray, PA, so this guide is
+              built around real early-morning runs. Work through the steps in
+              order.
             </p>
 
-            <H2 id="one-rule">The One Rule That Covers Most Situations</H2>
-            <p className="border-l-2 border-blue pl-5 italic text-foreground/90">
-              The further out you eat, the more you can eat. The closer to your
-              run, the simpler and smaller it needs to be.
-            </p>
-            <p>That's it. Everything else is a variation on that principle.</p>
+            <H2 id="start">What Should I Eat Before I Run? Start With the Run Itself</H2>
             <p>
-              Two to three hours out? You can eat a full, balanced meal — carbs,
-              protein, a little fat, vegetables. Your body has time to process
-              it. Thirty to 45 minutes out? Keep it small and mostly
-              carbohydrate-based. Less than 20 minutes? You're probably better
-              off running on empty or grabbing a few quick bites.
+              Your fueling plan starts with the run, not the menu. Before you
+              pick a food, decide how long you'll be out and how hard you'll
+              push. Everything else follows from that.
             </p>
-
-            <H2 id="two-three">Eating 2 to 3 Hours Before</H2>
-            <p>
-              This is the sweet spot for most people. A meal at this window
-              gives you fuel without the discomfort of running on a full
-              stomach.
-            </p>
-            <p className="text-foreground font-bold">What works here:</p>
+            <p>Use this rule of thumb for each run type:</p>
             <Bullets
               items={[
-                "Oatmeal with banana and a little honey",
-                "Rice with chicken or eggs",
-                "Toast with peanut butter and a piece of fruit",
-                "A bowl of pasta or a grain bowl with lean protein",
+                "Easy run, under 45 minutes: You need very little. A small snack or nothing at all works for most people.",
+                "Intervals or tempo work: Hard effort asks more of your stomach and your legs. Eat a proper meal 3 to 4 hours out, then a small, simple carb snack closer to the start.",
+                "Long run, beyond 60 to 90 minutes: Start fueled and plan to eat during the run too. We cover that number below.",
               ]}
             />
             <p>
-              Keep fat and fiber moderate. Both slow digestion — useful at
-              dinner, not when you're about to run. You don't need to eliminate
-              them, just don't make them the centerpiece.
-            </p>
-            <p>
-              Portion-wise, think normal and comfortable. Not a feast, not a
-              snack. Something you'd eat for lunch and feel good two hours
-              later.
-            </p>
-
-            <H2 id="thirty-sixty">Eating 30 to 60 Minutes Before</H2>
-            <p>
-              You need something, but not much. The goal is a quick carbohydrate
-              source your body can access fast without sitting heavy in your
-              stomach.
-            </p>
-            <p className="text-foreground font-bold">What works:</p>
-            <Bullets
-              items={[
-                "Half a banana",
-                "A slice of toast with a thin layer of peanut butter",
-                "A small handful of pretzels or crackers",
-                "A date or two",
-                "A small cup of applesauce",
-              ]}
-            />
-            <p>
-              What doesn't: anything high in fat, high in fiber, or high in
-              protein. Those macronutrients take longer to digest. A handful of
-              almonds sounds reasonable until you're a mile in and your stomach
-              disagrees.
-            </p>
-            <p>
-              Keep the portion small — 150 to 200 calories is usually enough.
-              You're taking the edge off hunger, not fueling a marathon.
-            </p>
-
-            <H2 id="morning">Running First Thing in the Morning</H2>
-            <p>
-              Early morning runs are their own category. If you're heading out
-              within 20 to 30 minutes of waking up, you probably don't have time
-              for a real meal — and your body may not want one.
-            </p>
-            <p>
-              For shorter runs under 45 minutes, most people do fine on empty.
-              Your glycogen stores from the night before are usually sufficient.
-            </p>
-            <p>
-              For longer or harder efforts, a small, fast-digesting carb helps.
-              A few bites of banana, a piece of toast, a gel — something that
-              takes five minutes to eat and doesn't ask much of your stomach.
-            </p>
-            <p>
-              If you're showing up with the GRYT crew on Saturday mornings, the
-              7 AM start at the Montour/Peters Trail means you're either eating
-              before 6:30 or skipping the pre-run meal entirely. Both are fine.
-              What matters is that you ate well the night before and you're not
-              showing up dehydrated.
-            </p>
-
-            <H2 id="works">Foods That Consistently Work</H2>
-            <p>These aren't exotic. They're reliable.</p>
-            <Bullets
-              items={[
-                "Bananas. Easy to digest, fast carbohydrates, a little potassium. The default pre-run food for a reason.",
-                "Toast or white bread. Low fiber, quick energy. Not glamorous, but effective.",
-                "Oatmeal. Works well at the two-to-three-hour window. Fills you up without sitting like a brick.",
-                "Rice. Same idea as oatmeal — mild, digestible, solid carbohydrate source.",
-                "Dates. Dense carbohydrates in a small package. Two or three before a run is a legitimate strategy.",
-                "Sports drinks or diluted juice. If your stomach doesn't tolerate solids before running, liquid carbohydrates are a real option.",
-              ]}
-            />
-
-            <H2 id="problems">Foods That Tend to Cause Problems</H2>
-            <Bullets
-              items={[
-                "High-fat meals. Fat slows gastric emptying. A burger two hours before a run is a gamble.",
-                "High-fiber foods. Beans, raw vegetables, bran cereals — all good for you, all bad timing before a run.",
-                "Dairy (for some people). Not universal, but a meaningful number of runners find that milk, cheese, or yogurt before a run causes GI distress. If this is you, you already know.",
-                "Spicy food. Fine in general, risky before movement.",
-                "Caffeine on an empty stomach. Coffee before a run is common and often fine, but on a completely empty stomach it can cause nausea for some people. Pair it with something small if that's you.",
-              ]}
-            />
-
-            <H2 id="hydration">Hydration Is Part of This</H2>
-            <p>
-              You can eat perfectly and still feel terrible if you're
-              dehydrated. Water affects how your body processes food and how
-              your muscles perform.
-            </p>
-            <p>
-              The simple version: drink water consistently throughout the day
-              before a run. Don't try to catch up by chugging 16 ounces right
-              before you head out — that just sloshes around.
-            </p>
-            <p>
-              If your urine is pale yellow before you start, you're in a good
-              place. If it's dark, drink more water. Not a sports drink. Just
-              water.
-            </p>
-
-            <H2 id="after">What to Do After the Run</H2>
-            <p>
-              Post-run nutrition matters too, especially if you're running
-              consistently. Within 30 to 45 minutes of finishing, a combination
-              of carbohydrates and protein helps your muscles recover and
-              refuel.
-            </p>
-            <p>
-              It doesn't need to be complicated. Chocolate milk, eggs on toast,
-              a smoothie with protein, rice and chicken — all of these work. The
-              timing matters more than the specific food.
-            </p>
-            <p>
-              If you're logging your runs and want to track how nutrition
-              affects your performance,{" "}
+              Easy running means you can hold a conversation the whole way.
+              That's most of what happens on a Saturday with the crew, and it's
+              why a big pre-run meal usually isn't needed. If you're not sure
+              whether your pace counts as easy, our guide on{" "}
               <Link
-                to="/resources/recap"
-                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+                to="/resources/articles/$slug"
+                params={{ slug: "easy-run-pace" }}
+                className={LINK}
               >
-                creating a run recap
+                easy run pace
               </Link>{" "}
-              after each session gives you something real to look back on.
+              walks through how to tell.
             </p>
 
-            <H2 id="bigger-picture">The Bigger Picture</H2>
+            <H2 id="timing">How Long Before a Run Should You Eat?</H2>
             <p>
-              Pre-run nutrition is one variable. It matters, but it doesn't
-              override sleep, training load, stress, or hydration. A perfectly
-              timed banana won't save a run when you've slept four hours and
-              skipped water all day.
+              The further out you eat, the more you can eat. The closer you get
+              to the start, the smaller and simpler it needs to be.
             </p>
             <p>
-              Get the basics right consistently. Eat real food. Hydrate. Give
-              yourself enough time between meals and effort. The details refine
-              from there.
+              Finish a full meal 3 to 4 hours before you run. That gives your
+              stomach time to empty, so the food becomes fuel instead of weight.
+              Think rice with eggs, oatmeal with a banana, or pasta with lean
+              protein. Keep fat and fiber low, since both slow digestion.
             </p>
             <p>
-              If you're newer to running or coming back after a break, the{" "}
+              Then check the clock. If it has been more than 3 to 4 hours since
+              you last ate, add a small carbohydrate snack 30 to 60 minutes
+              before you start. Half a banana, a slice of white toast, or a few
+              spoonfuls of applesauce all do the job. If you ate recently, skip
+              the snack.
+            </p>
+            <p>Here's how the windows compare:</p>
+            <Bullets
+              items={[
+                "3 to 4 hours out: a full, balanced meal",
+                "30 to 60 minutes out: a small, simple carb snack, only if you need it",
+                "Under 20 minutes: a few quick bites at most, or nothing for an easy run",
+              ]}
+            />
+            <p>
+              Time of day changes the math too. If you run at dawn, your "3 to 4
+              hours out" meal is last night's dinner. Our piece on the{" "}
               <Link
-                to="/resources/playbooks"
-                className="text-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+                to="/resources/articles/$slug"
+                params={{ slug: "best-time-of-day-to-run" }}
+                className={LINK}
               >
+                best time of day to run
+              </Link>{" "}
+              covers how to plan around that.
+            </p>
+
+            <H2 id="carbs">How Many Carbs Do You Need Before Running?</H2>
+            <p>
+              Carbohydrates are your main running fuel, and most runners don't
+              eat enough of them. Johns Hopkins Medicine recommends that people
+              who run regularly get 60% to 70% of their daily calories from
+              carbohydrates. Research cited by USU Extension found that up to
+              80% of endurance runners fail to eat enough carbohydrates for
+              their training.
+            </p>
+            <p>
+              Portions follow the same logic as timing. Scale them to your body
+              size and the length of the run:
+            </p>
+            <Bullets
+              items={[
+                "Short, easy run: a small snack is plenty. Your body already holds enough stored fuel for 30 to 45 minutes.",
+                "Harder or longer effort: a moderate meal 3 to 4 hours out, built around carbs, with a little protein.",
+                "Bigger body, longer run: a larger portion. Someone running 90 minutes needs more than someone jogging 30.",
+              ]}
+            />
+            <p>
+              Don't try to hit an exact number before a run. Aim for a meal that
+              leaves you comfortable, not stuffed, and a snack that takes the
+              edge off hunger.
+            </p>
+            <p>
+              What about running on an empty stomach? For a short, easy run,
+              it's fine. If you're out the door within 20 to 30 minutes of
+              waking up for a 30 to 45 minute jog, a few bites of something
+              simple is optional. For anything longer or harder, eat first.
+            </p>
+
+            <H2 id="simple-vs-complex">
+              Simple vs. Complex Carbs: What to Eat 30 Minutes vs. 3 Hours Before
+            </H2>
+            <p>
+              Simple, low-fiber carbs belong in the last hour before a run, and
+              complex carbs belong in the meal 3 to 4 hours out. Simple carbs
+              digest fast and leave your stomach quickly. Complex carbs digest
+              slowly and give steadier fuel, which is why they need more lead
+              time.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-[15px] border border-foreground/15">
+                <thead>
+                  <tr className="border-b border-foreground/15 bg-foreground/5">
+                    <th className="p-3"></th>
+                    <th className="p-3">Simple, low-fiber carbs</th>
+                    <th className="p-3">Complex carbs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["When to eat", "30 to 60 minutes out", "3 to 4 hours out"],
+                    ["Portion", "Small, a few bites", "A full meal"],
+                    [
+                      "Examples",
+                      "Banana, white toast, applesauce, pretzels, dates",
+                      "Oatmeal, brown rice, whole-grain pasta, sweet potato",
+                    ],
+                    [
+                      "Why",
+                      "Fast to digest, light on the stomach",
+                      "Slower digestion, longer-lasting fuel",
+                    ],
+                  ].map((row) => (
+                    <tr key={row[0]} className="border-b border-foreground/15 align-top">
+                      <th scope="row" className="p-3 font-bold">{row[0]}</th>
+                      <td className="p-3">{row[1]}</td>
+                      <td className="p-3">{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              So what should you eat 30 minutes before a run? Pick one simple
+              carb and keep it small: half a banana, a slice of white toast, or
+              a few spoonfuls of applesauce. Skip anything with much fat, fiber,
+              or protein.
+            </p>
+            <p>
+              What about gels and sports drinks versus real food? Real food is
+              cheaper and works well for the pre-run snack and the meal. Gels
+              and drinks earn their place in long runs, because they're easy to
+              carry and easy to swallow while moving. Some runners with touchy
+              stomachs tolerate a liquid better than a solid before a run, so a
+              diluted sports drink can be a smart choice. Try either one on a
+              training day first.
+            </p>
+
+            <H2 id="avoid">What Food Should You Avoid Before a Run?</H2>
+            <p>
+              Avoid anything that slows digestion or irritates your gut,
+              especially in the last few hours.
+            </p>
+            <Bullets
+              items={[
+                "High-fat foods. Fat slows stomach emptying. A burger or a pile of cheese two hours out is a gamble. Keep fat light, like a thin layer of peanut butter, not a spoonful.",
+                "High-fiber foods. Beans, raw vegetables, and bran cereal are great at dinner and rough at mile two. Save them for after the run.",
+                "Spicy food. Fine most days, risky when your body is bouncing for an hour.",
+                "Dairy, for some people. Milk, yogurt, and cheese cause stomach trouble for a lot of runners and none for others. If you know it bothers you, skip it beforehand.",
+                "Too much caffeine. One coffee is fine for most people. Several cups, or coffee on a completely empty stomach, can bring on nausea or a rush to the bathroom. Pair it with a few bites of toast.",
+                "Anything new. Race day and group-run mornings are the wrong time to test a new food.",
+              ]}
+            />
+            <p>
+              The fix for almost all of it is simple: swap the problem food for
+              a plain, low-fiber carb and move the big meal earlier. Skip the
+              almonds. Eat the banana.
+            </p>
+
+            <H2 id="sensitive">A Sensitive-Stomach and Hot-Weather Fueling Plan</H2>
+            <p>
+              If your stomach acts up on runs, shrink everything and simplify
+              it. Eat your full meal at the far end of the window, closer to 4
+              hours out. Keep it plain: white rice, eggs, white toast, a banana.
+              Then use liquid carbs for the last hour, like a diluted sports
+              drink or juice, in small sips.
+            </p>
+            <p>
+              Heat changes the picture. When it's hot and humid, you sweat more,
+              so you need more fluid, and a heavy meal sits worse in your
+              stomach. Drink water steadily through the day before a run instead
+              of chugging right before the start. Pale-yellow urine is a good
+              sign.
+            </p>
+            <p>
+              More isn't always better, though. Testing at the finish of the
+              Boston Marathon found hyponatremia, a dangerous drop in blood
+              sodium, in 13% of runners (2026, vendor-reported). Drinking far
+              past thirst is one way to get there. Drink to thirst, and on long,
+              hot runs, include some sodium through a sports drink or salty
+              snack.
+            </p>
+
+            <H2 id="example">
+              A Worked Example: Fueling for a Saturday 7 AM Run With GRYT Run Club
+            </H2>
+            <p>
+              Here's what a real Saturday looks like. GRYT Run Club has no
+              training plans and no meal plans, so treat this as one way to do
+              it, not a rule.
+            </p>
+            <p>
+              <strong className="text-foreground">Friday dinner.</strong> Rice
+              or pasta with chicken or eggs, a little olive oil, and cooked
+              vegetables. This is your fuel for the morning.
+            </p>
+            <p>
+              <strong className="text-foreground">Saturday, 6:15 AM.</strong>{" "}
+              Eat a small snack, like half a banana or a slice of white toast.
+              You're out the door by 6:45.
+            </p>
+            <p>
+              <strong className="text-foreground">7:00 AM.</strong> About 4
+              miles on the Montour/Peters Trail at an easy effort. You can talk
+              the whole way, so a light stomach is all you need.
+            </p>
+            <p>
+              <strong className="text-foreground">After.</strong> Coffee in the
+              parking lot, then a real breakfast with carbs and protein. Eggs on
+              toast works.
+            </p>
+            <p>
+              Easy effort is the point. Most of your miles should feel
+              conversational, and that's why a big pre-run meal isn't needed.
+              Afterward, a{" "}
+              <Link to="/resources/recap" className={LINK}>
+                run recap
+              </Link>{" "}
+              helps you note what you ate and how the run felt, so you can
+              adjust. The{" "}
+              <Link to="/resources/playbooks" className={LINK}>
                 GRYT playbooks
               </Link>{" "}
-              cover the practical side of building a consistent running habit —
-              including what actually matters in the early weeks versus what you
-              can figure out later.
+              cover the rest of building the habit.
             </p>
 
             <H2 id="faqs">FAQs</H2>
@@ -401,14 +483,19 @@ function PreRunNutritionPage() {
               ))}
             </div>
 
-            <p className="text-foreground text-lg md:text-xl font-bold mt-12">
-              Consistency compounds. That includes how you fuel. Get the timing
-              and portions right a few times and it stops being something you
-              think about — it just becomes part of how you run.
+            <H2 id="conclusion">Conclusion</H2>
+            <p>
+              Most pre-run trouble comes down to timing and portions. Eat a
+              low-fat, low-fiber meal 3 to 4 hours out, add a small simple carb
+              30 to 60 minutes before if you need it, and skip the foods that
+              slow your stomach down.
             </p>
             <p>
-              Show up when you're ready to run with people who take the same
-              approach to everything else.
+              Before your next run, pick one change and test it on an easy day:
+              move your meal earlier, or swap in a banana for whatever was
+              bothering you. Write down how it felt, and keep what works. Over a
+              few weeks you'll build a pre-run routine that fits your stomach,
+              your schedule, and the kind of run you're doing.
             </p>
           </div>
 

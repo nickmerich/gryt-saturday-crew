@@ -285,8 +285,8 @@ export const LIBRARY: LibraryEntry[] = [
     to: "/resources/what-to-eat-before-a-run",
     topic: "fuel",
     kind: "guide",
-    minutes: 7,
-    updated: "2026-08-31",
+    minutes: 8,
+    updated: "2026-12-07",
   },
 
   // ── Community & local ──────────────────────────────────
