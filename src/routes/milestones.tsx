@@ -68,13 +68,14 @@ export const Route = createFileRoute("/milestones")({
 
 function MilestonesPage() {
   const fetchReports = useServerFn(getRunReports);
-  const { data } = useQuery({
+  const { data, isError } = useQuery({
     queryKey: RUN_REPORTS_QUERY_KEY,
     queryFn: () => fetchReports(),
     staleTime: 5 * 60 * 1000,
   });
   const counts = new Map((data?.ok ? data.totals.clubCounts : []).map((c) => [c.milestone, c.members]));
   const trackedSince = data?.ok ? data.totals.trackedSince : null;
+  const loadFailed = isError || data?.ok === false;
 
   return (
     <main className="bg-background text-foreground">
@@ -98,6 +99,11 @@ function MilestonesPage() {
           <h2 id="tiers" className="sr-only">
             Milestones
           </h2>
+          {loadFailed ? (
+            <div role="alert" className="mb-8 border-l-4 border-amber-500 bg-amber-50 px-5 py-4 max-w-[720px]">
+              <p className="font-bold">We couldn't load reports. Try refreshing.</p>
+            </div>
+          ) : null}
           <ol className="grid gap-px bg-foreground/20 border border-foreground/20 sm:grid-cols-2 lg:grid-cols-5">
             {MILESTONES.map((m) => {
               const members = counts.get(m) ?? 0;
@@ -110,7 +116,7 @@ function MilestonesPage() {
                     <p className="mt-4 text-[12px] tracking-[0.16em] uppercase text-foreground font-mono">
                       {plural(members, "member", "members")}
                     </p>
-                  ) : (
+                  ) : loadFailed ? null : (
                     <p className="mt-4 text-[12px] tracking-[0.16em] uppercase text-foreground/70 font-mono">Be the first</p>
                   )}
                 </li>
@@ -251,9 +257,11 @@ function Lookup() {
                 return (
                   <span
                     key={m}
-                    className={`px-3 py-1.5 text-[13px] border ${earned ? "bg-blue text-ink border-blue font-bold" : "border-foreground/25 text-foreground/70"}`}
+                    className={`px-3 py-1.5 text-[13px] border ${earned ? "bg-blue text-ink border-ink font-bold" : "border-foreground/25 text-foreground/70"}`}
                   >
+                    {earned ? <span aria-hidden="true">✓ </span> : null}
                     {m}
+                    <span className="sr-only">{earned ? " earned" : " not yet"}</span>
                   </span>
                 );
               })}

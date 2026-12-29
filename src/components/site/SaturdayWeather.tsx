@@ -20,11 +20,11 @@ function Stat({
     <div
       className={`border p-3 sm:p-5 min-w-0 ${hot ? "border-blue bg-blue/10" : "border-foreground/20 bg-background/50"}`}
     >
-      <div className="flex items-center gap-2 text-foreground [&>svg]:hidden sm:[&>svg]:block">
+      <div className="flex min-h-7 items-start gap-2 text-foreground sm:min-h-0 sm:items-center [&>svg]:hidden sm:[&>svg]:block">
         {icon}
-        <span className="text-[9px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.2em] uppercase leading-tight">{label}</span>
+        <span className="text-[11px] tracking-[0.12em] sm:tracking-[0.2em] uppercase leading-tight">{label}</span>
       </div>
-      <div className="display-condensed mt-2 text-[clamp(28px,8vw,48px)] leading-[0.95]">
+      <div className="display-condensed mt-2 text-[clamp(28px,8vw,48px)] leading-[0.95] tabular-nums">
         {value}
       </div>
       {sub ? <div className="mt-1 text-[12px] text-foreground/75">{sub}</div> : null}
@@ -73,7 +73,7 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
         </p>
 
         {isPending ? (
-          <div className="mt-8 h-[120px] border border-foreground/15 bg-background/40 animate-pulse" />
+          <div className="mt-8 h-[120px] border border-foreground/15 bg-background/40 animate-pulse motion-reduce:animate-none" />
         ) : isError || !data?.available ? (
           <div className="mt-8 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/70">
             Forecast isn't out for that Saturday yet. Check back midweek. The run goes either

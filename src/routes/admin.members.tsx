@@ -70,7 +70,7 @@ function SignInForm({ onSent }: { onSent: () => void }) {
           {status === 'sending' ? 'Sending…' : 'Send magic link'}
         </button>
         {status === 'sent' && <p className="text-xs text-foreground">Check your inbox.</p>}
-        {status === 'error' && <p className="text-xs text-red-400">{msg}</p>}
+        {status === 'error' && <p className="text-xs text-red-700">{msg}</p>}
       </form>
 
       <div className="mt-6 flex items-center gap-3">
@@ -91,7 +91,7 @@ function SignInForm({ onSent }: { onSent: () => void }) {
             setMsg(result.error.message ?? 'Google sign-in failed')
           }
         }}
-        className="mt-4 w-full flex items-center justify-center gap-2 bg-white text-black px-4 py-2.5 text-sm font-medium hover:bg-foreground/90"
+        className="mt-4 w-full flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -113,7 +113,7 @@ function SignInForm({ onSent }: { onSent: () => void }) {
             setMsg(result.error.message ?? 'Apple sign-in failed')
           }
         }}
-        className="mt-2 w-full flex items-center justify-center gap-2 bg-white text-black px-4 py-2.5 text-sm font-medium hover:bg-foreground/90"
+        className="mt-2 w-full flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
@@ -138,7 +138,7 @@ function SyncStatusPill({ status }: { status: MemberSyncStatus | undefined }) {
       </div>
       <div className="text-muted-foreground">Source: {status.sync_source ?? '—'}</div>
       {flags.length > 0 && (
-        <div className="text-yellow-300 font-medium">{flags.join(' · ')}</div>
+        <div className="text-amber-900 font-medium">{flags.join(' · ')}</div>
       )}
     </div>
   )
@@ -159,7 +159,7 @@ function MemberRow({ m }: { m: CanonicalMember }) {
   if (sync?.review_needed) issues.push('Review')
 
   return (
-    <tr className={`border-b border-foreground/5 ${issues.length > 0 ? 'bg-yellow-500/5' : ''}`}>
+    <tr className={`border-b border-foreground/5 ${issues.length > 0 ? 'bg-amber-50' : ''}`}>
       <td className="py-3 px-3 align-top">
         <div className="font-medium">{m.full_name || '(no name)'}</div>
         <div className="text-[11px] font-mono text-muted-foreground">{m.canonical_member_key}</div>
@@ -177,11 +177,11 @@ function MemberRow({ m }: { m: CanonicalMember }) {
       </td>
       <td className="py-3 px-3 align-top">
         {issues.length === 0 ? (
-          <span className="text-xs text-green-400">OK</span>
+          <span className="text-xs text-green-800">OK</span>
         ) : (
           <div className="flex flex-wrap gap-1">
             {issues.map((i) => (
-              <span key={i} className="text-[10px] uppercase tracking-wider bg-yellow-500/20 text-yellow-200 px-1.5 py-0.5">
+              <span key={i} className="text-xs uppercase tracking-wider border border-amber-700/40 bg-amber-100 text-amber-900 px-1.5 py-0.5">
                 {i}
               </span>
             ))}
@@ -276,7 +276,7 @@ function AdminMembersPage() {
 
       {isLoading && <div className="p-12 text-muted-foreground">Loading from Notion…</div>}
       {error && !forbidden && !unauthorized && (
-        <div className="p-12 text-red-400">{(error as Error).message}</div>
+        <div className="p-12 text-red-700">{(error as Error).message}</div>
       )}
 
       {data && (
