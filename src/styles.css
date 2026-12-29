@@ -278,17 +278,12 @@ body.photos-color .photo-hover:hover {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(300%); }
   }
-
-  /* ---- Slice B (taste pass): button sizes. Owned by slice B; A2 leaves this block alone.
-     Two recipes site-wide: .btn-primary for the main action, .btn-ghost for the
-     second one. .btn-sm is the compact size of either. ---- */
-  .btn-sm { padding: 0.625rem 1.125rem; font-size: 0.9375rem; min-height: 2.75rem; }
-  /* ---- end Slice B block ---- */
 }
 
 /* Baby-blue fills on buttons, chips and banners stay flat. Only section-sized
    blue surfaces carry the dotted grid, drawn in CSS so it never shows tile
-   seams (the old 220px image tile had a baked-in gradient that striped). */
+   seams (the old 220px image tile had a baked-in gradient that striped).
+   .bg-blue-texture sets only the dot pattern; pair it with bg-blue for the fill. */
 section.bg-blue,
 .bg-blue-texture {
   background-image: radial-gradient(rgb(10 10 10 / 0.1) 1px, transparent 1.4px);
