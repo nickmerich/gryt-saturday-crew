@@ -57,9 +57,9 @@
   --border: rgba(17, 17, 17, 0.12);
   --ring: #111111;
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-gryt-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-gryt-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-gryt-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root { color-scheme: light; }
@@ -377,10 +377,10 @@ body.photos-color .photo-hover:hover {
   to { opacity: 1; transform: scale(1); }
 }
 .rsvp-confirm-in {
-  animation: rsvp-confirm-in 220ms var(--ease-out) both;
+  animation: rsvp-confirm-in 220ms var(--ease-gryt-out) both;
 }
 .rsvp-check-pop {
-  animation: rsvp-check-pop 200ms var(--ease-out) 80ms both;
+  animation: rsvp-check-pop 200ms var(--ease-gryt-out) 80ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .rsvp-confirm-in,
