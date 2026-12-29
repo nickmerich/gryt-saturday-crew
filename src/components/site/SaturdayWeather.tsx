@@ -95,10 +95,19 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
               Try again
             </button>
           </div>
-        ) : viewState === "not-out-yet" ? (
-          <div className="mt-8 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/70">
-            Forecast isn't out for that Saturday yet. Check back midweek. The run goes either
-            way.
+        ) : viewState === "unavailable" ? (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/70">
+            <span>
+              Saturday's forecast isn't available right now. Check back closer to Saturday. The run
+              goes either way.
+            </span>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="border border-foreground/30 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-foreground hover:bg-foreground hover:text-background transition-colors"
+            >
+              Try again
+            </button>
           </div>
         ) : (
           <>

@@ -1,8 +1,8 @@
-export type WeatherViewState = "loading" | "error" | "not-out-yet" | "ready";
+export type WeatherViewState = "loading" | "error" | "unavailable" | "ready";
 
 /**
- * Separate a failed forecast request from a forecast window that has not
- * reached the target Saturday yet.
+ * Separate a failed forecast query from a response where forecast data is
+ * unavailable (either outside the NWS 7-day window or an upstream NWS miss).
  */
 export function resolveWeatherState(input: {
   isPending: boolean;
@@ -11,6 +11,6 @@ export function resolveWeatherState(input: {
 }): WeatherViewState {
   if (input.isPending) return "loading";
   if (input.isError) return "error";
-  if (!input.available) return "not-out-yet";
+  if (!input.available) return "unavailable";
   return "ready";
 }

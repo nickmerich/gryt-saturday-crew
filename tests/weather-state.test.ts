@@ -17,9 +17,9 @@ describe("resolveWeatherState", () => {
     );
   });
 
-  it("returns not-out-yet when the query succeeds but the forecast window has not reached Saturday", () => {
+  it("returns unavailable when the query succeeds without forecast data", () => {
     expect(resolveWeatherState({ isPending: false, isError: false, available: false })).toBe(
-      "not-out-yet",
+      "unavailable",
     );
   });
 
