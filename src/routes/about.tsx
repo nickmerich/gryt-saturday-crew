@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteNav, SiteFooter, MissionStamp } from "@/components/site/Chrome";
+import { SiteNav, SiteFooter, MissionStamp, RecommendationsBar } from "@/components/site/Chrome";
 import mountain650Img from "@/assets/img/founders-mountain-650.webp";
 import mountainImg from "@/assets/img/founders-mountain.webp";
 import surfCity700Img from "@/assets/img/founders-surf-city-700.webp";
@@ -344,6 +344,12 @@ function AboutPage() {
             </a>
             .
           </p>
+        </div>
+      </section>
+
+      <section aria-label="Ideas for GRYT" className="bg-background text-foreground">
+        <div className="mx-auto max-w-3xl px-6 pb-16 sm:pb-24">
+          <RecommendationsBar />
         </div>
       </section>
 

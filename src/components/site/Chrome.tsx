@@ -158,7 +158,8 @@ export function SiteNav() {
   );
 }
 
-function RecommendationsBar() {
+/** Idea box. It writes a suggestion through submitRecommendation; lives on /about. */
+export function RecommendationsBar() {
   const submitRec = useServerFn(submitRecommendation);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -235,6 +236,7 @@ function RecommendationsBar() {
             id="rec-custom"
             type="text"
             maxLength={500}
+            required
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
             placeholder="I wish we had..."
@@ -243,10 +245,10 @@ function RecommendationsBar() {
         </div>
         <button
           type="submit"
-          disabled={submitting || !custom.trim()}
-          className="btn-primary disabled:opacity-40"
+          disabled={submitting}
+          className="btn-primary disabled:cursor-wait disabled:opacity-60"
         >
-          {submitting ? "Sending..." : "Send idea →"}
+          {submitting ? "Sending..." : "Send idea"}
         </button>
       </form>
       {error && <p role="alert" className="text-sm text-red-800 mt-3">{error}</p>}
@@ -311,17 +313,6 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
             </p>
           </nav>
         </div>
-        <div className="border-t border-foreground/15 pt-10 pb-2">
-          <Link
-            to="/resources/recap"
-            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex items-center gap-3 px-5 py-3 border border-blue text-foreground text-[12px] tracking-[0.22em] uppercase hover:bg-blue hover:text-ink transition-colors"
-            style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue" aria-hidden="true" />
-            Recap Run Generator · Open →
-          </Link>
-        </div>
-        <RecommendationsBar />
         <div className="flex justify-between gap-4 pt-8 flex-wrap eyebrow text-foreground/70">
           <span>© 2026 GRYT Run Club. All rights reserved.</span>
           <span>Built by Laura & Nick Merich.</span>
