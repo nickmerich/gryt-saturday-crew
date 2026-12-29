@@ -20,7 +20,7 @@ function Stat({
     <div
       className={`border p-3 sm:p-5 min-w-0 ${hot ? "border-blue bg-blue/10" : "border-foreground/20 bg-background/50"}`}
     >
-      <div className="flex items-center gap-2 text-foreground [&>svg]:hidden sm:[&>svg]:block">
+      <div className="flex min-h-7 items-start gap-2 text-foreground sm:min-h-0 sm:items-center [&>svg]:hidden sm:[&>svg]:block">
         {icon}
         <span className="text-[11px] tracking-[0.12em] sm:tracking-[0.2em] uppercase leading-tight">{label}</span>
       </div>
