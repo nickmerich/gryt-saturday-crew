@@ -225,7 +225,7 @@ function RacesPage() {
   const past = RACES.filter((r) => isPast(r.iso, today));
   const next = upcoming[0];
   const btnGhost =
-    "inline-flex items-center px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] border border-foreground/40 text-foreground hover:border-blue hover:text-foreground/70 transition-colors";
+    "btn-secondary";
 
   return (
     <main className="bg-background text-foreground">

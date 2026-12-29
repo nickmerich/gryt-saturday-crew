@@ -50,7 +50,7 @@ export function PittsburghCapFeature({
         )}
         <Link
           to="/shop/pittsburgh-cap"
-          className="mt-7 inline-flex min-h-14 w-full items-center justify-center bg-blue px-6 font-semibold text-ink transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-auto"
+          className="btn-primary mt-7 min-h-14 w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-auto"
         >
           {homepage ? "Shop the hat" : "See the cap"}
         </Link>

@@ -123,7 +123,7 @@ function SaturdayPage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="/#join"
-                className="inline-flex min-h-12 items-center justify-center bg-blue px-6 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-ink hover:bg-foreground hover:text-background transition-colors"
+                className="btn-primary min-h-12"
               >
                 RSVP for Saturday
               </a>
@@ -131,7 +131,7 @@ function SaturdayPage() {
                 href={occurrenceCalendarUrl(occ)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 border-[1.5px] border-foreground px-5 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground hover:bg-foreground hover:text-background transition-colors"
+                className="btn-secondary min-h-12"
               >
                 <Calendar size={15} strokeWidth={2.25} />
                 Google Calendar
@@ -242,7 +242,7 @@ function SaturdayPage() {
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <a
                   href="/#join"
-                  className="inline-flex min-h-12 items-center justify-center bg-blue px-6 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-ink hover:bg-foreground hover:text-background transition-colors"
+                  className="btn-primary min-h-12"
                 >
                   RSVP for Saturday
                 </a>
