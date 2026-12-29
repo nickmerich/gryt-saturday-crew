@@ -220,7 +220,7 @@ function CalendarPage() {
               onClick={() => shift(-1)}
               className="eyebrow border border-foreground/25 px-3 sm:px-4 min-h-12 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
             >
-              ← Prev
+              Prev
             </button>
             <div
               className="text-xl sm:text-4xl uppercase"
@@ -232,7 +232,7 @@ function CalendarPage() {
               onClick={() => shift(1)}
               className="eyebrow border border-foreground/25 px-3 sm:px-4 min-h-12 py-2 hover:bg-blue hover:text-ink hover:border-blue transition-colors"
             >
-              Next →
+              Next
             </button>
           </div>
 

@@ -33,7 +33,7 @@ export function TwoDoors() {
           Free, no-drop, every pace. RSVP takes about two minutes.
         </span>
         <span className="mt-6 inline-block text-[12px] tracking-[0.22em] uppercase font-bold" style={mono}>
-          RSVP for Saturday →
+          RSVP for Saturday
         </span>
       </Link>
       <a
@@ -50,7 +50,7 @@ export function TwoDoors() {
           Written from what we see every Saturday, checked against sources we link.
         </span>
         <span className="mt-6 inline-block text-[12px] tracking-[0.22em] uppercase text-foreground" style={mono}>
-          Browse the library ↓
+          Browse the library
         </span>
       </a>
     </section>
@@ -101,7 +101,6 @@ export function StartHere() {
                           {kindLabel(e)}
                         </span>
                       </span>
-                      <span aria-hidden="true" className="pt-0.5">→</span>
                     </Link>
                   </li>
                 );
@@ -169,7 +168,7 @@ export function Library() {
             {seasonal.map((e) => (
               <li key={e.id}>
                 <Link to={e.to as any} hash={e.hash} className={`font-bold hover:text-foreground/70 transition-colors ${focusRing}`}>
-                  {e.title} →
+                  {e.title}
                 </Link>
               </li>
             ))}
@@ -247,7 +246,7 @@ export function Library() {
                   {e.summary}
                 </span>
                 <span className="mt-5 text-[12px] tracking-[0.22em] uppercase" style={mono}>
-                  {e.kind === "tool" ? "Open tool →" : "Read →"}
+                  {e.kind === "tool" ? "Open tool" : "Read"}
                 </span>
               </Link>
             </li>

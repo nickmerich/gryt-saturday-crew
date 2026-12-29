@@ -268,7 +268,7 @@ function RacesPage() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link to="/" hash="join" className="btn-primary">
-              Train with GRYT Saturdays →
+              Train with GRYT Saturdays
             </Link>
             <Link to="/resources/pace-calculator" className={btnGhost}>
               Set your race pace
@@ -319,7 +319,7 @@ function RacesPage() {
                             to={r.guide as any}
                             className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4 hover:decoration-2"
                           >
-                            Our race guide →
+                            Our race guide
                           </Link>
                         ) : null}
                       </div>
@@ -383,7 +383,7 @@ function RacesPage() {
 
           <div className="mt-14 flex flex-wrap gap-4">
             <Link to="/" hash="join" className="btn-primary">
-              RSVP This Saturday →
+              RSVP This Saturday
             </Link>
             <Link to="/resources" className={btnGhost}>
               Runner library

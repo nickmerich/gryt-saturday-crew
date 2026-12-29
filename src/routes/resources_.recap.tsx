@@ -447,7 +447,7 @@ function RecapGeneratorPage() {
         <div className="max-w-[1240px] mx-auto">
           <p className="eyebrow text-foreground mb-3">
             <Link to="/resources" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-4">
-              ← Resources
+              Resources
             </Link>
           </p>
           <h1 className="display-condensed uppercase text-4xl sm:text-6xl lg:text-7xl leading-none tracking-normal">
@@ -458,7 +458,7 @@ function RecapGeneratorPage() {
           </p>
           <p className="mt-3 text-sm">
             <Link to="/resources/runs" className="text-foreground underline underline-offset-4 hover:text-foreground">
-              Or browse your Strava runs with pace, elevation, and splits →
+              Or browse your Strava runs with pace, elevation, and splits
             </Link>
           </p>
         </div>

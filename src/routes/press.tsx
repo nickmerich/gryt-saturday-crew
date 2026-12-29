@@ -30,7 +30,7 @@ function MaybeLink({ href, children }: { href: string | null; children: React.Re
   if (!href) return <span className="eyebrow text-foreground/70">{children}</span>;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="eyebrow text-foreground hover:text-foreground transition-colors">
-      {children} →
+      {children} ↗
     </a>
   );
 }
@@ -51,7 +51,7 @@ function Item({ outlet, kind, date, links }: { outlet: string; kind: string; dat
               params={{ slug: l.article }}
               className="eyebrow text-foreground hover:text-foreground transition-colors"
             >
-              {l.label} →
+              {l.label}
             </Link>
           ) : (
             <MaybeLink key={l.label} href={l.href}>{l.label}</MaybeLink>
@@ -132,7 +132,7 @@ function PressPage() {
 
         <section className="mx-auto max-w-5xl px-6 pb-24">
           <h2 className="text-4xl sm:text-5xl uppercase leading-[0.92]" style={condensed}>Come run with us</h2>
-          <a href="/#join" className="btn-primary inline-block mt-6">RSVP This Saturday →</a>
+          <a href="/#join" className="btn-primary inline-block mt-6">RSVP This Saturday</a>
         </section>
       </main>
       <SiteFooter />
