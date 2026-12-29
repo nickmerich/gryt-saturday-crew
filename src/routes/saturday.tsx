@@ -131,7 +131,7 @@ function SaturdayPage() {
                 href={occurrenceCalendarUrl(occ)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary min-h-12"
+                className="btn-ghost min-h-12"
               >
                 <Calendar size={15} strokeWidth={2.25} />
                 Google Calendar

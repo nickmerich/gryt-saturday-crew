@@ -279,27 +279,9 @@ body.photos-color .photo-hover:hover {
     100% { transform: translateX(300%); }
   }
 
-  /* ---- Slice B (taste pass): button recipes. Owned by slice B; A2 leaves this block alone.
-     Two recipes site-wide: .btn-primary (above) for the main action, .btn-secondary
-     for the second one. .btn-sm is the compact size of either. ---- */
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--font-condensed);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 1rem 1.75rem;
-    font-size: 1rem;
-    border: 2px solid var(--ink);
-    transition: transform 120ms var(--ease-out, ease-out), background-color 120ms var(--ease-out, ease-out), color 120ms var(--ease-out, ease-out);
-  }
-  .btn-secondary:hover { background: var(--ink); color: #ffffff; }
-  .btn-secondary:active { transform: translateY(1px); }
+  /* ---- Slice B (taste pass): button sizes. Owned by slice B; A2 leaves this block alone.
+     Two recipes site-wide: .btn-primary for the main action, .btn-ghost for the
+     second one. .btn-sm is the compact size of either. ---- */
   .btn-sm { padding: 0.625rem 1.125rem; font-size: 0.9375rem; min-height: 2.75rem; }
   /* ---- end Slice B block ---- */
 }
