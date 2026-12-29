@@ -1352,7 +1352,7 @@ function RunnerHighlights() {
     { src: photo3.url, alt: "Runners pausing together on the trail under an open morning sky", caption: "Out on the trail", layout: "col-span-2", position: "center" },
   ];
   return (
-    <section id="gryt-100" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-6 py-12 sm:px-12 md:py-16 lg:px-24">
+    <section id="gryt-100" aria-labelledby="runner-highlights-title" className="border-y border-foreground/15 bg-background text-foreground px-5 py-12 sm:px-12 md:py-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="runner-highlights-title" className="display-condensed text-[clamp(40px,10vw,76px)] leading-[0.95] tracking-normal">THE PEOPLE WHO SHOW UP.</h2>

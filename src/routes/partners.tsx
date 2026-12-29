@@ -66,12 +66,12 @@ function PartnersPage() {
     <header className="relative overflow-hidden border-b border-foreground/15">
       <img src={crewImg} alt="GRYT runners on the trail bridge" className="absolute inset-0 h-full w-full object-cover"/>
       <div className="absolute inset-0 bg-background/75"/>
-      <div className="relative mx-auto max-w-[1180px] px-6 py-16 sm:px-12 md:py-24">
+      <div className="relative wrap py-16 md:py-24">
         <h1 className="font-condensed text-5xl sm:text-7xl uppercase leading-none">Our partners</h1>
         <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-foreground/85">GRYT runs with brands, local businesses, and places that show up for the crew. Here's who's helping us do hard things together.</p>
       </div>
     </header>
-    <div className="mx-auto max-w-[1180px] px-6 sm:px-12">
+    <div className="wrap">
       {(['national','local','public'] as const).map(category => {
         const rows = orderPartners(data.filter(p => p.category === category))
         return rows.length ? <section key={category} className="py-10 border-b border-foreground/15"><h2 className="font-condensed text-3xl uppercase mb-6">{category === 'national' ? 'National brands' : category === 'local' ? 'Local partners' : 'Places we run'}</h2><div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">{rows.map(p => <PartnerCard key={p.name} partner={p}/>)}</div></section> : null

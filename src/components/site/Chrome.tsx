@@ -83,7 +83,7 @@ export function SiteNav() {
     <>
     <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
       <a className="skip-link" href="#gryt-content">Skip to content</a>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-8 md:px-12 h-[68px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
         <a href={to("/")} className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
@@ -125,8 +125,8 @@ export function SiteNav() {
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background px-5 sm:px-8 pb-6">
-          <ul className="flex flex-col">
+        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background pb-6">
+          <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
                 <a
@@ -263,8 +263,8 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
   const linkCls = "inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline-offset-4 hover:underline";
   const headCls = "mb-2 text-sm font-bold text-foreground";
   return (
-    <footer className={`border-t-4 border-blue bg-background px-5 pt-14 text-foreground sm:px-12 md:pb-16 md:pt-20 lg:px-24 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
-      <div className="mx-auto max-w-[1180px]">
+    <footer className={`border-t-4 border-blue bg-background pt-14 text-foreground md:pb-16 md:pt-20 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
+      <div className="wrap">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
           <div className="col-span-2 min-w-0 md:col-span-1">
             <div><GrytBrand size="footer" /></div>

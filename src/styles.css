@@ -412,3 +412,17 @@ section.bg-blue,
     transition: opacity 150ms ease;
   }
 }
+
+/* One content width for nav, footer and page sections: 1180px wide,
+   with the same side gutters the page sections use (px-5, sm:px-12,
+   lg:px-24). Content edges line up from the logo down to the footer. */
+@utility wrap {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+  @media (width >= 40rem) {
+    width: min(1180px, 100% - 6rem);
+  }
+  @media (width >= 64rem) {
+    width: min(1180px, 100% - 12rem);
+  }
+}
