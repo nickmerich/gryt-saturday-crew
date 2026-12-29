@@ -129,7 +129,7 @@ function RecapGeneratorPage() {
       await navigator.clipboard.writeText(url);
       toast.success("Link copied");
     } catch {
-      toast.error("Couldn't copy — long-press the link instead.");
+      toast.error("Couldn't copy. Long-press the link instead.");
     }
   }
 
