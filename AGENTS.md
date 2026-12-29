@@ -42,3 +42,6 @@
 
 ## Run calendar
 - The public calendar uses canonical run occurrences, refreshes its clock after hydration, and is not prerendered; only the next eligible run links to the unchanged RSVP form, preventing future-date misregistrations.
+
+## Design checks
+- Before changing any page, read docs/design-checks.md: contrast on every state, one button recipe, visible focus on light and dark surfaces, four distinct data states, named transition properties with the shared GRYT easing tokens, and no new animation dependency.
