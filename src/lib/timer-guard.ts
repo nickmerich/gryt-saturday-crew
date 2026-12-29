@@ -7,3 +7,9 @@ export function guardTimerUnload(event: BeforeUnloadEvent) {
   event.preventDefault();
   event.returnValue = true;
 }
+
+// A finish dismisses only the prompt for that runner. A second tap cancels it.
+export function nextRemovalPrompt(current: string | null, id: string, action: "toggle" | "finish") {
+  if (current === id) return null;
+  return action === "toggle" ? id : current;
+}

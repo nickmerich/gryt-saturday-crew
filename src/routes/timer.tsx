@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { encodePayload, formatDuration } from "@/lib/timer-share";
-import { guardTimerUnload, shouldWarnBeforeLeaving } from "@/lib/timer-guard";
+import { guardTimerUnload, nextRemovalPrompt, shouldWarnBeforeLeaving } from "@/lib/timer-guard";
 
 
 export const Route = createFileRoute("/timer")({
@@ -64,6 +64,7 @@ function TimerPage() {
 
   // Participants
   const [participants, setParticipants] = useState<Participant[]>([]);
+  const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [bib, setBib] = useState("");
 
@@ -85,6 +86,7 @@ function TimerPage() {
   const captureFinish = (id: string) => {
     if (startAt === null) return;
     const t = Date.now() - startAt;
+    setConfirmRemove((current) => nextRemovalPrompt(current, id, "finish"));
     setParticipants((prev) =>
       prev.map((p) => (p.id === id ? { ...p, finishMs: t } : p)),
     );
@@ -110,6 +112,7 @@ function TimerPage() {
 
   const clearAll = () => {
     if (!confirm("Remove all participants and reset the event?")) return;
+    setConfirmRemove(null);
     setStartAt(null);
     setNow(Date.now());
     setParticipants([]);
@@ -298,7 +301,7 @@ function TimerPage() {
             {pending.map((p) => (
               <li
                 key={p.id}
-                className="py-3 flex items-center gap-3"
+                className="py-3 flex flex-wrap items-center gap-3"
               >
                 <span className="w-10 font-condensed text-foreground/70 tabular-nums text-sm">
                   {p.bib ?? "—"}
@@ -312,14 +315,32 @@ function TimerPage() {
                   Finish
                 </button>
                 <button
-                  onClick={() => {
-                    if (confirm(`Remove ${p.name} from this event?`)) removeParticipant(p.id);
-                  }}
-                  aria-label={`Remove ${p.name}`}
+                  type="button"
+                  onClick={() => setConfirmRemove((current) => nextRemovalPrompt(current, p.id, "toggle"))}
+                  aria-expanded={confirmRemove === p.id}
+                  aria-label={confirmRemove === p.id ? `Cancel removing ${p.name}` : `Remove ${p.name}`}
                   className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-lg leading-none"
                 >
                   ×
                 </button>
+                {confirmRemove === p.id && (
+                  <div role="group" aria-label={`Remove ${p.name}?`} className="basis-full min-w-0 flex flex-wrap items-center gap-2 text-sm">
+                    <span className="[overflow-wrap:anywhere]">Remove {p.name}?</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeParticipant(p.id);
+                        setConfirmRemove(null);
+                      }}
+                      className="min-h-11 px-3 border border-ink font-bold"
+                    >
+                      Yes, remove
+                    </button>
+                    <button type="button" onClick={() => setConfirmRemove(null)} className="min-h-11 px-3 underline underline-offset-4">
+                      Keep
+                    </button>
+                  </div>
+                )}
               </li>
             ))}
             {pending.length === 0 && participants.length > 0 && (

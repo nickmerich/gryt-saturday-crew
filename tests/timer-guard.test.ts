@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { guardTimerUnload, shouldWarnBeforeLeaving } from "../src/lib/timer-guard";
+import { guardTimerUnload, nextRemovalPrompt, shouldWarnBeforeLeaving } from "../src/lib/timer-guard";
 
 describe("timer exit warning", () => {
   test("an idle or cleared event has nothing to lose", () => {
@@ -20,5 +20,19 @@ describe("timer exit warning", () => {
     guardTimerUnload(event as unknown as BeforeUnloadEvent);
     expect(event.prevented).toBe(true);
     expect(event.returnValue).toBe(true);
+  });
+});
+
+describe("inline removal prompt", () => {
+  test("only one row opens, and tapping its remove control again closes it", () => {
+    expect(nextRemovalPrompt(null, "a", "toggle")).toBe("a");
+    expect(nextRemovalPrompt("a", "b", "toggle")).toBe("b");
+    expect(nextRemovalPrompt("a", "a", "toggle")).toBeNull();
+  });
+
+  test("finishing cancels only that runner's pending removal", () => {
+    expect(nextRemovalPrompt("a", "b", "finish")).toBe("a");
+    expect(nextRemovalPrompt("a", "a", "finish")).toBeNull();
+    expect(nextRemovalPrompt(null, "b", "finish")).toBeNull();
   });
 });
