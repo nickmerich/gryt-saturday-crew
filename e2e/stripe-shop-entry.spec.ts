@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-// The single-product shop must not depend on Shopify availability.
+// The shop is Stripe-only. The Shopify storefront integration was removed, and
+// the page must keep working even if something still tried to reach it.
 // These checks create no orders, customer records or payments.
 for (const width of [1280, 375]) {
   test(`Pittsburgh-only shop survives Shopify failure at ${width}px`, async ({ page }) => {

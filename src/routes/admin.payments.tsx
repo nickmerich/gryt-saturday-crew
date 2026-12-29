@@ -49,7 +49,7 @@ function Page() {
         Back to admin
       </Link>
       <h1 className="mt-7 font-condensed text-4xl uppercase">Payment desk</h1>
-      <p className="mt-3 text-foreground">Saturday runs and Shopify are unchanged.</p>
+      <p className="mt-3 text-foreground">Saturday runs are unchanged.</p>
       <div className="mt-5 flex gap-3" aria-label="Payment environment">
         {(["live", "sandbox"] as const).map((value) => (
           <Button

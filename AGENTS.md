@@ -11,7 +11,7 @@
 
 ## Partners
 - All separate payment types share a hydration-gated form with explicit non-native submission and visible request feedback, so early clicks cannot leak contact details into a GET URL.
-- Separate payment pages derive their Stripe environment from the build's managed publishable token and reject mismatched inputs; service-only environment-scoped catalog/orders and atomic reservations isolate test records and capacity from live without changing Shopify or free Saturday RSVPs.
+- Separate payment pages derive their Stripe environment from the build's managed publishable token and reject mismatched inputs; service-only environment-scoped catalog/orders and atomic reservations isolate test records and capacity from live without changing free Saturday RSVPs.
 - Payment administration reuses the confirmed-email organizer allowlist; private package expiration disables its capability token through a server-authorized action so new checkouts fail closed.
 - Hat delivery/tax options share one tested helper; persist collected shipping addresses to the Stripe Customer for correct repeat-checkout tax location, and never bypass a missing tax head-office address.
 - Partner administration reuses verified existing admin-email access at the server boundary; partner tables remain service-only and public reads use a narrowly projected approved-only database function.
@@ -30,7 +30,7 @@
 
 ## Merch inventory
 - Homepage hat promotion uses the shared feature's homepage variant below RSVP, without catalog reads or stock claims, to keep the free-run action primary and inventory out of prerendered content.
-- Public shop and hat-checkout listings share the Pittsburgh-only SKU selector; preserve historical orders, private waitlist records and Shopify integration rather than deleting retired catalog data.
+- Public shop and hat-checkout listings share the Pittsburgh-only SKU selector; preserve historical orders and private waitlist records rather than deleting retired catalog data. The Shopify storefront integration was removed in December 2026 at the owner's request; all merch checkout is Stripe.
 - Merch products use environment-scoped atomic database reservations and per-product shipping fees; SKU-keyed imported media supplies checkout photos so sandbox stock and product artwork cannot leak across products or live inventory.
 - Product pages use the existing environment-scoped catalog and checkout; SKU/quantity/fulfillment search values are convenience inputs only, with all prices and inventory enforced server-side.
 - Product analytics carry item arrays without contact information; confirmed purchase events are deduplicated by session ID without storing order data in browser storage.
