@@ -12,12 +12,29 @@ import {
   Text,
 } from '@react-email/components'
 import type { TemplateEntry } from './registry'
+import { ACTIVE_WAIVER, isWaiverSeason, FIRST_WAIVER_SEASON, waiverSeasonInfo } from '../waiver-season'
 
 interface Props {
   name?: string
   signedOn?: string
   confirmationId?: string
   waiverUrl?: string
+  season?: number
+  version?: string
+  coverageEndShort?: string
+  coverageEndLong?: string
+}
+
+// Old queued messages predate the season field. Never date them by delivery time.
+function receipt(data: Props) {
+  if (!isWaiverSeason(data.season)) return waiverSeasonInfo(FIRST_WAIVER_SEASON)
+  const info = waiverSeasonInfo(data.season)
+  return {
+    ...info,
+    version: data.version ?? info.version,
+    coverageEndShort: data.coverageEndShort ?? info.coverageEndShort,
+    coverageEndLong: data.coverageEndLong ?? info.coverageEndLong,
+  }
 }
 
 const Email = ({
@@ -25,23 +42,25 @@ const Email = ({
   signedOn,
   confirmationId,
   waiverUrl = 'https://grytrunclub.com/waiver',
+  ...record
 }: Props) => {
+  const coverage = receipt(record)
   const first = (name ?? '').trim().split(' ')[0]
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>Waiver signed — you're covered through Dec 31, 2026.</Preview>
+      <Preview>Waiver signed — you're covered through {coverage.coverageEndShort}.</Preview>
       <Body style={main}>
         <Container style={container}>
-          <Text style={eyebrow}>GRYT RUN CLUB · 2026 SEASON</Text>
+          <Text style={eyebrow}>GRYT RUN CLUB · {coverage.season} SEASON</Text>
           <Heading style={h1}>
             {first ? `You're covered, ${first}.` : `You're covered.`}
           </Heading>
           <Text style={lede}>
             Your release of liability is on file. One signature covers you for
             every gryt run club activity through{' '}
-            <strong>December 31, 2026</strong>. You don't need to do this again
-            until January 2027.
+            <strong>{coverage.coverageEndLong}</strong>. You don't need to do this again
+            until January {coverage.season + 1}.
           </Text>
 
           <Section style={card}>
@@ -53,7 +72,7 @@ const Email = ({
               <span style={rowLabel}>Signed on:</span> {signedOn || '—'}
             </Text>
             <Text style={row}>
-              <span style={rowLabel}>Coverage:</span> through Dec 31, 2026
+              <span style={rowLabel}>Coverage:</span> through {coverage.coverageEndShort}
             </Text>
             {confirmationId && (
               <Text style={row}>
@@ -63,7 +82,7 @@ const Email = ({
             )}
             <Text style={row}>
               <span style={rowLabel}>Version:</span>{' '}
-              <span style={mono}>gryt-run-club-2026-v1</span>
+              <span style={mono}>{coverage.version}</span>
             </Text>
           </Section>
 
@@ -94,11 +113,12 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: 'Waiver signed · covered through Dec 31, 2026',
+  subject: (data: Props) => `Waiver signed · covered through ${receipt(data).coverageEndShort}`,
   displayName: 'Waiver confirmation',
   previewData: {
     name: 'Jamie Doe',
-    signedOn: '2026-01-15',
+    signedOn: `${ACTIVE_WAIVER.season}-01-15`,
+    season: ACTIVE_WAIVER.season,
     confirmationId: '8a3f1c20-9bd2-4a8f-b7d3-12ab34cd56ef',
     waiverUrl: 'https://grytrunclub.com/waiver',
   },
