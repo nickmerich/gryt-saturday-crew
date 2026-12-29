@@ -158,7 +158,7 @@ function FaqPage() {
                 key={i}
                 id={f.id}
                 name="gryt-faq"
-                className="faq-item group border-b border-ink/15"
+                className="faq-item group border-b border-ink/15 scroll-mt-24"
               >
                 <summary className="block cursor-pointer [&::-webkit-details-marker]:hidden">
                   <h3
@@ -168,7 +168,7 @@ function FaqPage() {
                     {f.q}
                     <ChevronDown
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                      className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-gryt-out)] motion-reduce:transition-none group-open:rotate-180"
                     />
                   </h3>
                 </summary>
