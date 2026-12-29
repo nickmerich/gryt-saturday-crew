@@ -75,7 +75,7 @@ function MilestonesPage() {
   });
   const counts = new Map((data?.ok ? data.totals.clubCounts : []).map((c) => [c.milestone, c.members]));
   const trackedSince = data?.ok ? data.totals.trackedSince : null;
-  const loadFailed = isError || data?.ok === false;
+  const loadFailed = data?.ok === false || (isError && data?.ok !== true);
 
   return (
     <main className="bg-background text-foreground">
@@ -116,7 +116,7 @@ function MilestonesPage() {
                     <p className="mt-4 text-[12px] tracking-[0.16em] uppercase text-foreground font-mono">
                       {plural(members, "member", "members")}
                     </p>
-                  ) : loadFailed ? null : (
+                  ) : !data?.ok ? null : (
                     <p className="mt-4 text-[12px] tracking-[0.16em] uppercase text-foreground/70 font-mono">Be the first</p>
                   )}
                 </li>

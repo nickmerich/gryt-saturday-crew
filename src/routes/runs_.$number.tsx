@@ -121,7 +121,7 @@ function RunReportPage() {
             <p className="mt-10 text-foreground/75" role="status">
               Loading the report…
             </p>
-          ) : isError || data?.ok === false ? (
+          ) : data?.ok === false || (isError && data?.ok !== true) ? (
             <div role="alert" className="mt-10 border-l-4 border-amber-500 bg-amber-50 p-6 md:p-8">
               <p className="font-bold text-[20px]">We couldn't load reports. Try refreshing.</p>
             </div>

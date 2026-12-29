@@ -102,7 +102,7 @@ function SoundtrackAdminPage() {
               id="st-run"
               value={runDate ?? ''}
               onChange={(e) => setPicked(e.target.value)}
-              className="w-full max-w-[420px] text-base text-ink bg-paper border border-foreground/30 px-3.5 py-3 focus:border-ink"
+              className="w-full max-w-[420px] text-base text-ink bg-paper border border-n-500 px-3.5 py-3 focus:border-ink"
             >
               {data.runs.map((r) => (
                 <option key={r.eventDate} value={r.eventDate}>
@@ -149,7 +149,7 @@ function SoundtrackAdminPage() {
                         value={playlistUrl}
                         onChange={(e) => setPlaylistUrl(e.target.value)}
                         placeholder="https://open.spotify.com/playlist/..."
-                        className="w-full text-base text-ink bg-paper border border-foreground/30 px-3.5 py-3 focus:border-ink"
+                        className="w-full text-base text-ink bg-paper border border-n-500 px-3.5 py-3 focus:border-ink"
                       />
                       {!linkOk && <p className="mt-1 text-sm text-foreground">That isn't a Spotify playlist link.</p>}
                     </div>
