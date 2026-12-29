@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { manageTestPayments } from "@/lib/test-payments.functions";
 import { paymentHead, usd } from "@/lib/test-payment-rules";
@@ -27,6 +27,7 @@ function Page() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmExpire, setConfirmExpire] = useState<string | null>(null);
+  useEffect(() => setConfirmExpire(null), [tab, environment]);
   const data =
     q.data &&
     q.data.payments &&
@@ -263,6 +264,7 @@ function Page() {
                         disabled={busy}
                         className="min-h-12 border-foreground/40"
                         onClick={async () => {
+                          if (busy) return;
                           setConfirmExpire(null);
                           setBusy(true);
                           try {
