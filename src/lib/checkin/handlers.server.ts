@@ -126,14 +126,15 @@ export type WaiverRow = {
 };
 
 /**
- * Signatures for one waiver season, newest first. The season is filtered in
+ * Signatures for one waiver season, newest first. `season` is NOT NULL, so
+ * the version is not needed. The season is filtered in
  * the query, so the 2,000-row limit only ever counts that season's rows and
  * older seasons can never push current signatures out of the list.
  */
 export function loadSeasonWaivers(db: Db, season: number) {
   return db
     .from("waiver_signatures")
-    .select("full_name,email,signed_on,season,waiver_version")
+    .select("full_name,email,signed_on,season")
     .eq("season", season)
     .order("signed_on", { ascending: false })
     .limit(2000);

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { buildRoster, loadRosterWaivers } from "../src/lib/roster/handlers.server";
 import { ACTIVE_WAIVER_SEASON } from "../src/lib/waiver-season";
+import { rosterWaiverView } from "../src/lib/roster/view";
 
 // Synthetic people only.
 const rsvp = (name: string, contact: string, created_at = "2027-01-01T12:00:00.000Z") => ({
@@ -119,5 +120,18 @@ describe("the season is filtered in the query, before the 2,000-row limit", () =
       ["waiver_signatures", ["select", columns], ["eq", "season", ACTIVE_WAIVER_SEASON], ["order", "signed_on", { ascending: false }], ["limit", 2000]],
       ["waiver_signatures", ["select", columns], ["lt", "season", ACTIVE_WAIVER_SEASON], ["order", "signed_on", { ascending: false }], ["limit", 2000]],
     ]);
+  });
+});
+
+describe("roster page tolerates a reply from an older server during a deploy", () => {
+  const w2026 = { signedOn: "2026-10-01", season: 2026, version: "gryt-run-club-2026-v1" };
+  const w2027 = { signedOn: "2027-01-02", season: 2027, version: "gryt-run-club-2027-v1" };
+
+  test("an old reply's 2026 waiver is history, never a 2027 badge", () => {
+    expect(rosterWaiverView({ waiver: w2026 }, 2027)).toEqual({ current: null, past: w2026 });
+  });
+  test("a new reply is shown as sent", () => {
+    expect(rosterWaiverView({ waiver: w2027, pastWaiver: w2026 }, 2027)).toEqual({ current: w2027, past: w2026 });
+    expect(rosterWaiverView({ waiver: null, pastWaiver: null }, 2027)).toEqual({ current: null, past: null });
   });
 });

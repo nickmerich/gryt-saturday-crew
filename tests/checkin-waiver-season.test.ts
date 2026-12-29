@@ -121,7 +121,7 @@ describe("the season is filtered in the query, before the 2,000-row limit", () =
     loadSeasonWaivers(db as never, 2027);
     expect(calls).toEqual([
       ["from", "waiver_signatures"],
-      ["select", "full_name,email,signed_on,season,waiver_version"],
+      ["select", "full_name,email,signed_on,season"],
       ["eq", "season", 2027],
       ["order", "signed_on", { ascending: false }],
       ["limit", 2000],
