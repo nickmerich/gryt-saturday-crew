@@ -276,12 +276,16 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
               Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.
             </p>
             <a href={chromeHref(here, "/#join")} className="btn-primary mt-6 min-h-12">RSVP for Saturday</a>
+            <p className="mt-6 text-sm leading-[1.6] text-foreground/75">
+              Questions? <a href="mailto:nick@grytrunclub.com" className="text-foreground underline underline-offset-2">nick@grytrunclub.com</a>.
+            </p>
           </div>
           <nav aria-label="Follow GRYT" className="flex min-w-0 flex-col">
             <h2 className={headCls}>Follow</h2>
             <a href="https://www.instagram.com/grytrunclub/" target="_blank" rel="noopener noreferrer" className={linkCls}>Instagram</a>
             <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className={linkCls}>Strava</a>
             <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className={linkCls}>Group Message</a>
+            <a href="https://www.facebook.com/profile.php?id=61591393315472" target="_blank" rel="noopener noreferrer" className={linkCls}>Facebook</a>
             <Link to="/review" className={linkCls}>Leave a review</Link>
           </nav>
           <nav aria-label="The run" className="flex min-w-0 flex-col">

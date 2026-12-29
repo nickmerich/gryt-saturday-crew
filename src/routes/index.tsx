@@ -970,6 +970,11 @@ function SaturdayPlan() {
     <section id="details" aria-labelledby="plan-title" className="scroll-mt-[68px] border-t border-foreground/15 bg-background px-5 pt-14 pb-12 text-foreground sm:px-12 md:pt-20 md:pb-16 lg:px-24">
       <div className="mx-auto max-w-[1180px]">
         <h2 id="plan-title" className="display-condensed text-[clamp(44px,11vw,88px)]">The plan</h2>
+        <p className="mt-6 max-w-[640px] text-[18px] leading-[1.6] md:text-[20px]">
+          GRYT is a crew in the South Hills. Every Saturday at 7 AM we meet at 212 Valley Brook Road in McMurray,
+          walk, jog, or run the Montour/Peters Trail, and finish together. No membership. No pace requirement. Most
+          people come alone the first time.
+        </p>
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <dl className="min-w-0 border-t-2 border-foreground text-[16px] leading-[1.5]">
             <div className={rowCls}>
@@ -1003,6 +1008,18 @@ function SaturdayPlan() {
           <div className="min-w-0">
             <SaturdayWeather embedded />
           </div>
+        </div>
+        <div className="mt-10 max-w-[640px] border-t border-foreground/15 pt-6">
+          <div className="flex flex-wrap gap-x-8 gap-y-1">
+            <Link to="/resources/playbooks/saturday-runs-what-to-expect" className={linkCls}>What to expect your first Saturday</Link>
+            <Link to="/resources" className={linkCls}>Runner library</Link>
+          </div>
+          <p className="mt-4 text-base leading-relaxed text-foreground/75">
+            First time? RSVP and sign the short waiver before you run. <Link to="/waiver" className="underline underline-offset-4">Read and sign the waiver</Link>.
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-foreground/75">
+            Founded by Nick and Laura Merich. <Link to="/about" className="underline underline-offset-4">Meet the founders</Link>.
+          </p>
         </div>
       </div>
     </section>
@@ -3702,37 +3719,6 @@ function RegionBand() {
   );
 }
 
-function AboutGrytText() {
-  const linkCls = "inline-flex min-h-11 items-center text-[17px] font-semibold text-foreground underline underline-offset-4";
-  return (
-    <section id="about-gryt" aria-label="About GRYT" className="border-t border-foreground/15 bg-background px-5 py-14 text-foreground sm:px-12 md:py-20 lg:px-24">
-      <div className="mx-auto max-w-[1180px]">
-        <p className="max-w-[640px] text-[18px] leading-[1.6] md:text-[20px]">
-          GRYT is a crew in the South Hills. Every Saturday at 7 AM we meet at 212 Valley Brook Road in McMurray,
-          walk, jog, or run the Montour/Peters Trail, and finish together. No membership. No pace requirement. Most
-          people come alone the first time.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
-          <Link to="/resources/playbooks/saturday-runs-what-to-expect" className={linkCls}>What to expect your first Saturday</Link>
-          <Link to="/resources" className={linkCls}>Runner library</Link>
-        </div>
-        <p className="mt-6 max-w-[640px] text-base leading-relaxed text-foreground/75">
-          First time? RSVP and sign the short waiver before you run. <Link to="/waiver" className="underline underline-offset-4">Read and sign the waiver</Link>.
-        </p>
-        <p className="mt-3 max-w-[640px] text-base leading-relaxed text-foreground/75">
-          Founded by Nick and Laura Merich. <Link to="/about" className="underline underline-offset-4">Meet the founders</Link>.
-        </p>
-        <p className="mt-3 text-base leading-relaxed text-foreground/75">
-          Questions? <a href="mailto:nick@grytrunclub.com" className="underline underline-offset-4">nick@grytrunclub.com</a>.
-        </p>
-        <p className="mt-3 text-base leading-relaxed text-foreground/75">
-          <a href="https://www.facebook.com/profile.php?id=61591393315472" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">GRYT on Facebook</a>.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 function Landing() {
   useScrollReveal();
   return (
@@ -3752,20 +3738,10 @@ function Landing() {
         </Reveal>
       </div>
       <Reveal><RunnerReviews /></Reveal>
-      <AboutGrytText />
-      <section className="border-t border-foreground/15 px-6 py-10 sm:px-12 lg:px-24" aria-label="More from GRYT">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap gap-x-8 gap-y-0">
-          <Link to="/about" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">About →</Link>
-          <Link to="/partners" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Partners →</Link>
-          <Link to="/faq" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Run questions →</Link>
-          <Link to="/resources" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Running guides →</Link>
-          <Link to="/runs" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Run reports →</Link>
-          <Link to="/milestones" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Milestone Club →</Link>
-          <Link to="/press" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Press & conversations →</Link>
-          <Link to="/shop" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Shop →</Link>
-          <Link to="/review" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Leave a review →</Link>
-          <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 hover:decoration-ink">Strava club →</a>
-        </div>
+      <section aria-label="Partner with GRYT" className="border-t border-foreground/15 bg-background px-5 py-10 text-foreground sm:px-12 lg:px-24">
+        <p className="mx-auto max-w-[1180px] text-base text-foreground/75">
+          Want to help out? <Link to="/partners" hash="become-a-partner" className="font-semibold text-foreground underline underline-offset-4">Partner with GRYT</Link>.
+        </p>
       </section>
       <SiteFooter stickyBarSpace />
       <StickyRsvpBar />
