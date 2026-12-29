@@ -116,6 +116,7 @@ function StravaConnectPage() {
     | { state: 'done'; refreshToken: string; athleteName: string | null; clubName: string | null }
   >({ state: 'idle' })
   const [copied, setCopied] = useState(false)
+  const [copyFailed, setCopyFailed] = useState(false)
 
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -242,9 +243,9 @@ function StravaConnectPage() {
             <p className="mt-2 text-sm text-foreground/75">
               {exchange.athleteName ? `${exchange.athleteName}, ` : ''}
               {exchange.clubName ? `verified against ${exchange.clubName}.` : 'club access verified.'}{' '}
-              Copy the key below and send it to Lovable in chat, saying it is the Strava club key.
-              It gets stored securely and the homepage switches to live numbers. Do not post it
-              anywhere else.
+              Copy the key below and save it yourself as the STRAVA_CLUB_REFRESH_TOKEN secret in
+              the project&apos;s secret settings. Once it is saved there, the homepage switches to
+              live numbers. Do not paste it into a chat, email, message or document.
             </p>
             <textarea
               readOnly
@@ -256,13 +257,22 @@ function StravaConnectPage() {
             <button
               type="button"
               onClick={async () => {
-                await navigator.clipboard.writeText(exchange.refreshToken)
-                setCopied(true)
+                try {
+                  await navigator.clipboard.writeText(exchange.refreshToken)
+                  setCopyFailed(false)
+                  setCopied(true)
+                } catch {
+                  setCopied(false)
+                  setCopyFailed(true)
+                }
               }}
               className="mt-3 bg-blue text-ink px-4 py-3 text-sm font-medium uppercase tracking-wider"
             >
               {copied ? 'Copied' : 'Copy the key'}
             </button>
+            <p role="status" className="mt-2 text-sm text-foreground">
+              {copied ? 'Copied to your clipboard.' : copyFailed ? 'Copy did not work. Select the key in the box and copy it.' : ''}
+            </p>
             <p className="mt-3 text-[12px] text-foreground/70">
               This is shown once. If you lose it, run the approval again.
             </p>
@@ -305,9 +315,10 @@ function StravaConnectPage() {
                 <span className="text-foreground/70">Waiting on the Strava application ID…</span>
               )}
             </Step>
-            <Step n={4} title="Send the key back">
-              Strava returns you here and shows one long key. Copy it and paste it into the Lovable
-              chat so it can be stored securely.
+            <Step n={4} title="Save the key as a secret">
+              Strava returns you here and shows one long key. Save it yourself as the
+              STRAVA_CLUB_REFRESH_TOKEN secret in the project&apos;s secret settings. Do not paste it
+              into a chat, email, message or document.
             </Step>
           </ol>
         ) : null}
