@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/integrations/supabase/client'
 import { isAdminEmail } from '@/lib/admin/allowlist'
 import type { RosterResponse } from '@/lib/roster/types'
+import { ACTIVE_WAIVER } from '@/lib/waiver-season'
 
 export const Route = createFileRoute('/admin/roster')({
   ssr: false,
@@ -179,7 +180,7 @@ function AdminRosterPage() {
         <p className="eyebrow eyebrow-blue">Private · admin only</p>
         <h1 className="display-condensed text-4xl sm:text-5xl mt-2">Runner Roster</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-          Everyone who has RSVP'd, when they signed up, and whether the 2026 waiver is on file. This page is never public
+          Everyone who has RSVP'd, when they signed up, and whether the {ACTIVE_WAIVER.season} waiver is on file. This page is never public
           and is excluded from search engines.
         </p>
         <a href="/admin/saturday-list" className="mt-3 inline-block text-sm text-foreground underline">
@@ -187,7 +188,7 @@ function AdminRosterPage() {
         </a>
         {data && (
           <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">
-            {data.totals.people} runners · {data.totals.rsvps} RSVPs · {data.totals.withWaiver} waivers on file
+            {data.totals.people} runners · {data.totals.rsvps} RSVPs · {data.totals.withWaiver} {data.season} waivers on file
           </p>
         )}
       </div>
@@ -248,8 +249,13 @@ function AdminRosterPage() {
                   </span>
                 ) : (
                   <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium uppercase tracking-wider border border-amber-700/40 bg-amber-100 text-amber-900">
-                    No waiver on file
+                    {row.pastWaiver ? `No ${data.season} waiver on file` : 'No waiver on file'}
                   </span>
+                )}
+                {row.pastWaiver && (
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {row.pastWaiver.season} waiver · {formatDay(row.pastWaiver.signedOn)}
+                  </div>
                 )}
               </div>
             </div>
