@@ -178,6 +178,7 @@ function WaiverPage() {
           agree_release: form.agree_release as true,
           agree_fitness: form.agree_fitness as true,
           agree_adult: form.agree_adult as true,
+          ...{ waiver_version: ACTIVE_WAIVER.version },
         },
       });
       const record: SignedRecord = {
