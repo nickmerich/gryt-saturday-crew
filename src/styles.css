@@ -280,12 +280,13 @@ body.photos-color .photo-hover:hover {
   }
 }
 
-/* Baby-blue surfaces get the dotted-grid texture overlay */
-.bg-blue {
-  background-image: url("./assets/img/texture-blue.webp");
-  background-size: 220px 220px;
-  background-repeat: repeat;
-  background-blend-mode: multiply;
+/* Baby-blue fills on buttons, chips and banners stay flat. Only section-sized
+   blue surfaces carry the dotted grid, drawn in CSS so it never shows tile
+   seams (the old 220px image tile had a baked-in gradient that striped). */
+section.bg-blue,
+.bg-blue-texture {
+  background-image: radial-gradient(rgb(10 10 10 / 0.1) 1px, transparent 1.4px);
+  background-size: 7px 7px;
 }
 
 
