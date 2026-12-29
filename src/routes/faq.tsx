@@ -47,7 +47,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Where do you actually run?",
-    a: "The Montour / Peters Creek Trail out of the Valley Brook trailhead in McMurray. Flat, shaded, out-and-back. You pick your distance — turn around at 1 mile, 2 miles, or go long. Directions are on the homepage.",
+    a: "The Montour/Peters Trail out of the Valley Brook trailhead in McMurray. Flat, shaded, out-and-back. You pick your distance — turn around at 1 mile, 2 miles, or go long. Directions are on the homepage.",
   },
   {
     q: "How long is the run?",
