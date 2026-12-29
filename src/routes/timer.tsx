@@ -247,7 +247,7 @@ function TimerPage() {
           </div>
           {startAt !== null && (
             <div className="mt-4 text-[10px] tracking-[0.25em] uppercase text-foreground/70">
-              Started {new Date(startAt).toLocaleTimeString()}
+              Started {new Date(startAt).toLocaleTimeString("en-US")}
             </div>
           )}
         </div>

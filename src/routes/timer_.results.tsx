@@ -5,7 +5,7 @@ import { decodePayload, formatDuration, type SharedPayload } from "@/lib/timer-s
 export const Route = createFileRoute("/timer_/results")({
   head: () => ({
     meta: [
-      { title: "GRYT Timer — Results" },
+      { title: "GRYT Timer Results" },
       { name: "description", content: "Read-only results for a GRYT Run Club timed event." },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -54,7 +54,7 @@ function SharedResultsPage() {
   }
 
   const dateStr = payload.startedAt
-    ? new Date(payload.startedAt).toLocaleString(undefined, {
+    ? new Date(payload.startedAt).toLocaleString("en-US", {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -62,7 +62,7 @@ function SharedResultsPage() {
         hour: "numeric",
         minute: "2-digit",
       })
-    : "—";
+    : "Start time not recorded";
 
   return (
     <main className="min-h-screen bg-background text-foreground font-body">
@@ -85,7 +85,7 @@ function SharedResultsPage() {
           to="/"
           className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70"
         >
-          ← gryt.club
+          Back to GRYT
         </Link>
       </header>
 
