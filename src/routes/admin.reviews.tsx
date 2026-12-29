@@ -15,11 +15,12 @@ function AdminReviews() {
   const moderate = useServerFn(moderateReview)
   const qc = useQueryClient()
   const q = useQuery({ queryKey: ['admin-reviews'], queryFn: () => list(), retry: false })
-  const [pending, setPending] = useState<{ id: string; action: 'approve' | 'hide' | 'delete' } | null>(null)
+  const [pending, setPending] = useState<Record<string, 'approve' | 'hide' | 'delete'>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   async function act(id: string, action: 'approve' | 'hide' | 'delete') {
+    if (pending[id]) return
     if (action === 'delete' && !confirm('Delete this review?')) return
-    setPending({ id, action })
+    setPending(p => ({ ...p, [id]: action }))
     setErrors(e => ({ ...e, [id]: '' }))
     try {
     await moderate({ data: { id, action } })
@@ -28,10 +29,14 @@ function AdminReviews() {
     } catch (error) {
       setErrors(e => ({ ...e, [id]: error instanceof Error ? error.message : 'Not saved. Try again.' }))
     } finally {
-      setPending(null)
+      setPending(p => {
+        const next = { ...p }
+        delete next[id]
+        return next
+      })
     }
   }
-  const label = (id: string, action: 'approve' | 'hide' | 'delete', text: string) => pending?.id === id && pending.action === action ? 'Saving…' : text
+  const label = (id: string, action: 'approve' | 'hide' | 'delete', text: string) => pending[id] === action ? 'Saving…' : text
   const btn = 'min-h-11 px-4 border text-[11px] uppercase tracking-[0.14em]'
   return <main className="min-h-screen bg-background px-6 py-10 text-foreground sm:px-12">
     <div className="mx-auto max-w-[900px]">
@@ -49,9 +54,9 @@ function AdminReviews() {
           {r.email && <p className="mt-1 break-all text-xs text-foreground/70">{r.email}</p>}
           <p className="mt-3 text-foreground/85">{r.body}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {r.status !== 'approved' && <button type="button" disabled={pending?.id === r.id} onClick={() => act(r.id, 'approve')} className={`${btn} border-blue text-foreground disabled:opacity-50`}>{label(r.id, 'approve', 'Approve')}</button>}
-            {r.status !== 'hidden' && <button type="button" disabled={pending?.id === r.id} onClick={() => act(r.id, 'hide')} className={`${btn} border-foreground/30 disabled:opacity-50`}>{label(r.id, 'hide', 'Hide')}</button>}
-            <button type="button" disabled={pending?.id === r.id} onClick={() => act(r.id, 'delete')} className={`${btn} border-foreground/30 text-foreground/75 disabled:opacity-50`}>{label(r.id, 'delete', 'Delete')}</button>
+            {r.status !== 'approved' && <button type="button" disabled={Boolean(pending[r.id])} onClick={() => act(r.id, 'approve')} className={`${btn} border-blue text-foreground disabled:opacity-50`}>{label(r.id, 'approve', 'Approve')}</button>}
+            {r.status !== 'hidden' && <button type="button" disabled={Boolean(pending[r.id])} onClick={() => act(r.id, 'hide')} className={`${btn} border-foreground/30 disabled:opacity-50`}>{label(r.id, 'hide', 'Hide')}</button>}
+            <button type="button" disabled={Boolean(pending[r.id])} onClick={() => act(r.id, 'delete')} className={`${btn} border-foreground/30 text-foreground/75 disabled:opacity-50`}>{label(r.id, 'delete', 'Delete')}</button>
           </div>
           {errors[r.id] && <p role="alert" className="mt-2 text-sm text-red-700">{errors[r.id]}</p>}
         </li>)}
