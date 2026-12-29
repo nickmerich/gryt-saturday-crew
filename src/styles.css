@@ -289,14 +289,39 @@
     width: max-content;
     animation: grytmarq 45s linear infinite;
   }
+
+  /* ---- Slice B (taste pass): button recipes. Owned by slice B; A2 leaves this block alone.
+     Two recipes site-wide: .btn-primary (above) for the main action, .btn-secondary
+     for the second one. .btn-sm is the compact size of either. ---- */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 1rem 1.75rem;
+    font-size: 1rem;
+    border: 2px solid var(--ink);
+    transition: transform 120ms var(--ease-out, ease-out), background-color 120ms var(--ease-out, ease-out), color 120ms var(--ease-out, ease-out);
+  }
+  .btn-secondary:hover { background: var(--ink); color: #ffffff; }
+  .btn-secondary:active { transform: translateY(1px); }
+  .btn-sm { padding: 0.625rem 1.125rem; font-size: 0.9375rem; min-height: 2.75rem; }
+  /* ---- end Slice B block ---- */
 }
 
-/* Baby-blue surfaces get the dotted-grid texture overlay */
-.bg-blue {
-  background-image: url("./assets/img/texture-blue.webp");
-  background-size: 220px 220px;
-  background-repeat: repeat;
-  background-blend-mode: multiply;
+/* Baby-blue fills on buttons, chips and banners stay flat. Only section-sized
+   blue surfaces carry the dotted grid, drawn in CSS so it never shows tile
+   seams (the old 220px image tile had a baked-in gradient that striped). */
+section.bg-blue,
+.bg-blue-texture {
+  background-image: radial-gradient(rgb(10 10 10 / 0.1) 1px, transparent 1.4px);
+  background-size: 7px 7px;
 }
 
 

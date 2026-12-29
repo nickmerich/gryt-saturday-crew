@@ -89,7 +89,7 @@ function PressPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
-          <h2 className="text-3xl sm:text-4xl font-semibold mb-8" style={{ fontFamily: "var(--font-display)" }}>In the news</h2>
+          <h2 className="text-4xl sm:text-5xl uppercase leading-[0.95] mb-8" style={condensed}>In the news</h2>
           <div className="grid gap-10 md:grid-cols-2">
             <Item outlet="The 51st" kind="Event spotlight" date="July 30, 2026" links={[{ label: "Read the weekend guide", href: PRESS_LINKS.the51stWeekendGuide }]} />
             <Item outlet="TribLIVE" kind="Community briefs" date="Aug 26 & Sep 23, 2026" links={[
@@ -100,7 +100,7 @@ function PressPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
-          <h2 className="text-3xl sm:text-4xl font-semibold mb-8" style={{ fontFamily: "var(--font-display)" }}>In conversation</h2>
+          <h2 className="text-4xl sm:text-5xl uppercase leading-[0.95] mb-8" style={condensed}>In conversation</h2>
           <div className="grid gap-10 md:grid-cols-2">
             <Item outlet="Ten Junk Miles" kind="Podcast interview" date="December 15, 2026" links={[
               { label: "Listen to Long Run 277", href: PRESS_LINKS.tenJunkMilesEpisode },
@@ -119,7 +119,7 @@ function PressPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
-          <h2 className="text-3xl sm:text-4xl font-semibold mb-8" style={{ fontFamily: "var(--font-display)" }}>Helping people find the starting line</h2>
+          <h2 className="text-4xl sm:text-5xl uppercase leading-[0.95] mb-8" style={condensed}>Helping people find the starting line</h2>
           <ul className="border-t border-foreground/15">
             {LISTINGS.map((l) => (
               <li key={l.name} className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">

@@ -110,8 +110,8 @@ function Founder({ role, name, paras, linkedin, first }: { role: string; name: s
 
 function Pillar({ title, text }: { title: string; text: string }) {
   return (
-    <div className="border border-ink/15 p-6">
-      <h3 className="text-2xl uppercase leading-tight mb-3" style={condensed}>
+    <div className="grid gap-3 border-t border-ink/20 py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
+      <h3 className="text-2xl uppercase leading-tight" style={condensed}>
         {title}
       </h3>
       <p className="text-ink/80 leading-relaxed" style={body}>
@@ -165,7 +165,7 @@ function AboutPage() {
       <section className="bg-paper text-ink" aria-labelledby="origin-heading">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
           <Eyebrow className="text-ink/70">WHO'S BEHIND GRYT</Eyebrow>
-          <h2 id="origin-heading" className="font-condensed font-bold text-4xl sm:text-5xl leading-tight">
+          <h2 id="origin-heading" className="font-condensed font-bold text-4xl sm:text-5xl uppercase leading-[0.95]">
             Built by people who've done hard things before.
           </h2>
           <div className="mt-6 space-y-4 text-lg text-ink/80 leading-relaxed" style={body}>
@@ -209,17 +209,18 @@ function AboutPage() {
           <p className="mt-5 text-foreground/75 max-w-xl" style={body}>
             Two different backgrounds. One shared belief: effort is better together.
           </p>
+          <div className="mt-10 grid items-start gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-14">
           <img
             src={bostonImg}
             srcSet={`${boston476Img} 476w, ${bostonImg} 883w`}
-            sizes="(min-width: 496px) 448px, calc(100vw - 48px)"
+            sizes="(min-width: 768px) 420px, calc(100vw - 48px)"
             width={883}
             height={1176}
             alt="Laura with her 2020 Boston Marathon virtual bib, next to Nick"
-            className="mt-10 w-full max-w-md h-auto"
+            className="w-full h-auto grayscale contrast-[1.1]"
             loading="lazy"
           />
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <div className="grid gap-12">
             <Founder
               role="Co-founder / Runner / Community host"
               name="Laura Merich"
@@ -241,6 +242,7 @@ function AboutPage() {
               ]}
             />
           </div>
+          </div>
           <p className="mt-12 text-xl text-foreground/85" style={body}>
             The founders start the circle. The people who keep showing up make it a club.
           </p>
@@ -251,7 +253,7 @@ function AboutPage() {
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
           <Eyebrow className="text-ink/60">What GRYT does</Eyebrow>
           <H2 lines={["Less scrolling.", "More showing up."]} />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 border-b border-ink/20">
             <Pillar
               title="Free Saturday runs"
               text="We meet Saturdays at 7 AM at 212 Valley Brook Road in McMurray, in Peters Township, on the Montour / Peters Trail, with an out-and-back route and room to walk, jog, or run. A regular time and place means one less thing to figure out."
@@ -300,7 +302,7 @@ function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="mt-16 flex flex-wrap items-end justify-between gap-8">
+          <div className="mt-16 flex flex-col items-start gap-6">
             <MissionStamp size="lg" className="text-foreground" />
             <a href="/#join" className="btn-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
               RSVP Saturday
@@ -312,7 +314,7 @@ function AboutPage() {
       <section className="bg-paper text-ink" aria-labelledby="not-fast-heading">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
           <Eyebrow className="text-ink/70">If you're not fast</Eyebrow>
-          <h2 id="not-fast-heading" className="font-condensed font-bold text-4xl sm:text-5xl leading-tight">
+          <h2 id="not-fast-heading" className="font-condensed font-bold text-4xl sm:text-5xl uppercase leading-[0.95]">
             A free run club for every pace in Pittsburgh's South Hills
           </h2>
           <div className="mt-8 space-y-8" style={body}>
