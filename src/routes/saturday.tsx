@@ -14,6 +14,8 @@ import {
 } from "@/lib/run-schedule";
 import { MEET_ADDRESS, MEET_MAPS_URL, PARKING_NOTE } from "@/lib/montour-route";
 import coffeePhoto from "@/assets/photos/run-club-6.jpg.asset.json";
+import crewTrail800 from "@/assets/img/crew-trail-800.webp";
+import crewTrail from "@/assets/img/crew-trail.webp";
 
 const PAGE_URL = "https://gryt-run-club.lovable.app/saturday";
 const PAGE_TITLE = "This Saturday · GRYT Run Club (7 AM, McMurray PA)";
@@ -98,7 +100,8 @@ function SaturdayPage() {
       <SiteNav />
       <main>
         <section className="border-b border-foreground/15 px-5 py-12 sm:px-12 md:py-16 lg:px-24">
-          <div className="mx-auto max-w-[1180px]">
+          <div className="mx-auto grid max-w-[1180px] items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
+            <div className="min-w-0">
             <div className="eyebrow text-foreground/70 mb-3">
               GRYT Run #{occ.runNumber}, {dateLong}
             </div>
@@ -144,6 +147,16 @@ function SaturdayPage() {
                 Apple / Outlook (.ics)
               </a>
             </div>
+            </div>
+            <img
+              src={crewTrail800}
+              srcSet={`${crewTrail800} 800w, ${crewTrail} 1594w`}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              width={1594}
+              height={762}
+              alt="GRYT runners together on the trail"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
         </section>
 
