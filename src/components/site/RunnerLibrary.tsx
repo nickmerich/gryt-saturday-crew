@@ -4,7 +4,7 @@ import { LIBRARY, PATHS, TOPICS, byId, inSeason, type LibraryEntry, type Topic }
 
 const mono = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" } as const;
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+  "focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2";
 
 function kindLabel(e: LibraryEntry) {
   if (e.kind === "tool") return "Free tool";
@@ -28,7 +28,7 @@ export function TwoDoors() {
         <span className="mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
           Saturday, 7 AM. Valley Brook Road lot.
         </span>
-        <span className="mt-3 block text-[15px] leading-[1.6] text-ink/80">
+        <span className="mt-3 block text-[15px] leading-[1.6] text-ink/80 group-hover:text-background/85">
           Free, no-drop, every pace. RSVP takes about two minutes.
         </span>
         <span className="mt-6 inline-block text-[12px] tracking-[0.22em] uppercase font-bold" style={mono}>
@@ -37,7 +37,7 @@ export function TwoDoors() {
       </Link>
       <a
         href="#library"
-        className={`group block bg-background p-7 md:p-10 hover:bg-background transition-colors ${focusRing}`}
+        className={`group block bg-background p-7 md:p-10 hover:bg-blue-tint transition-colors ${focusRing}`}
       >
         <span className="text-[12px] tracking-[0.22em] uppercase text-foreground" style={mono}>
           Here to learn
@@ -177,7 +177,7 @@ export function Library() {
       ) : null}
 
       <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:justify-between mb-8">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by topic">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
           {TOPICS.map((t) => {
             const count = t.id === "all" ? LIBRARY.length : LIBRARY.filter((e) => e.topic === t.id).length;
             const active = topic === t.id;
@@ -185,10 +185,9 @@ export function Library() {
               <button
                 key={t.id}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => pick(t.id)}
-                className={`px-3.5 py-2 text-[13px] border transition-colors ${focusRing} ${
+                className={`min-h-11 px-3.5 py-2 text-[13px] border transition-colors ${focusRing} ${
                   active ? "bg-blue text-ink border-blue font-bold" : "border-foreground/30 text-foreground/85 hover:border-blue"
                 }`}
               >
@@ -204,7 +203,7 @@ export function Library() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search: hills, shoes, ice…"
-            className="w-full bg-background border border-foreground/30 px-4 py-2.5 text-[14px] placeholder:text-foreground/55 focus:outline-none focus:border-blue"
+            className={`w-full min-h-11 bg-background border border-foreground/30 px-4 py-2.5 text-base placeholder:text-foreground/65 focus:border-ink ${focusRing}`}
           />
         </label>
       </div>

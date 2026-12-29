@@ -188,7 +188,7 @@ function PlanPage() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="bg-background px-8 py-4 uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-background/85 disabled:opacity-60"
+                className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "loading" ? "Building your plan…" : "Build my plan"}
               </button>

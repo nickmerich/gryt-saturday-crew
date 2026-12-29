@@ -457,7 +457,7 @@ function ManifestoPage() {
                     sizes={p.sizes}
                     alt={p.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <figcaption className="p-5 md:p-6 border-t border-foreground/10">
