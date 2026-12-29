@@ -480,7 +480,7 @@ function WaiverPage() {
                 type="button"
                 onClick={() => setStep((s) => (s > 0 ? ((s - 1) as 0 | 1 | 2) : s))}
                 disabled={step === 0}
-                className="text-[13px] font-bold tracking-[0.1em] uppercase px-4 py-3 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background hover:text-ink transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                className="text-[13px] font-bold tracking-[0.1em] uppercase px-4 py-3 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 Back
               </button>
@@ -651,14 +651,14 @@ function SignedView({ record }: { record: SignedRecord }) {
             <button
               onClick={downloadPdf}
               disabled={downloading}
-              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background hover:text-ink transition-colors disabled:opacity-50"
+              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/30 text-foreground hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
               style={{ fontFamily: "var(--font-body)" }}
             >
               {downloading ? "Preparing…" : "Download PDF copy"}
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/20 text-foreground/70 hover:bg-foreground hover:text-background hover:text-ink transition-colors"
+              className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border border-foreground/20 text-foreground/70 hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Print
@@ -692,8 +692,8 @@ function Stepper({ step }: { step: 0 | 1 | 2 }) {
       </div>
       <div className="h-1.5 bg-foreground/15 relative overflow-hidden">
         <div
-          className="absolute inset-y-0 left-0 bg-blue transition-all duration-300"
-          style={{ width: `${pct}%` }}
+          className="absolute inset-0 origin-left bg-blue transition-transform duration-250 ease-[var(--ease-out)] motion-reduce:transition-none"
+          style={{ transform: `scaleX(${pct / 100})` }}
         />
       </div>
       <div className="flex justify-between mt-2 text-[10px] tracking-[0.12em] uppercase text-foreground/70">
@@ -828,7 +828,7 @@ function Clause({ n, children }: { n: string; children: ReactNode }) {
 }
 
 const inputCls =
-  "w-full bg-background border border-foreground/25 px-3.5 py-2.5 text-foreground text-[15px] focus:outline-none focus:border-blue focus:bg-background";
+  "w-full bg-background border border-n-500 px-3.5 py-2.5 text-foreground text-base focus-visible:outline-ink";
 
 function Field({
   label,
