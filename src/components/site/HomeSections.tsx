@@ -98,15 +98,13 @@ export function FirstSaturday() {
         <h2 id="first-saturday-title" className="display-condensed text-[clamp(44px,11vw,88px)]">
           How Saturday goes
         </h2>
-        <ol className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
+        <ol className="mt-8 grid border-t-2 border-foreground md:mt-12 md:grid-cols-3">
           {STEPS.map(({ Icon, title, body }) => (
-            <li key={title} className="relative flex min-w-0 gap-4 border-2 border-foreground bg-background p-5 md:flex-col md:gap-6 md:p-7">
-              <span className="flex size-14 shrink-0 items-center justify-center bg-blue text-ink md:size-16">
-                <Icon aria-hidden="true" size={28} strokeWidth={1.75} />
-              </span>
+            <li key={title} className="flex min-w-0 gap-4 border-b border-foreground/20 py-6 md:flex-col md:gap-5 md:border-b-0 md:border-l md:px-8 md:py-8 md:first:border-l-0 md:first:pl-0">
+              <Icon aria-hidden="true" size={26} strokeWidth={1.75} className="mt-1 shrink-0 text-foreground md:mt-0" />
               <div className="min-w-0">
                 <h3 className="display-condensed text-[30px] leading-none md:text-[38px]">{title}</h3>
-                <p className="mt-2.5 text-base leading-[1.55] text-foreground/85">{body}</p>
+                <p className="mt-2.5 max-w-[34ch] text-base leading-[1.55] text-foreground/85">{body}</p>
               </div>
             </li>
           ))}
