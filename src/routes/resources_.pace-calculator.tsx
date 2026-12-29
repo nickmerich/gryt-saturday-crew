@@ -188,7 +188,7 @@ function PaceCalculatorPage() {
               onClick={() => setPreset(p.id)}
               className={`px-3.5 py-2 text-[13px] border transition-colors ${
                 preset === p.id
-                  ? "bg-blue text-ink border-blue font-bold"
+                  ? "bg-blue text-ink border-ink font-bold"
                   : "border-foreground/30 text-foreground/85 hover:border-blue"
               }`}
             >
@@ -243,8 +243,8 @@ function PaceCalculatorPage() {
             <thead>
               <tr className="text-[11px] tracking-[0.2em] uppercase text-foreground/70 font-mono">
                 <th className="py-2 pr-4 font-normal">Race</th>
-                <th className="py-2 pr-4 font-normal">Finish</th>
-                <th className="py-2 font-normal">Pace / mi</th>
+                <th className="py-2 pr-4 font-normal text-right">Finish</th>
+                <th className="py-2 font-normal text-right">Pace / mi</th>
               </tr>
             </thead>
             <tbody>
@@ -253,8 +253,8 @@ function PaceCalculatorPage() {
                 return (
                   <tr key={p.id} className="border-t border-foreground/15">
                     <td className="py-2.5 pr-4 font-bold">{p.label}</td>
-                    <td className="py-2.5 pr-4">{fmtClock(t)}</td>
-                    <td className="py-2.5">{fmtClock(t / p.miles)}</td>
+                    <td className="py-2.5 pr-4 text-right">{fmtClock(t)}</td>
+                    <td className="py-2.5 text-right">{fmtClock(t / p.miles)}</td>
                   </tr>
                 );
               })}
