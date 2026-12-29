@@ -14,6 +14,7 @@ import { runNumberForDate } from "@/lib/run-schedule";
 import { CheckinQr } from "@/components/site/CheckinQr";
 import { CheckinAdminGate } from "@/components/site/CheckinAdminGate";
 import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
+import { partyGuestLabel } from "@/lib/admin/organizer-ui";
 
 export const Route = createFileRoute("/admin/checkin")({
   ssr: false,
@@ -393,7 +394,7 @@ function CheckinPage() {
                 </div>
                 <div className="text-xs text-muted-foreground mt-0.5 break-all">
                   {row.contact || "No contact given"}
-                  {row.partySize > 1 ? ` · bringing ${row.partySize}` : ""}
+                  {row.partySize > 1 ? ` · ${partyGuestLabel(row.partySize)}` : ""}
                   {row.broughtBy ? ` · brought by ${row.broughtBy}` : ""}
                 </div>
               </div>
