@@ -649,7 +649,7 @@ function NextIssue() {
 
 function PartnerSplit() {
   return (
-    <div className="bg-blue text-ink p-10 md:p-14 flex flex-col justify-between min-h-[360px]">
+    <div className="bg-blue bg-blue-texture text-ink p-10 md:p-14 flex flex-col justify-between min-h-[360px]">
       <div>
         <span className="text-ink/85 text-[12px] tracking-[0.22em] uppercase mb-4 block" style={mono}>
           § 06 · Partnerships
