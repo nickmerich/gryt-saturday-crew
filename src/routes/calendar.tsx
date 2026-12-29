@@ -246,9 +246,7 @@ function CalendarPage() {
             {cells.map((cell, i) => (
               <div
                 key={i}
-                className={`bg-background min-h-[86px] sm:min-h-[104px] p-1 sm:p-2 ${
-                  cell?.run ? "" : "opacity-70"
-                }`}
+                className={`bg-background min-h-[86px] sm:min-h-[104px] p-1 sm:p-2`}
               >
                 {cell && (
                   <>
@@ -256,7 +254,7 @@ function CalendarPage() {
                       className={`text-sm ${
                         cell.isToday
                           ? "inline-flex h-6 w-6 items-center justify-center bg-blue text-ink font-bold"
-                          : "text-foreground/70"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {cell.d}
