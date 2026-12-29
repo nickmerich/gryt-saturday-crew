@@ -271,7 +271,15 @@ function CalendarPage() {
                         style={{ fontFamily: "var(--font-body)" }}
                       >
                         {cell.run.kind !== "cancelled" && cell.run.time}
-                        <span className={cell.run.kind === "cancelled" ? "block font-semibold" : "block opacity-80"}>
+                        <span
+                          className={
+                            cell.run.kind === "cancelled"
+                              ? "block font-semibold"
+                              : cell.run.kind === "upcoming"
+                                ? "block opacity-80"
+                                : "block"
+                          }
+                        >
                           {cell.run.label}
                         </span>
                       </div>
