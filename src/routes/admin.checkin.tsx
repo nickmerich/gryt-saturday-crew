@@ -90,7 +90,7 @@ async function postCheckin(payload: Record<string, unknown>): Promise<CheckinMut
 function Count({ value, label }: { value: number | string; label: string }) {
   return (
     <div className="border border-foreground/15 bg-background px-3 py-3 text-center">
-      <div className="display-condensed text-[34px] leading-none text-foreground">{value}</div>
+      <div className="display-condensed text-[34px] leading-none text-foreground tabular-nums">{value}</div>
       <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </div>
@@ -271,13 +271,25 @@ function CheckinPage() {
       )}
 
       {data && (
-        <div className="px-5 sm:px-12 py-5 grid grid-cols-2 sm:grid-cols-5 gap-3 border-b border-foreground/10">
-          <Count value={data.totals.present} label="Here now" />
-          <Count value={data.totals.firstTimers} label="First-timers" />
-          <Count value={data.totals.walkIns} label="Walk-in / paper" />
-          <Count value={data.totals.missingWaiver} label="No waiver" />
-          <Count value={data.totals.notYetIn} label="RSVP not in" />
-        </div>
+        <dl
+          aria-label="Counts for this run"
+          className="px-5 sm:px-12 py-3 flex flex-wrap gap-x-6 gap-y-1 text-sm tabular-nums border-b border-foreground/10"
+        >
+          {(
+            [
+              ["Here now", data.totals.present],
+              ["First-timers", data.totals.firstTimers],
+              ["Walk-in / paper", data.totals.walkIns],
+              ["No waiver", data.totals.missingWaiver],
+              ["RSVP not in", data.totals.notYetIn],
+            ] as const
+          ).map(([label, value]) => (
+            <div key={label} className="flex items-baseline gap-1.5">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="font-semibold text-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
 
       {notice && (
@@ -295,33 +307,6 @@ function CheckinPage() {
             {(mutation.error as Error).message} Nothing was saved, tap again.
           </div>
         )}
-
-      {data && editable && (
-        <PaperEntry
-          pending={mutation.isPending}
-          onAdd={(entry, done, onSharedContact) =>
-            mutation.mutate(
-              { action: "paper", ...entry },
-              {
-                onSuccess: done,
-                onError: (e) => {
-                  const holder = (e as Error & { sharedContactWith?: string }).sharedContactWith;
-                  if (holder !== undefined) onSharedContact(holder);
-                },
-              },
-            )
-          }
-        />
-      )}
-
-      {data && (
-        <ScoreAndMonday
-          data={data}
-          editable={editable}
-          pending={mutation.isPending}
-          onHeadcount={(headcount) => mutation.mutate({ action: "headcount", headcount })}
-        />
-      )}
 
       <div className="px-5 sm:px-12 py-4 flex flex-wrap items-center gap-3 border-y border-foreground/10">
         <label htmlFor="checkin-search" className="sr-only">
@@ -430,6 +415,43 @@ function CheckinPage() {
             <div className="px-5 sm:px-12 py-10 text-sm text-muted-foreground">Nobody matches.</div>
           )}
         </div>
+      )}
+
+      {data && editable && (
+        <details className="border-t border-foreground/10">
+          <summary className="px-5 sm:px-12 py-4 min-h-12 cursor-pointer text-sm font-semibold uppercase tracking-wider">
+            Paper entry: add from the clipboard
+          </summary>
+          <PaperEntry
+            pending={mutation.isPending}
+            onAdd={(entry, done, onSharedContact) =>
+              mutation.mutate(
+                { action: "paper", ...entry },
+                {
+                  onSuccess: done,
+                  onError: (e) => {
+                    const holder = (e as Error & { sharedContactWith?: string }).sharedContactWith;
+                    if (holder !== undefined) onSharedContact(holder);
+                  },
+                },
+              )
+            }
+          />
+        </details>
+      )}
+
+      {data && (
+        <details className="border-t border-foreground/10">
+          <summary className="px-5 sm:px-12 py-4 min-h-12 cursor-pointer text-sm font-semibold uppercase tracking-wider">
+            After the run: headcount, score and Monday list
+          </summary>
+          <ScoreAndMonday
+            data={data}
+            editable={editable}
+            pending={mutation.isPending}
+            onHeadcount={(headcount) => mutation.mutate({ action: "headcount", headcount })}
+          />
+        </details>
       )}
     </main>
   );
