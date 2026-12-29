@@ -254,7 +254,7 @@ function AdminRosterPage() {
                 )}
                 {row.pastWaiver && (
                   <div className="mt-1 text-xs text-muted-foreground">
-                    {row.pastWaiver.season} waiver · {formatDay(row.pastWaiver.signedOn)}
+                    {row.pastWaiver.season} waiver, signed {formatDay(row.pastWaiver.signedOn)}
                   </div>
                 )}
               </div>
