@@ -1642,9 +1642,13 @@ function InlineWaiver({
         // The server says which season it wrote; a reply without one is 2026.
         season: seasonOfSignature(res as { season?: number }),
       };
+      // Only an active-season row is saved or shown as completed.
+      if (result.season !== ACTIVE_WAIVER_SEASON) {
+        throw new Error("This page is out of date. Refresh and sign again.");
+      }
       setDone(result);
       saveStoredWaiver(result);
-      if (result.season === ACTIVE_WAIVER_SEASON) onSigned?.();
+      onSigned?.();
 
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");

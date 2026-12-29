@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "re
 import { signWaiver } from "@/lib/waiver.functions";
 import {
   ACTIVE_WAIVER,
+  ACTIVE_WAIVER_SEASON,
   activeStoredWaiverReceipt,
   seasonOfSignature,
   waiverSeasonInfo,
@@ -189,6 +190,10 @@ function WaiverPage() {
         // The server says which season it wrote; a reply without one is 2026.
         season: seasonOfSignature(res as { season?: number }),
       };
+      // Only an active-season row is saved or shown as completed.
+      if (record.season !== ACTIVE_WAIVER_SEASON) {
+        throw new Error("This page is out of date. Refresh and sign again.");
+      }
       try {
         localStorage.setItem(SIGNED_KEY, JSON.stringify(record));
         if (remember) {
