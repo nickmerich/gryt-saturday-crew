@@ -14,7 +14,7 @@ import { runNumberForDate } from "@/lib/run-schedule";
 import { CheckinQr } from "@/components/site/CheckinQr";
 import { CheckinAdminGate } from "@/components/site/CheckinAdminGate";
 import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
-import { partyGuestLabel } from "@/lib/admin/organizer-ui";
+import { errorRowKey, partyGuestLabel, writeSection } from "@/lib/admin/organizer-ui";
 
 export const Route = createFileRoute("/admin/checkin")({
   ssr: false,
@@ -162,6 +162,23 @@ function CheckinPage() {
     [data],
   );
   const editable = data?.editable ?? false;
+  // Where the last write came from, so its message shows next to what was tapped.
+  const lastWrite = mutation.variables as Record<string, unknown> | undefined;
+  const lastSection = writeSection(lastWrite);
+  const pendingKey =
+    mutation.isPending && typeof lastWrite?.personKey === "string" ? lastWrite.personKey : null;
+  const errorKey = mutation.isError ? errorRowKey(lastWrite, filtered.map((row) => row.key)) : null;
+  const sharedContactError =
+    mutation.isError &&
+    (mutation.error as Error & { sharedContactWith?: string }).sharedContactWith !== undefined;
+  const errorText = mutation.isError ? `${(mutation.error as Error).message} Nothing was saved, tap again.` : "";
+  const showPageError =
+    mutation.isError &&
+    !sharedContactError &&
+    errorKey === null &&
+    lastSection !== "paper" &&
+    lastSection !== "headcount";
+  const showPageNotice = notice !== "" && lastSection !== "paper";
 
   return (
     <main className="min-h-screen bg-background text-foreground pb-24">
@@ -295,7 +312,7 @@ function CheckinPage() {
         </dl>
       )}
 
-      {notice && (
+      {showPageNotice && (
         <div
           role="status"
           className="px-5 sm:px-12 py-3 text-sm text-foreground bg-blue-tint border-b border-blue"
@@ -303,13 +320,11 @@ function CheckinPage() {
           {notice}
         </div>
       )}
-      {mutation.isError &&
-        (mutation.error as Error & { sharedContactWith?: string }).sharedContactWith ===
-          undefined && (
-          <div role="alert" className="px-5 sm:px-12 py-3 text-sm text-red-700">
-            {(mutation.error as Error).message} Nothing was saved, tap again.
-          </div>
-        )}
+      {showPageError && (
+        <div role="alert" className="px-5 sm:px-12 py-3 text-sm text-red-700">
+          {errorText}
+        </div>
+      )}
 
       <div className="px-5 sm:px-12 py-4 flex flex-wrap items-center gap-3 border-y border-foreground/10">
         <label htmlFor="checkin-search" className="sr-only">
@@ -350,7 +365,8 @@ function CheckinPage() {
       {data && (
         <div className="divide-y divide-foreground/10">
           {filtered.map((row) => (
-            <div key={row.key} className="px-5 sm:px-12 py-3 flex items-center gap-3">
+            <div key={row.key} className="px-5 sm:px-12 py-3">
+            <div className="flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium break-words">{row.name}</span>
@@ -417,15 +433,21 @@ function CheckinPage() {
                     <span className="inline-flex min-h-11 items-center border-2 border-green-700 bg-green-50 text-green-900 px-3 text-xs uppercase tracking-wider">
                       <span aria-hidden="true">✓&nbsp;</span>Here
                     </span>
-                    <button
-                      type="button"
-                      disabled={mutation.isPending || !editable}
-                      onClick={() => setConfirmUndo(row.key)}
-                      aria-label={`Undo check-in for ${row.name}`}
-                      className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
-                    >
-                      Undo
-                    </button>
+                    {pendingKey === row.key ? (
+                      <span role="status" className="min-w-11 px-2 text-xs uppercase tracking-wider text-muted-foreground">
+                        Saving…
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={mutation.isPending || !editable}
+                        onClick={() => setConfirmUndo(row.key)}
+                        aria-label={`Undo check-in for ${row.name}`}
+                        className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
+                      >
+                        Undo
+                      </button>
+                    )}
                   </div>
                 )
               ) : (
@@ -440,11 +462,17 @@ function CheckinPage() {
                       contact: row.contact,
                     })
                   }
-                  className="shrink-0 bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
+                  className="shrink-0 min-w-[7.5rem] bg-blue text-ink border-2 border-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
                 >
-                  Check in
+                  {pendingKey === row.key ? "Saving…" : "Check in"}
                 </button>
               )}
+            </div>
+            {errorKey === row.key && (
+              <p role="alert" className="mt-2 text-sm text-red-700">
+                {errorText}
+              </p>
+            )}
             </div>
           ))}
           {filtered.length === 0 && (
@@ -473,6 +501,16 @@ function CheckinPage() {
               )
             }
           />
+          {lastSection === "paper" && notice && (
+            <p role="status" className="px-5 sm:px-12 pb-4 text-sm text-foreground">
+              {notice}
+            </p>
+          )}
+          {lastSection === "paper" && mutation.isError && !sharedContactError && (
+            <p role="alert" className="px-5 sm:px-12 pb-4 text-sm text-red-700">
+              {errorText}
+            </p>
+          )}
         </details>
       )}
 
@@ -486,6 +524,7 @@ function CheckinPage() {
             editable={editable}
             pending={mutation.isPending}
             onHeadcount={(headcount) => mutation.mutate({ action: "headcount", headcount })}
+            headcountError={lastSection === "headcount" && mutation.isError ? errorText : ""}
           />
         </details>
       )}
@@ -684,11 +723,13 @@ function ScoreAndMonday({
   editable,
   pending,
   onHeadcount,
+  headcountError,
 }: {
   data: CheckinResponse;
   editable: boolean;
   pending: boolean;
   onHeadcount: (n: number) => void;
+  headcountError: string;
 }) {
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -754,6 +795,11 @@ function ScoreAndMonday({
             Save headcount
           </button>
         </form>
+        {headcountError && (
+          <p role="alert" className="mt-2 text-sm text-red-700">
+            {headcountError}
+          </p>
+        )}
         <div className="mt-5 border-2 border-foreground/15 px-4 py-4">
           <div className="flex items-baseline justify-between gap-3 flex-wrap">
             <div className="display-condensed text-5xl leading-none">

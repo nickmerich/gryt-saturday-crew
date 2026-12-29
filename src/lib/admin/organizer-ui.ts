@@ -48,6 +48,17 @@ export function errorRowKey(
   return visibleKeys.includes(key) ? key : null;
 }
 
+/** Which on-page section a check-in write came from, so its message can show next to it. */
+export function writeSection(
+  variables: Record<string, unknown> | undefined,
+): "paper" | "headcount" | "row" | null {
+  const action = variables?.action;
+  if (action === "paper") return "paper";
+  if (action === "headcount") return "headcount";
+  if (action === "check-in" || action === "undo") return "row";
+  return null;
+}
+
 export type MemberFlagsView = {
   issues: string[];
   note: "Checking…" | "Couldn't check" | null;

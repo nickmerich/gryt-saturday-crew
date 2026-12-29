@@ -5,6 +5,7 @@ import {
   memberFlagsView,
   namesToTarget,
   partyGuestLabel,
+  writeSection,
 } from "../src/lib/admin/organizer-ui";
 import { SCORE_TARGET } from "../src/lib/checkin/monday-list";
 
@@ -86,5 +87,15 @@ describe("member flags", () => {
     const failed = memberFlagsView([], { status: "error" });
     expect(failed.note).toBe("Couldn't check");
     expect(failed.ok).toBe(false);
+  });
+});
+
+describe("write section", () => {
+  test("maps each check-in action to where its message shows", () => {
+    expect(writeSection({ action: "paper", name: "x" })).toBe("paper");
+    expect(writeSection({ action: "headcount", headcount: 3 })).toBe("headcount");
+    expect(writeSection({ action: "check-in", personKey: "a" })).toBe("row");
+    expect(writeSection({ action: "undo", personKey: "a" })).toBe("row");
+    expect(writeSection(undefined)).toBeNull();
   });
 });
