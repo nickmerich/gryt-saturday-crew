@@ -264,14 +264,14 @@ function TimerPage() {
               value={bib}
               onChange={(e) => setBib(e.target.value)}
               placeholder="Bib"
-              className="min-w-0 bg-background border border-foreground/30 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
               inputMode="numeric"
             />
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Runner name"
-              className="min-w-0 bg-background border border-foreground/30 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/55"
+              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
             />
             <button
               type="submit"
