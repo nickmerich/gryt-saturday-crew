@@ -31,7 +31,7 @@ function AdminReviews() {
       <ul className="mt-6 space-y-4">
         {q.data?.map(r => <li key={r.id} className="border border-foreground/15 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="font-bold">{r.first_name} <span className="text-foreground">{'★'.repeat(r.rating)}</span></span>
+            <span className="font-bold">{r.first_name} <span role="img" aria-label={`${r.rating} of 5 stars`} className="text-foreground">{'★'.repeat(r.rating)}</span></span>
             <span className="eyebrow text-foreground/70">{r.status} · {new Date(r.created_at).toLocaleDateString('en-US', { timeZone: 'America/New_York' })}</span>
           </div>
           {r.email && <p className="mt-1 break-all text-xs text-foreground/70">{r.email}</p>}
