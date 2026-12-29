@@ -46,7 +46,7 @@ function RunsIndex() {
   const reports = data?.reports ?? [];
   const totals = data?.totals;
   const hasData = !!data?.ok && reports.length > 0;
-  const loadFailed = isError || data?.ok === false;
+  const loadFailed = data?.ok === false || (isError && data?.ok !== true);
 
   return (
     <main className="bg-background text-foreground">
