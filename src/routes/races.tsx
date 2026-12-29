@@ -225,7 +225,7 @@ function RacesPage() {
   const past = RACES.filter((r) => isPast(r.iso, today));
   const next = upcoming[0];
   const btnGhost =
-    "btn-secondary";
+    "btn-ghost";
 
   return (
     <main className="bg-background text-foreground">
