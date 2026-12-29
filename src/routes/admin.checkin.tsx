@@ -14,7 +14,13 @@ import { runNumberForDate } from "@/lib/run-schedule";
 import { CheckinQr } from "@/components/site/CheckinQr";
 import { CheckinAdminGate } from "@/components/site/CheckinAdminGate";
 import { checkinAuthHeaders } from "@/lib/checkin/admin-client";
-import { errorRowKey, partyGuestLabel, writeSection } from "@/lib/admin/organizer-ui";
+import {
+  checkinEmptyMessage,
+  errorRowKey,
+  namesToTarget,
+  partyGuestLabel,
+  writeSection,
+} from "@/lib/admin/organizer-ui";
 
 export const Route = createFileRoute("/admin/checkin")({
   ssr: false,
@@ -340,11 +346,12 @@ function CheckinPage() {
         <button
           type="button"
           onClick={() => setOnlyMissing((v) => !v)}
+          aria-pressed={onlyMissing}
           className={`px-3 py-3 text-xs uppercase tracking-wider border-2 ${
             onlyMissing ? "bg-blue text-ink border-ink" : "border-foreground/20 text-foreground"
           }`}
         >
-          Not in yet
+          {onlyMissing ? "✓ " : ""}Not in yet
         </button>
         {isFetching && (
           <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -476,7 +483,9 @@ function CheckinPage() {
             </div>
           ))}
           {filtered.length === 0 && (
-            <div className="px-5 sm:px-12 py-10 text-sm text-muted-foreground">Nobody matches.</div>
+            <div className="px-5 sm:px-12 py-10 text-sm text-muted-foreground">
+              {checkinEmptyMessage({ total: data.people.length, query: q, onlyMissing, editable })}
+            </div>
           )}
         </div>
       )}
@@ -828,7 +837,7 @@ function ScoreAndMonday({
               ? ""
               : score >= SCORE_TARGET
                 ? "On target."
-                : `${Math.max(0, Math.ceil((data.headcount ?? 0) * 0.9) - named)} more names to hit it.`}
+                : `${namesToTarget(data.headcount, named, SCORE_TARGET)} more names to hit it.`}
           </p>
         </div>
       </section>
