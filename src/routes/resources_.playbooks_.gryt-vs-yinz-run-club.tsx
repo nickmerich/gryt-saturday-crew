@@ -4,58 +4,76 @@ import { Link as LinkIcon, Check, Facebook, Linkedin } from "lucide-react";
 import { SiteNav, SiteFooter } from "@/components/site/Chrome";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import ogImage from "@/assets/og-playbooks.jpg";
+import heroImg from "@/assets/gryt-vs-yinz-run-club.webp";
 
 const SITE = "https://grytrunclub.com";
 const URL = `${SITE}/resources/playbooks/gryt-vs-yinz-run-club`;
 const TITLE =
   "GRYT vs Yinz Run Club: Which Pittsburgh Run Club Is Right for You? · gryt run club";
+const HEADLINE =
+  "GRYT vs Yinz Run Club: Which Pittsburgh Run Club Is Right for You?";
 const DESCRIPTION =
-  "An honest comparison of Yinz Run Club and GRYT Run Club: location, schedule, group size, and post-run culture. Figure out which Pittsburgh run club actually fits your life.";
+  "Compare yinz run club pittsburgh with GRYT: schedules, locations, cost, and pace. See which free group fits your week and where to start running.";
+const OG_DESCRIPTION =
+  "Yinz Run Club meets Wednesday evenings in city neighborhoods, while GRYT runs Saturday 7 AM in McMurray. See schedules, costs, and formats for five Pittsburgh clubs.";
+const HERO_ALT =
+  "Runners gather at a Pittsburgh trailhead on a Saturday morning, comparing local run clubs";
 const PUBLISHED = "2026-01-27";
-const MODIFIED = "2026-11-10";
+const MODIFIED = "2026-12-18";
 
 const SECTIONS: Array<{ id: string; label: string }> = [
-  { id: "what-yinz-is", label: "What Yinz Run Club Is" },
-  { id: "what-gryt-is", label: "What GRYT Run Club Is" },
-  { id: "real-differences", label: "The Real Differences" },
-  { id: "location", label: "Location" },
-  { id: "day-and-time", label: "Day and Time" },
-  { id: "group-size", label: "Group Size and Feel" },
-  { id: "post-run", label: "Post-Run Social" },
-  { id: "who-yinz", label: "Who Should Run with Yinz" },
-  { id: "who-gryt", label: "Who Should Run with GRYT" },
-  { id: "both", label: "Can You Run with Both?" },
+  { id: "at-a-glance", label: "Yinz vs GRYT vs Other Clubs at a Glance" },
+  { id: "what-yinz-is", label: "What Is Yinz Run Club?" },
+  { id: "where-gryt-meets", label: "Where Does GRYT Meet?" },
+  { id: "rotating-vs-fixed", label: "Rotating Locations vs a Fixed Trail" },
+  { id: "weekend-clubs", label: "Which Clubs Meet on the Weekend?" },
+  { id: "free", label: "Are Yinz and GRYT Really Free?" },
+  { id: "beginner-friendly", label: "Is Yinz Beginner-Friendly?" },
+  { id: "how-to-choose", label: "How to Choose a Club" },
   { id: "faqs", label: "FAQs" },
+  { id: "conclusion", label: "Conclusion" },
+];
+
+const GLANCE: Array<string[]> = [
+  ["Yinz Run Club", "Rotating city neighborhoods and local parks", "Wednesday evenings, plus biweekly Saturday trail sessions", "Free, volunteer-run", "1 and 3 mile routes, no-drop with sweepers"],
+  ["GRYT Run Club", "Montour/Peters Trail, McMurray", "Every Saturday, 7 AM", "Free, always", "About 4 miles out and back, coffee after"],
+  ["City of Bridges Run Club", "Various Pittsburgh locations", "Monday through Thursday evenings and Saturday mornings", "Free to run; optional paid membership", "Volunteer-led, certified coaches"],
+  ["People Who Run Downtown", "Different bar or restaurant each week", "Tuesday evenings", "No registration or fees", "4 and 6 mile maps, dining after"],
+  ["Fleet Feet Running Club", "Bakery Square and South Hills", "Five days a week", "Pricing not listed; coached programs cost extra", "Recovery runs, pub runs, track workouts"],
+];
+
+const WEEKEND: Array<string[]> = [
+  ["GRYT Run Club", "Every Saturday, 7 AM", "None"],
+  ["Yinz Run Club", "Every other Saturday (confirm start time)", "Wednesday evening"],
+  ["City of Bridges Run Club", "Saturday mornings", "Monday through Thursday evenings"],
+  ["People Who Run Downtown", "None listed", "Tuesday evening"],
+  ["Fleet Feet Running Club", "Not listed", "Weekly sessions"],
 ];
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "Is there a Yinz Run Club in the South Hills?",
-    a: "No. Yinz Run Club is Pittsburgh's largest free run club, but their runs are city-centric with no consistent South Hills presence. Its Wednesday evening runs rotate between businesses in city neighborhoods, and its trail runs rotate between parks every other Saturday morning, so there's no fixed weekly run in McMurray, Peters Township, Upper St. Clair, or Bethel Park.",
+    q: "Is Yinz Run Club beginner-friendly?",
+    a: "Yes. Yinz runs no-drop with sweepers at the back of each pace group, and offers 1 mile and 3 mile routes on Wednesdays. It is open to strollers, dogs, and all experience levels. You need a signed annual waiver before you take part. There is no pace requirement, so first-timers can walk part of it.",
   },
   {
-    q: "What are good alternatives to Yinz Run Club in Pittsburgh's South Hills?",
-    a: "GRYT Run Club is a free, weekly run club based in McMurray, in Peters Township. It meets every Saturday at 7 AM on the Montour / Peters Trail. Always free, no pace requirements. For a weeknight, City of Bridges Run Club has a free Thursday 6:30 PM South Hills run at rotating spots, and Canonsburg Run Club meets Mondays at 6 PM.",
+    q: "Which Pittsburgh run clubs meet on the weekends?",
+    a: "GRYT meets every Saturday at 7 AM on the Montour/Peters Trail in McMurray. Yinz holds trail sessions every other Saturday in rotating parks, and its site lists two different start times, so confirm before going. City of Bridges also lists Saturday mornings among its group runs.",
   },
   {
-    q: "Is GRYT Run Club free like Yinz?",
-    a: "Yes. Completely free. No membership fees, no annual cost, no upsell. Same as Yinz.",
+    q: "Where does GRYT Run Club meet in the South Hills?",
+    a: "GRYT meets at the Montour/Peters Trail in McMurray, PA, every Saturday at 7 AM. The run covers about 4 miles out and back on a flat trail. Afterward, people gather in the parking lot for coffee. It is the same spot every week, so there is nothing to look up.",
   },
   {
-    q: "What time does GRYT Run Club meet?",
-    a: "Every Saturday at 7 AM at the Montour / Peters Trail in McMurray, PA. The run covers roughly four miles out and back. Most people are done and in the parking lot with coffee by 8:15.",
+    q: "Are there any fees for Yinz Run Club or City of Bridges Run Club?",
+    a: "Yinz is described as free and volunteer-run. City of Bridges is an all-volunteer nonprofit that offers an optional membership to support its operations. Neither lists detailed pricing publicly, so check each club's page for current details before you join.",
   },
   {
     q: "Do I need to be fast to join GRYT?",
-    a: "No. Walkers, joggers, and runners all show up. No pace requirement, and no one gets dropped. If it's your first time, arrive ten minutes early — a founder or regular will introduce you before the run starts.",
-  },
-  {
-    q: "How big is GRYT compared to Yinz?",
-    a: "Yinz has over 2,500 members and is Pittsburgh's largest free run club. GRYT is smaller and newer — 33 Strava members, 7 to 15 people on a typical Saturday. The smaller size means you'll know people quickly.",
+    a: "No. Walkers, joggers, and runners all show up, and no one gets dropped. There is no pace requirement. For your first run, arrive ten minutes early. A founder or regular will introduce you before the run starts.",
   },
   {
     q: "What happens after the run at GRYT?",
-    a: "Coffee in the parking lot. Every week. No agenda, no pitch. People hang around as long as they want, then go on with their Saturday.",
+    a: "Coffee in the parking lot, every week. No agenda, no pitch. People stay as long as they want, then go on with their Saturday. The run is the excuse. The community happens after.",
   },
 ];
 
@@ -69,10 +87,10 @@ export const Route = createFileRoute(
       {
         name: "keywords",
         content:
-          "Yinz Run Club, GRYT Run Club, Pittsburgh run club comparison, South Hills running club, McMurray running club, Montour Trail run club, Peters Township run club, free running club Pittsburgh, Saturday morning run Pittsburgh",
+          "Yinz Run Club, yinz run club pittsburgh, GRYT Run Club, Pittsburgh run club comparison, South Hills running club, McMurray running club, Montour Trail run club, free running club Pittsburgh, Saturday morning run Pittsburgh",
       },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: HEADLINE },
+      { property: "og:description", content: OG_DESCRIPTION },
       { property: "og:type", content: "article" },
       { property: "og:url", content: URL },
       { property: "og:site_name", content: "gryt run club" },
@@ -84,8 +102,8 @@ export const Route = createFileRoute(
       { property: "article:author", content: "Nick Merich" },
       { property: "article:section", content: "Community" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:title", content: HEADLINE },
+      { name: "twitter:description", content: OG_DESCRIPTION },
       { name: "twitter:image", content: `${SITE}${ogImage}` },
     ],
     links: [{ rel: "canonical", href: URL }],
@@ -95,8 +113,7 @@ export const Route = createFileRoute(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
-          headline:
-            "GRYT vs Yinz Run Club: Which Pittsburgh Run Club Is Right for You?",
+          headline: HEADLINE,
           description: DESCRIPTION,
           datePublished: PUBLISHED,
           dateModified: MODIFIED,
@@ -140,6 +157,39 @@ export const Route = createFileRoute(
   component: ArticlePage,
 });
 
+const TH = "p-3 font-bold uppercase tracking-[0.1em] text-[11px]";
+
+function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="overflow-x-auto border border-foreground/15">
+      <table className="w-full text-left text-[14px] md:text-[15px] min-w-[640px]">
+        <thead>
+          <tr className="border-b border-foreground/15 text-foreground">
+            {head.map((h) => (
+              <th key={h} className={TH}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r[0]} className="border-b border-foreground/10">
+              {r.map((c, i) => (
+                <td key={i} className={i === 0 ? "p-3 text-foreground font-bold" : "p-3"}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const A = "text-foreground underline underline-offset-4";
+
 function ArticlePage() {
   return (
     <main className="bg-background text-foreground">
@@ -154,11 +204,22 @@ function ArticlePage() {
           </Link>
           <p className="eyebrow text-foreground mt-8 mb-5">COMMUNITY · 8 MIN READ</p>
           <h1 className="display-condensed uppercase text-[clamp(40px,7vw,96px)] leading-[0.95]">
-            GRYT vs Yinz Run Club: Which Pittsburgh Run Club Is Right for You?
+            {HEADLINE}
           </h1>
+          <p className="mt-4 text-foreground/70 text-sm">Updated December 18, 2026</p>
           <p className="mt-7 text-foreground/75 text-lg md:text-xl leading-[1.55]">
             {DESCRIPTION}
           </p>
+
+          <figure className="mt-10 border border-foreground/15">
+            <img
+              src={heroImg}
+              alt={HERO_ALT}
+              className="w-full h-auto"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
 
           <ShareBar className="mt-8" />
 
@@ -182,65 +243,81 @@ function ArticlePage() {
           </nav>
 
           <div className="mt-12 space-y-5 text-foreground/85 text-[16px] md:text-[17px] leading-[1.7]">
-            <p>You've heard of Yinz Run Club. Maybe you've shown up to a Wednesday evening run downtown, or you've scrolled past their Instagram and thought, that looks fun. But Wednesday evenings are complicated. The South Hills are far from the city at 6:30 PM. And honestly, you're better at mornings than you are at after-work anything.</p>
-            <p>That's a real situation. It's also exactly why this comparison exists.</p>
-            <p>Both clubs are free. Both are genuinely welcoming. But they serve different people, at different times, in different parts of Pittsburgh. Here's an honest look at each so you can figure out which one actually fits your life right now.</p>
+            <p>Choose Yinz Run Club, the Pittsburgh group that runs Wednesday evenings, if you live near the city and want a large, rotating social scene. Choose GRYT if you live in the South Hills and want the same Saturday 7 AM trail run every week with a small, consistent crew. Both are free, and both welcome walkers.</p>
+            <p>If you searched "yinz run club pittsburgh," you probably already like the idea: a free group, no pressure, people to run with. The real question is which one fits your week. Yinz runs mostly in city neighborhoods on weeknights, while GRYT is a South Hills group that meets on Saturday mornings. Here is how they compare, and where other Pittsburgh clubs fit.</p>
 
-            <h2 id="what-yinz-is" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">What Yinz Run Club Is</h2>
-            <p>Yinz Run Club is Pittsburgh's largest free running community, with over 2,500 members. They've built something real: a consistent Wednesday evening run at 6:30 PM with 3-mile and 1-mile options at rotating locations across the city, plus trail runs every other Saturday morning in rotating parks. Both are no-drop, with volunteer pacers and sweepers. As of November 10, 2026, Yinz's site lists the Saturday start as 9:00 AM on one page and 10:00 AM on another, so check before you go.</p>
-            <p>If you live in or near Pittsburgh proper, work a standard schedule, and want a big energetic group run with a social scene attached, Yinz delivers. The size alone means you'll find someone running your pace. Rotating locations keep things fresh. The community is active and it shows.</p>
-            <p>The honest limitation is geography and timing. Yinz is a city club. Their runs happen in Pittsburgh neighborhoods. If you're coming from McMurray, Peters Township, Upper St. Clair, or Bethel Park, a Wednesday 6:30 PM run in the city means fighting traffic, arriving rushed, and getting home late. Their Saturday trail runs are every other week in rotating parks, so they aren't a fixed weekly anchor.</p>
-            <p>None of that is a knock on Yinz. It's just the reality of where they run and when.</p>
+            <h2 id="at-a-glance" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Yinz Run Club vs GRYT vs Other Run Clubs in Pittsburgh at a Glance</h2>
+            <p>Yinz and GRYT are both free and both welcoming. They differ most on place and timing. Yinz moves around the city, and GRYT stays at one trailhead in McMurray. The table below sets them beside three other Pittsburgh groups.</p>
+            <DataTable head={["Club", "Location", "Day and time", "Cost", "Format"]} rows={GLANCE} />
+            <p>One flag on Yinz: its own site lists the Saturday trail start as 9:00 AM on one page and 10:00 AM on another. Confirm the time before you drive anywhere.</p>
 
-            <h2 id="what-gryt-is" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">What GRYT Run Club Is</h2>
-            <p>GRYT Run Club meets every Saturday at 7 AM on the Montour / Peters Trail in McMurray, PA. Four miles out and back on a flat, beginner-friendly trail. Walkers, joggers, and runners all show up. No one gets dropped. After the run, people hang out in the parking lot with coffee.</p>
-            <p>Always free. No membership, no fees, no upsell.</p>
-            <p>Laura and Nick Merich founded GRYT and have 27 marathon finishes between them. On a typical Saturday, 7 to 15 people show up. The Strava club has 33 members. It's a smaller group — and that's part of what makes it work.</p>
-            <p>The 7 AM start is intentional. You're done by 8:15. The rest of Saturday is still yours.</p>
+            <h2 id="what-yinz-is" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">What Is Yinz Run Club, and How Does Membership Work?</h2>
+            <p>Yinz Run Club is a free, volunteer-run group that hosts neighborhood street runs on Wednesday evenings and trail sessions in local parks every other Saturday. There is no paid membership to buy. The club asks you to sign an annual waiver before you take part.</p>
+            <p>Wednesday routes come in 1 and 3 mile versions. The club runs no-drop, with sweepers at the back of each pace group, and it is open to strollers, dogs, and all experience levels. If you want a big, energetic crowd and a different neighborhood each week, that is the draw.</p>
+            <p>The limit is geography. Yinz is a city club. If you live in McMurray, Peters Township, Upper St. Clair, or Bethel Park, a Wednesday evening run in the city means traffic, a rushed arrival, and a late night. The Saturday trail runs rotate between parks and happen only every other week, so they can't anchor your weekly routine. The two Saturday times on the Yinz site are one more reason to check first.</p>
+            <p>That is not a knock on Yinz. It is just where and when they run.</p>
 
-            <h2 id="real-differences" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">The Real Differences</h2>
+            <h2 id="where-gryt-meets" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Where Does GRYT Run Club Meet in the South Hills?</h2>
+            <p><Link to="/" className={A}>GRYT</Link> meets every Saturday at 7 AM at the Montour/Peters Trail in McMurray. The route is about 4 miles out and back on a flat trail that works for beginners. Walkers, joggers, and runners all show up. Nobody gets left behind.</p>
+            <p>Afterward, people hang out in the parking lot with coffee. No agenda, no pitch, no bar tab. You are done by about 8:15, and the rest of Saturday is yours.</p>
+            <p>Laura and Nick Merich founded GRYT and have 27 marathon finishes between them. On a typical Saturday, 7 to 15 people show up, and the Strava club has 33 members. It is a small crew, and that is the point. By your third Saturday, someone will ask how your last race went.</p>
+            <p>If you want the full picture of a first visit, read <Link to="/resources/playbooks/saturday-runs-what-to-expect" className={A}>what to expect at a Saturday run</Link>.</p>
 
-            <h3 id="location" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Location</h3>
-            <p>This is the clearest split. Yinz is a Pittsburgh city club. GRYT is a South Hills club. If you live south of the city, GRYT is probably ten minutes from your house. Yinz is thirty-plus minutes away before you even think about parking.</p>
-            <p>For anyone searching "Yinz Run Club South Hills" or "run club McMurray PA," this matters more than anything else on this list.</p>
+            <h2 id="rotating-vs-fixed" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Rotating Locations vs a Fixed Trail: Which Works Better?</h2>
+            <p>A rotating route keeps things fresh. A fixed trail makes showing up automatic. Which one wins depends on whether you want variety or a habit.</p>
+            <p>Yinz rotates through city neighborhoods and parks. You get new streets and new shops to explore, and the club spreads across Pittsburgh. The tradeoff: you check the location each week, and for South Hills runners the drive into city neighborhoods can take about 25 to 30 minutes before parking.</p>
+            <p>GRYT picks one location and one time and never moves either. For runners in McMurray, Peters Township, Upper St. Clair, and Bethel Park, the trailhead is close. You stop deciding whether to go and just go. Consistency beats everything else, and a fixed spot is the simplest way to build it.</p>
+            <p>If you like exploring, rotation is a feature. If you have struggled to stick with running, a standing appointment usually works better.</p>
 
-            <h3 id="day-and-time" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Day and Time</h3>
-            <p>Yinz runs Wednesday evenings at 6:30 PM and trail runs every other Saturday morning. GRYT runs every Saturday at 7 AM, every week.</p>
-            <p>Wednesday evenings work well if you don't have kids or your schedule is flexible. For parents, 6:30 PM is often the hardest hour of the day — dinner, homework, bedtime. Getting out the door consistently at that time is hard to sustain.</p>
-            <p>Saturday at 7 AM is different. The kids aren't up yet. The day hasn't started. You can run four miles, drink coffee in a parking lot with people you actually like, and still be home before 9.</p>
+            <h2 id="weekend-clubs" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Which Pittsburgh Run Clubs Meet on the Weekend, and When?</h2>
+            <p>GRYT is the only club here that runs every Saturday at the same hour. Yinz offers Saturday trail runs, but only every other week. City of Bridges lists Saturday mornings among its group runs.</p>
+            <DataTable head={["Club", "Weekend run", "Weeknight run"]} rows={WEEKEND} />
+            <p>A Wednesday 6:30 PM start works if your schedule is flexible. For parents it is often the hardest hour of the day: dinner, homework, bedtime. A 7 AM Saturday run happens before the kids are up. You run four miles, drink coffee with people you like, and get home before 9.</p>
+            <p>For more options south of the city, see <Link to="/resources/playbooks/best-free-run-clubs-south-hills-2026" className={A}>free run clubs in the South Hills</Link>. You can also browse the full set of guides in <Link to="/resources/playbooks" className={A}>All playbooks</Link>.</p>
 
-            <h3 id="group-size" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Group Size and Feel</h3>
-            <p>Yinz has 2,500-plus members. That's a scene. You might run next to someone different every week. The energy is high and the variety is real.</p>
-            <p>GRYT is smaller and tighter. You'll know people's names quickly. By your third Saturday, someone will remember how your last race went. It's the difference between a big open gym and a regular pickup game with the same crew.</p>
-            <p>Neither is better in the abstract. It depends on what you need.</p>
+            <h2 id="free" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Are Yinz Run Club and GRYT Really Free?</h2>
+            <p>Yes, both Yinz Run Club and GRYT are free to join. GRYT is free, always, with no membership fees, pricing tiers, or paid plans of any kind. Yinz is described as a free, volunteer-run club.</p>
+            <p>Other clubs vary. City of Bridges is an all-volunteer nonprofit that offers an optional membership to support its work. People Who Run Downtown asks for no registration or fees. Fleet Feet's running club offers coached marathon training for an additional fee. Pricing for these groups is not publicly listed in detail, so check each club's own page before you commit.</p>
+            <p>The real costs at a free club are small: good shoes, maybe a coffee, maybe food or drinks at a post-run stop. At GRYT, the coffee in the parking lot is the whole post-run plan.</p>
 
-            <h3 id="post-run" className="text-xl md:text-2xl font-bold mt-8 mb-1 scroll-mt-24">Post-Run Social</h3>
-            <p>Yinz's post-run social varies by location and night. GRYT's is the same every week: coffee in the parking lot at the Montour / Peters trailhead. No agenda, no pitch, no bar tab. It's a simple ritual, and that consistency is part of why people keep showing up.</p>
+            <h2 id="beginner-friendly" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Is Yinz Run Club Beginner-Friendly? No-Drop Policies and Walker-Friendly Routes</h2>
+            <p>Yes, Yinz Run Club is beginner-friendly, and so is GRYT. Both clubs are built for newcomers and both run no-drop. Here is how each handles it:</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Yinz:</strong> No-drop policy with sweepers at the back of each pace group, and short 1 mile and 3 mile options.</li>
+              <li><strong>GRYT:</strong> A flat, out-and-back trail where walkers, joggers, and runners share the same route and nobody gets left behind.</li>
+              <li><strong>Pace:</strong> Neither club sets a speed requirement.</li>
+              <li><strong>Coming alone:</strong> Most people arrive solo the first time at either one.</li>
+            </ul>
+            <p>Running with a club is common. Strava data cited by Mindbody shows participation in running clubs grew 59% throughout 2024. You will not be the only newcomer.</p>
+            <p>Both clubs are also a social scene. If you are single and want to meet people, a weekly run is a low-pressure way to do it.</p>
 
-            <h2 id="who-yinz" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Who Should Run with Yinz</h2>
-            <p>You live in or near Pittsburgh proper. Wednesday evenings work for you. You want a massive community, rotating locations, and a lot of energy. You're comfortable in a big group and don't need the same faces every week. Yinz is a great club and a strong fit for that profile.</p>
-
-            <h2 id="who-gryt" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Who Should Run with GRYT</h2>
-            <p>You live in the South Hills — McMurray, Peters Township, Upper St. Clair, Bethel Park. Saturday mornings work better than Wednesday evenings. You have kids, or a job that makes weeknight runs hard to stick with. You used to be an athlete and you miss having a group, but you're not chasing a PR right now. You want to know the people you run with.</p>
-            <p>You want coffee after, not a bar.</p>
-            <p>If that sounds like you, GRYT is closer, more convenient, and built specifically for that version of you.</p>
-
-            <h2 id="both" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Can You Run with Both?</h2>
-            <p>Yes. Yinz and GRYT aren't competing for the same Saturday morning slot. They serve different parts of the city on different days. If you want a Saturday morning anchor in the South Hills, GRYT gives you that. If you occasionally want a bigger city run on a Wednesday, Yinz is there.</p>
-            <p>Most people end up gravitating toward whichever club fits their schedule consistently. Consistency is what builds a habit. A habit is what makes running stick.</p>
+            <h2 id="how-to-choose" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">How to Choose Between Yinz Run Club, GRYT, and Other Pittsburgh Run Clubs</h2>
+            <p>Match the club to your week and your zip code. Start with where you live, then pick when you can show up.</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>You live in or near the city and can run Wednesday evenings:</strong> Yinz.</li>
+              <li><strong>You live in the South Hills and want Saturday mornings:</strong> GRYT.</li>
+              <li><strong>You want a social run built around a bar or restaurant on Tuesday:</strong> People Who Run Downtown.</li>
+              <li><strong>You want structured, coached training:</strong> City of Bridges or Fleet Feet.</li>
+              <li><strong>You want a big crowd and rotating scenery:</strong> Yinz.</li>
+              <li><strong>You want to know everyone's name:</strong> GRYT.</li>
+            </ul>
+            <p>You can also run with both. Yinz and GRYT do not compete for the same time slot. Run Saturday morning with GRYT, and drop into a Wednesday city run when you want a bigger scene. For a wider look at your options, see <Link to="/resources/playbooks/best-free-running-clubs-pittsburgh-2026" className={A}>the best free running clubs in Pittsburgh</Link>.</p>
+            <p>Pick the one you will actually show up to. Identity beats motivation.</p>
+            <p className="text-foreground/70 text-sm">Prices and plan limits verified as of December 2026.</p>
 
             <h2 id="faqs" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">FAQs</h2>
             <div className="space-y-6">
               {FAQS.map((f) => (
                 <div key={f.q}>
-                  <p className="font-bold text-foreground">{f.q}</p>
+                  <h3 className="text-xl font-bold text-foreground">{f.q}</h3>
                   <p className="mt-2 text-foreground/80">{f.a}</p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-10">Both clubs are worth knowing about. But if you're in the South Hills and Saturday mornings are when you can actually show up, there's one clear answer.</p>
-            <p>We'll be at the Montour / Peters Trail next Saturday at 7. Most people come alone the first time. That's fine. So did everyone else.</p>
+            <h2 id="conclusion" className="text-2xl md:text-3xl font-bold mt-12 mb-2 scroll-mt-24">Conclusion</h2>
+            <p>If you live in the South Hills and Saturday morning is when you can show up, GRYT is the closer, steadier fit. If you live near the city and want a big Wednesday scene, Yinz is a strong pick. You can always try both.</p>
+            <p>For your first run, pick the club that matches your zip code and your calendar, then go once before you decide. Most people come alone the first time. So did everyone else.</p>
             <p>
               RSVP for this Saturday at{" "}
               <Link to="/" className="text-foreground underline underline-offset-4">

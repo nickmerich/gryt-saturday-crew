@@ -216,7 +216,7 @@ const PLAYBOOKS: Playbook[] = [
     category: "Community",
     readTime: "8 min read",
     description:
-      "An honest comparison of Yinz Run Club and GRYT Run Club — location, schedule, group size, and post-run culture. Figure out which Pittsburgh run club actually fits your life.",
+      "Compare yinz run club pittsburgh with GRYT: schedules, locations, cost, and pace. See which free group fits your week and where to start running.",
     body: [],
     href: "/resources/playbooks/gryt-vs-yinz-run-club",
   },
