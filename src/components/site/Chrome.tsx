@@ -59,7 +59,8 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
   { href: "/shop", label: "Shop" },
 ];
 
-export function SiteNav() {
+/** `stickyBar` hides the header RSVP button on phones where the page already has a sticky RSVP bar. */
+export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -82,7 +83,7 @@ export function SiteNav() {
   return (
     <>
     <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
-      <a className="skip-link" href="#gryt-content">Skip to content</a>
+      <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
         <a href={to("/")} className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
@@ -104,7 +105,8 @@ export function SiteNav() {
         <div className="flex items-center gap-2">
           <a
             href={to("/#join")}
-            className="active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap"
+            onClick={() => setOpen(false)}
+            className={`${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 items-center active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap`}
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
@@ -133,7 +135,7 @@ export function SiteNav() {
                   href={to(l.href)}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  className={`block py-4 text-[17px] font-bold ${isCurrent(l.href) ? "text-foreground" : "text-foreground"}`}
+                  className={`block py-4 text-[17px] font-bold ${isCurrent(l.href) ? "underline decoration-blue decoration-2 underline-offset-4" : ""}`}
                 >
                   {l.label}
                 </a>
@@ -142,6 +144,7 @@ export function SiteNav() {
             <li>
               <a
                 href={STRAVA_CLUB}
+                onClick={() => setOpen(false)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block py-4 text-[15px] text-foreground/70"
@@ -260,7 +263,7 @@ export function RecommendationsBar() {
 export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolean } = {}) {
   const [here, setHere] = useState("");
   useEffect(() => setHere(window.location.pathname), []);
-  const linkCls = "inline-flex min-h-11 items-center text-[15px] font-medium text-foreground underline-offset-4 hover:underline";
+  const linkCls = "inline-flex min-h-11 items-center py-1 text-[15px] leading-tight font-medium text-foreground underline-offset-4 hover:underline";
   const headCls = "mb-2 text-sm font-bold text-foreground";
   return (
     <footer className={`border-t-4 border-blue bg-background pt-14 text-foreground md:pb-16 md:pt-20 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
@@ -270,7 +273,7 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
             <div><GrytBrand size="footer" /></div>
             <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
             <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
-              Saturdays at 7 AM at 212 Valley Brook Road, McMurray, PA 15317, on the Montour/Peters Trail.
+              Pittsburgh, PA. Saturdays at 7 AM at 212 Valley Brook Road, McMurray, PA 15317, on the Montour/Peters Trail.
             </p>
             <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
               Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.

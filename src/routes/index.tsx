@@ -1635,7 +1635,7 @@ function Landing() {
   useScrollReveal();
   return (
     <main className="bg-background text-foreground">
-      <SiteNav />
+      <SiteNav stickyBar />
       <Hero />
       <Reveal><RunnerHighlights /></Reveal>
       <Reveal><FirstSaturday /></Reveal>

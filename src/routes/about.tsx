@@ -342,7 +342,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Ideas for GRYT" className="bg-background text-foreground">
+      <section id="ideas" aria-label="Ideas for GRYT" className="bg-background text-foreground">
         <div className="mx-auto max-w-3xl px-6 pb-16 sm:pb-24">
           <RecommendationsBar />
         </div>
