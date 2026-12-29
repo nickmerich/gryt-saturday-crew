@@ -116,6 +116,8 @@ function CheckinPage() {
   const [q, setQ] = useState("");
   const [onlyMissing, setOnlyMissing] = useState(false);
   const [notice, setNotice] = useState("");
+  // Person key whose undo is waiting for a second tap. UI state only.
+  const [confirmUndo, setConfirmUndo] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const queryKey = ["admin", "checkin", date];
 
@@ -176,6 +178,7 @@ function CheckinPage() {
             onChange={(e) => {
               setDate(e.target.value);
               setNotice("");
+              setConfirmUndo(null);
             }}
             className={`${input} py-2.5 min-w-0 flex-1 max-w-xs`}
           >
@@ -384,14 +387,47 @@ function CheckinPage() {
                 </div>
               </div>
               {row.checkedIn ? (
-                <button
-                  type="button"
-                  disabled={mutation.isPending || !editable}
-                  onClick={() => mutation.mutate({ action: "undo", personKey: row.key })}
-                  className="shrink-0 border-2 border-green-700 bg-green-50 text-green-900 px-3 py-3 text-xs uppercase tracking-wider disabled:opacity-50"
-                >
-                  Here · undo
-                </button>
+                confirmUndo === row.key ? (
+                  <div
+                    role="group"
+                    aria-label={`Undo check-in for ${row.name}?`}
+                    className="shrink-0 flex items-center gap-2"
+                  >
+                    <button
+                      type="button"
+                      disabled={mutation.isPending || !editable}
+                      onClick={() => {
+                        setConfirmUndo(null);
+                        mutation.mutate({ action: "undo", personKey: row.key });
+                      }}
+                      className="min-h-11 border-2 border-ink bg-ink text-white px-3 text-xs font-semibold uppercase tracking-wider disabled:opacity-50"
+                    >
+                      Yes, undo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmUndo(null)}
+                      className="min-h-11 border-2 border-foreground/25 px-3 text-xs uppercase tracking-wider text-foreground"
+                    >
+                      Keep
+                    </button>
+                  </div>
+                ) : (
+                  <div className="shrink-0 flex items-center gap-1">
+                    <span className="inline-flex min-h-11 items-center border-2 border-green-700 bg-green-50 text-green-900 px-3 text-xs uppercase tracking-wider">
+                      <span aria-hidden="true">✓&nbsp;</span>Here
+                    </span>
+                    <button
+                      type="button"
+                      disabled={mutation.isPending || !editable}
+                      onClick={() => setConfirmUndo(row.key)}
+                      aria-label={`Undo check-in for ${row.name}`}
+                      className="min-h-11 min-w-11 px-2 text-xs uppercase tracking-wider text-foreground underline underline-offset-4 disabled:opacity-50"
+                    >
+                      Undo
+                    </button>
+                  </div>
+                )
               ) : (
                 <button
                   type="button"
