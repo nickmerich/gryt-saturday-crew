@@ -299,14 +299,14 @@ function TimerPage() {
                 <button
                   onClick={() => captureFinish(p.id)}
                   disabled={startAt === null}
-                  className="px-3 py-1.5 bg-blue text-ink font-condensed uppercase tracking-widest text-[11px] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
+                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
                 >
                   Finish
                 </button>
                 <button
                   onClick={() => removeParticipant(p.id)}
                   aria-label={`Remove ${p.name}`}
-                  className="text-foreground/60 hover:text-foreground text-lg leading-none px-2"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-lg leading-none"
                 >
                   ×
                 </button>
@@ -377,8 +377,9 @@ function TimerPage() {
                     {formatDuration(p.finishMs)}
                     <button
                       onClick={() => undoFinish(p.id)}
-                      className="text-foreground/60 hover:text-foreground text-xs uppercase tracking-widest"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-xs uppercase tracking-widest"
                       title="Undo finish"
+                      aria-label={`Undo finish for ${p.name}`}
                     >
                       ↺
                     </button>
@@ -389,7 +390,7 @@ function TimerPage() {
           </div>
 
           <p className="mt-4 text-[11px] text-foreground/70 leading-relaxed">
-            Local session only — data lives in this browser tab. Export the CSV
+            Local session only. Data lives in this browser tab. Export the CSV
             before closing.
           </p>
         </section>
