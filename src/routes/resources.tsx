@@ -492,7 +492,7 @@ function Merch() {
                   height={900}
                   decoding="async"
                   alt=""
-                  className="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition-[transform,filter] duration-500 ease-[var(--ease-gryt-out)]"
+                  className="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 motion-reduce:group-hover:scale-100 transition-[transform,scale,filter] duration-500 ease-[var(--ease-gryt-out)]"
                   style={{ objectPosition: item.position }}
                   loading="lazy"
                 />
