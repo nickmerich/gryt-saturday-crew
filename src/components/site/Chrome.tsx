@@ -97,7 +97,16 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
   const to = (href: string) => chromeHref(here, href);
   return (
     <>
-    <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
+    <nav
+      aria-label="Main"
+      className="sticky top-0 z-50 bg-background border-b border-foreground/15"
+      onBlur={(event) => {
+        // Tabbing past the last link must not leave the next focus target under the panel.
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
       <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
       <div className="flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
         <a ref={homeRef} href={to("/")} className="flex shrink-0 min-h-11 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
@@ -129,7 +138,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
           <button
             ref={toggleRef}
             type="button"
-            className="xl:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
+            className="xl:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors *:ease-[var(--ease-gryt-out)] motion-reduce:*:transition-none"
             aria-expanded={open}
             aria-controls="site-mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -142,7 +151,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="xl:hidden max-h-[calc(100dvh-69px)] overflow-y-auto scroll-py-1 border-t border-foreground/15 bg-background pt-1 pb-6">
+        <div id="site-mobile-nav" className="absolute inset-x-0 top-full xl:hidden max-h-[calc(100dvh-69px)] overflow-y-auto scroll-py-1 border-y border-foreground/15 bg-background pt-1 pb-6">
           <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
