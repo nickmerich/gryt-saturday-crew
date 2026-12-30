@@ -434,7 +434,10 @@ function RecapGeneratorPage() {
     setShareUrl(null);
     setShareState("idle");
     setSource(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   }
 
   const stravaConnected = stravaState === "ready" || stravaState === "loading";
