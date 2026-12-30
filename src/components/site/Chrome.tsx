@@ -283,8 +283,8 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
   return (
     <footer className={`border-t-4 border-blue bg-background pt-14 text-foreground md:pb-16 md:pt-20 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
       <div className="wrap">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
-          <div className="col-span-2 min-w-0 md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 lg:grid-cols-[minmax(13rem,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
+          <div className="col-span-2 min-w-0 lg:col-span-1">
             <div><GrytBrand size="footer" /></div>
             <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
             <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
