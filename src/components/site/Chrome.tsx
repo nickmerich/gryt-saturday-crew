@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitRecommendation } from "@/lib/recommendations.functions";
 import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
 import { chromeHref } from "@/lib/site-chrome";
+import { nyNow } from "@/lib/run-schedule";
 
 const STRAVA_CLUB = "https://www.strava.com/clubs/1708552";
 
@@ -345,7 +346,10 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
           </nav>
         </div>
         <div className="flex justify-between gap-4 pt-8 flex-wrap text-sm text-foreground/70">
-          <span>© 2026 GRYT Run Club. All rights reserved.</span>
+          <span>
+            {/* Remount the year after hydration so an older prerender cannot leave stale text. */}
+            © <span key={here} suppressHydrationWarning>{nyNow().getFullYear()}</span> GRYT Run Club. All rights reserved.
+          </span>
           <span>Built by Laura & Nick Merich.</span>
         </div>
         <div className="pt-3 text-sm text-foreground/75">
