@@ -112,6 +112,10 @@ function SaturdayPage() {
               Same lot. Walk, jog, or run. About 4 miles out and back on the Montour/Peters Trail,
               then coffee in the lot after. Free, no pace requirement, nobody left behind.
             </p>
+            <p className="mt-3 flex items-start gap-2 text-[17px] font-semibold leading-[1.5] text-foreground">
+              <MapPin size={18} strokeWidth={2.25} aria-hidden="true" className="mt-[3px] shrink-0" />
+              <span className="min-w-0">{MEET_ADDRESS}</span>
+            </p>
 
             {cancelledThisWeek ? (
               <div className="mt-6 max-w-[640px] border-2 border-blue bg-blue/10 px-5 py-4 text-[15px] leading-[1.55]">
