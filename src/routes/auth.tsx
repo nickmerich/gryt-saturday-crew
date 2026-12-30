@@ -85,7 +85,9 @@ function AuthPage() {
             aria-label="GRYT home"
             className="inline-flex min-h-11 min-w-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            <GrytBear className="h-11 w-11" />
+            <span aria-hidden="true">
+              <GrytBear className="h-11 w-11" />
+            </span>
           </a>
           <a
             href="/"
