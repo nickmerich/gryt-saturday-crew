@@ -12,7 +12,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Will I get left behind?",
-    a: "No — that's rule one. We hold pockets at every turn and the group waits at the trailhead until the last person is back in. If you're new, tell someone at the sign-in and we'll pair you up.",
+    a: "No, that's rule one. We hold pockets at every turn and the group waits at the trailhead until the last person is back in. If you're new, tell someone at the sign-in and we'll pair you up.",
   },
   {
     q: "Do I need to be able to run a 5K without stopping?",
@@ -47,7 +47,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Where do you actually run?",
-    a: "The Montour / Peters Creek Trail out of the Valley Brook trailhead in McMurray. Flat, shaded, out-and-back. You pick your distance — turn around at 1 mile, 2 miles, or go long. Directions are on the homepage.",
+    a: "The Montour/Peters Trail out of the Valley Brook trailhead in McMurray. Flat, shaded, out-and-back. You pick your distance. Turn around at 1 mile, 2 miles, or go long. Directions are on the homepage.",
   },
   {
     q: "How long is the run?",
@@ -59,7 +59,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Can I bring my dog or a stroller?",
-    a: "Leashed dogs and strollers are welcome — the trail is wide and flat. Just start toward the back so nobody trips over a leash.",
+    a: "Leashed dogs and strollers are welcome; the trail is wide and flat. Just start toward the back so nobody trips over a leash.",
   },
   {
     q: "Do I have to come every week?",
@@ -143,7 +143,7 @@ function FaqPage() {
               style={{ fontFamily: "var(--font-body)" }}
             >
               The stuff first-timers actually message us about. If you don't
-              see your question here, just show up — we'll answer it in
+              see your question here, just show up. We'll answer it in
               person at 7 AM Saturday.
             </p>
           </div>

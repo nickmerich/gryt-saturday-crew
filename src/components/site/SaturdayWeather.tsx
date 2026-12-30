@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CloudRain, Wind, Thermometer, AlertTriangle } from "lucide-react";
 import { getSaturdayForecast } from "@/lib/weather.functions";
+import { resolveWeatherState } from "@/lib/weather-state";
 
 function Stat({
   icon,
@@ -34,10 +35,16 @@ function Stat({
 
 export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {}) {
   const fetchForecast = useServerFn(getSaturdayForecast);
-  const { data, isPending, isError } = useQuery({
+  const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["saturday-forecast"],
     queryFn: () => fetchForecast(),
     staleTime: 15 * 60 * 1000,
+  });
+
+  const viewState = resolveWeatherState({
+    isPending,
+    isError,
+    available: data?.available,
   });
 
   const rain = data?.rainChance ?? null;
@@ -72,12 +79,35 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
           from the National Weather Service.
         </p>
 
-        {isPending ? (
+        {viewState === "loading" ? (
           <div className="mt-8 h-[120px] border border-foreground/15 bg-background/40 animate-pulse motion-reduce:animate-none" />
-        ) : isError || !data?.available ? (
-          <div className="mt-8 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/70">
-            Forecast isn't out for that Saturday yet. Check back midweek. The run goes either
-            way.
+        ) : viewState === "error" ? (
+          <div
+            role="alert"
+            className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/75"
+          >
+            <span>Could not load the forecast right now. The run goes either way.</span>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="border border-foreground/30 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-foreground hover:bg-foreground hover:text-background transition-colors"
+            >
+              Try again
+            </button>
+          </div>
+        ) : viewState === "unavailable" ? (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-foreground/20 bg-background/50 p-5 text-[14px] text-foreground/70">
+            <span>
+              Saturday's forecast isn't available right now. Check back closer to Saturday. The run
+              goes either way.
+            </span>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="border border-foreground/30 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-foreground hover:bg-foreground hover:text-background transition-colors"
+            >
+              Try again
+            </button>
           </div>
         ) : (
           <>
@@ -102,7 +132,7 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
                 icon={<Thermometer size={16} strokeWidth={2} />}
                 label="Temp at 7 AM"
                 value={temp != null ? `${temp}°` : "--"}
-                sub={data.shortForecast ?? undefined}
+                sub={data?.shortForecast ?? undefined}
               />
               <Stat
                 icon={<CloudRain size={16} strokeWidth={2} />}
@@ -118,7 +148,7 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
                 hot={wind != null && wind >= 15}
                 sub={
                   wind != null
-                    ? `mph${data.windDirection ? ` · ${data.windDirection}` : ""}`
+                    ? `mph${data?.windDirection ? ` · ${data.windDirection}` : ""}`
                     : undefined
                 }
               />
@@ -127,7 +157,7 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
               href="/resources/what-to-wear-running?saturday=1"
               className="mt-5 inline-block text-[14px] font-bold text-foreground underline underline-offset-4 hover:text-foreground"
             >
-              What should I wear for this? Build your outfit →
+              What should I wear for this? Build your outfit
             </a>
           </>
         )}
