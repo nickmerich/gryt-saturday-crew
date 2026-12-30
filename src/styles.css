@@ -296,6 +296,12 @@
     width: max-content;
     animation: grytmarq 45s linear infinite;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .member-marquee-track {
+      animation: none;
+    }
+  }
 }
 
 /* Baby-blue fills on buttons, chips and banners stay flat. Only section-sized
