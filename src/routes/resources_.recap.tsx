@@ -645,7 +645,7 @@ function RecapGeneratorPage() {
                   type="button"
                   onClick={download}
                   disabled={!acceptedTerms || status === "saving"}
-                  className="min-h-12 rounded-none bg-blue px-5 text-ink hover:bg-foreground hover:text-background hover:text-ink disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="min-h-12 rounded-none bg-blue px-5 text-ink hover:bg-foreground hover:text-background disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Download aria-hidden="true" />{status === "saving" ? "Saving…" : "Download PNG"}
                 </Button>
