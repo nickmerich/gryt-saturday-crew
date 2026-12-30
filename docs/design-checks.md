@@ -60,3 +60,4 @@ These repositories informed the checks. They are references, not dependencies, a
 - Hallmark: https://github.com/Nutlope/hallmark
 - Vercel Agent Skills: https://github.com/vercel-labs/agent-skills
 - Magic UI: https://github.com/magicuidesign/magicui
+- GRYT design tokens and component spec live in `DESIGN.md`; additional reference repositories (references, not dependencies): VoltAgent/awesome-design-md, anthropics/skills, enesozturk/dimensional-drawing, greensock/gsap-skills, kaankiziltug/logo-design-skill, nextlevelbuilder/ui-ux-pro-max-skill
