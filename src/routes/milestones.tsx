@@ -194,7 +194,7 @@ function Lookup() {
   }
 
   const field =
-    "w-full bg-background border border-foreground/30 px-4 py-3.5 text-[16px] placeholder:text-foreground/55 focus:outline-none focus:border-blue";
+    "w-full bg-background border border-foreground/30 px-4 py-3.5 text-[16px] placeholder:text-foreground/55 focus:border-blue";
 
   return (
     <div className="border border-foreground/20 bg-background p-6 md:p-8">

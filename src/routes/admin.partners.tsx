@@ -13,7 +13,7 @@ export const Route = createFileRoute('/admin/partners')({
   component: PartnerDesk,
 })
 const blank: Partner = { name: '', slug: '', category: 'local', role: '', description: '', city: '', website_url: '', logo: '', is_affiliate: false, approved_to_show: false, featured_on_home: false, sort_order: 0 }
-const field = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-3 py-3 focus:outline-none focus:ring-2 focus:ring-blue'
+const field = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-3 py-3 focus:ring-2 focus:ring-ink'
 
 async function pngFile(file: File) {
   if (!['image/png','image/svg+xml'].includes(file.type) || file.size > 2097152) throw new Error('Choose an SVG or PNG under 2 MB.')

@@ -204,7 +204,7 @@ function AdminRosterPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name or contact…"
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[240px] flex-1"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue min-w-[240px] flex-1"
         />
         <label htmlFor="roster-waiver" className="sr-only">
           Filter by waiver status
@@ -213,7 +213,7 @@ function AdminRosterPage() {
           id="roster-waiver"
           value={waiverFilter}
           onChange={(e) => setWaiverFilter(e.target.value as typeof waiverFilter)}
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-blue"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:border-blue"
         >
           <option value="all">All runners</option>
           <option value="signed">Waiver signed</option>

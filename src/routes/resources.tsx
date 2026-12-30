@@ -613,7 +613,7 @@ function NextIssue() {
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="FIRST NAME"
                 autoComplete="given-name"
-                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:outline-none focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
+                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
                 style={mono}
               />
             </div>
@@ -628,7 +628,7 @@ function NextIssue() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="EMAIL"
                 autoComplete="email"
-                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:outline-none focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
+                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
                 style={mono}
               />
             </div>

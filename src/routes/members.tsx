@@ -104,12 +104,12 @@ function MembersPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name, email, IG, Strava…"
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[260px] flex-1"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue min-w-[260px] flex-1"
         />
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-blue"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:border-blue"
         >
           {statuses.map((s) => (<option key={s} value={s}>{s}</option>))}
         </select>

@@ -171,7 +171,7 @@ function SaturdayListPage() {
               onChange={(e) => setNote(e.target.value.slice(0, RUN_DAY_NOTE_MAX))}
               rows={3}
               placeholder="Cold one today. Layers and gloves."
-              className="mt-1.5 w-full bg-background border border-foreground/20 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground"
+              className="mt-1.5 w-full bg-background border border-foreground/20 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground"
             />
             <p className="text-xs text-muted-foreground">
               {note.length}/{RUN_DAY_NOTE_MAX}. Run details only, no promotions.

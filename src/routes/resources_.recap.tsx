@@ -670,7 +670,7 @@ function RecapGeneratorPage() {
                     readOnly
                     value={shareUrl}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="flex-1 min-w-0 bg-background/60 border border-foreground/20 text-foreground text-xs px-2.5 py-2 font-mono truncate focus:outline-none focus:border-blue"
+                    className="flex-1 min-w-0 bg-background/60 border border-foreground/20 text-foreground text-xs px-2.5 py-2 font-mono truncate focus:border-blue"
                   />
                   <a
                     href={shareUrl}
