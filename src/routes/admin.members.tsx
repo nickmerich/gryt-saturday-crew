@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/integrations/supabase/client'
 import { listMembersForAdmin, getMemberSyncStatus } from '@/lib/notion/members.functions'
 import type { CanonicalMember, MemberSyncStatus } from '@/lib/notion/members.server'
+import { memberFlagsView } from '@/lib/admin/organizer-ui'
 
 export const Route = createFileRoute('/admin/members')({
   ssr: false,
@@ -146,17 +147,20 @@ function SyncStatusPill({ status }: { status: MemberSyncStatus | undefined }) {
 
 function MemberRow({ m }: { m: CanonicalMember }) {
   const fetchSync = useServerFn(getMemberSyncStatus)
-  const { data: sync } = useQuery({
+  const { data: sync, status: syncStatus } = useQuery({
     queryKey: ['admin', 'member-sync', m.id],
     queryFn: () => fetchSync({ data: { memberId: m.id } }),
     staleTime: 60_000,
   })
 
-  const issues: string[] = []
-  if (!m.email && !m.instagram_handle) issues.push('No contact')
-  if (!m.strava_athlete_id) issues.push('No Strava')
-  if (sync?.duplicate_flag) issues.push('Duplicate')
-  if (sync?.review_needed) issues.push('Review')
+  const localIssues: string[] = []
+  if (!m.email && !m.instagram_handle) localIssues.push('No contact')
+  if (!m.strava_athlete_id) localIssues.push('No Strava')
+  const { issues, note, ok } = memberFlagsView(localIssues, {
+    status: syncStatus,
+    duplicate: Boolean(sync?.duplicate_flag),
+    review: Boolean(sync?.review_needed),
+  })
 
   return (
     <tr className={`border-b border-foreground/5 ${issues.length > 0 ? 'bg-amber-50' : ''}`}>
@@ -176,8 +180,10 @@ function MemberRow({ m }: { m: CanonicalMember }) {
         <SyncStatusPill status={sync} />
       </td>
       <td className="py-3 px-3 align-top">
-        {issues.length === 0 ? (
+        {ok ? (
           <span className="text-xs text-green-800">OK</span>
+        ) : issues.length === 0 ? (
+          <span className="text-xs text-muted-foreground">{note}</span>
         ) : (
           <div className="flex flex-wrap gap-1">
             {issues.map((i) => (
@@ -185,6 +191,7 @@ function MemberRow({ m }: { m: CanonicalMember }) {
                 {i}
               </span>
             ))}
+            {note && <span className="text-xs text-muted-foreground">{note}</span>}
           </div>
         )}
       </td>

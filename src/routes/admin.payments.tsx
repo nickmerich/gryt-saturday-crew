@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { manageTestPayments } from "@/lib/test-payments.functions";
 import { paymentHead, usd } from "@/lib/test-payment-rules";
@@ -26,6 +26,8 @@ function Page() {
   const [editing, setEditing] = useState<Record<string, string | number | boolean>>({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmExpire, setConfirmExpire] = useState<string | null>(null);
+  useEffect(() => setConfirmExpire(null), [tab, environment]);
   const data =
     q.data &&
     q.data.payments &&
@@ -244,12 +246,26 @@ function Page() {
                         Edit
                       </Button>
                     )}
-                    {tab === "package" && record.active && (
+                    {tab === "package" && record.active && confirmExpire !== String(record.id) && (
+                      <Button
+                        variant="outline"
+                        disabled={busy}
+                        className="min-h-12 border-foreground/40"
+                        onClick={() => setConfirmExpire(String(record.id))}
+                      >
+                        Expire link
+                      </Button>
+                    )}
+                    {tab === "package" && record.active && confirmExpire === String(record.id) && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm">This link stops working for the customer.</span>
                       <Button
                         variant="outline"
                         disabled={busy}
                         className="min-h-12 border-foreground/40"
                         onClick={async () => {
+                          if (busy) return;
+                          setConfirmExpire(null);
                           setBusy(true);
                           try {
                             await manage({
@@ -264,8 +280,17 @@ function Page() {
                           }
                         }}
                       >
-                        Expire link
+                        Yes, expire it
                       </Button>
+                        <Button
+                          variant="ghost"
+                          disabled={busy}
+                          className="min-h-12"
+                          onClick={() => setConfirmExpire(null)}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
                     )}
                   </div>
                 ))}
