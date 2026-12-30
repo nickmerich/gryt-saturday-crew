@@ -1074,10 +1074,10 @@ function RunnerHighlights() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-foreground/20 pt-6">
-          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-background">
             <Link to="/resources/people-who-show-up-hileem">Read Hileem’s story</Link>
           </Button>
-          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-background">
             <Link to="/resources">Explore runner stories</Link>
           </Button>
         </div>
