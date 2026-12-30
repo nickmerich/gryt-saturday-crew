@@ -11,6 +11,7 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-blue: var(--blue);
+  --color-gold: var(--gold);
   --color-vintage: var(--vintage);
   --color-blue-tint: var(--blue-tint);
   --color-n-100: var(--n-100);
@@ -39,6 +40,8 @@
   --ink: #111111;
   --paper: #ffffff;
   --blue: #89cff0;
+  /* Product accent for the Pittsburgh GRYT Hat only (gold thread). */
+  --gold: #e5af36;
   --vintage: #ffffff;
   --n-100: #f5f5f5;
   --n-200: #e0e0e0;
@@ -410,5 +413,19 @@ section.bg-blue,
   .reveal-init {
     translate: none;
     transition: opacity 150ms ease;
+  }
+}
+
+/* One content width for nav, footer and page sections: 1180px wide,
+   with the same side gutters the page sections use (px-5, sm:px-12,
+   lg:px-24). Content edges line up from the logo down to the footer. */
+@utility wrap {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+  @media (width >= 40rem) {
+    width: min(1180px, 100% - 6rem);
+  }
+  @media (width >= 64rem) {
+    width: min(1180px, 100% - 12rem);
   }
 }

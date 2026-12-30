@@ -1,9 +1,10 @@
 import { GrytBear, GrytBrand } from "./BrandMarks";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { submitRecommendation } from "@/lib/recommendations.functions";
 import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
+import { chromeHref } from "@/lib/site-chrome";
 
 const STRAVA_CLUB = "https://www.strava.com/clubs/1708552";
 
@@ -58,28 +59,43 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
   { href: "/shop", label: "Shop" },
 ];
 
-export function SiteNav() {
+/** `stickyBar` hides the header RSVP button on phones where the page already has a sticky RSVP bar. */
+export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("");
+  const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => setHere(window.location.pathname), []);
+  // Escape closes the open mobile menu and returns focus to its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
   const isCurrent = (href: string) =>
     !href.includes("#") && (here === href || (href !== "/" && here.startsWith(`${href}/`)));
+  const to = (href: string) => chromeHref(here, href);
   return (
     <>
     <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
-      <a className="skip-link" href="#gryt-content">Skip to content</a>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-8 md:px-12 h-[68px]">
-        <a href="/" className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home">
+      <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
+        <a href={to("/")} className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
         <div className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={to(l.href)}
               aria-current={isCurrent(l.href) ? "page" : undefined}
-              className={`eyebrow transition-colors hover:text-foreground hover:underline underline-offset-4 ${
-                isCurrent(l.href) ? "text-foreground" : "text-foreground/80"
+              className={`text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
+                isCurrent(l.href) ? "text-foreground underline decoration-blue decoration-2" : "text-foreground/80"
               }`}
             >
               {l.label}
@@ -88,34 +104,38 @@ export function SiteNav() {
         </div>
         <div className="flex items-center gap-2">
           <a
-            href="/#join"
-            className="active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap"
+            href={to("/#join")}
+            onClick={() => setOpen(false)}
+            className={`${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 items-center active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap`}
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
           </a>
           <button
+            ref={toggleRef}
             type="button"
-            className="lg:hidden inline-flex items-center justify-center h-11 w-11 border border-foreground/30 text-foreground hover:border-blue"
+            className="lg:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
             aria-expanded={open}
             aria-controls="site-mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span aria-hidden="true" className="text-[20px] leading-none">{open ? "×" : "≡"}</span>
+            <span aria-hidden="true" className={`block h-[2px] w-5 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
+            <span aria-hidden="true" className={`block h-[2px] w-5 bg-current mt-1 transition-opacity ${open ? "opacity-0" : ""}`} />
+            <span aria-hidden="true" className={`block h-[2px] w-5 bg-current mt-1 transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
           </button>
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background px-5 sm:px-8 pb-6">
-          <ul className="flex flex-col">
+        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background pb-6">
+          <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
                 <a
-                  href={l.href}
+                  href={to(l.href)}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  className={`block py-4 text-[17px] font-bold ${isCurrent(l.href) ? "text-foreground" : "text-foreground"}`}
+                  className={`block py-4 text-[17px] font-bold ${isCurrent(l.href) ? "underline decoration-blue decoration-2 underline-offset-4" : ""}`}
                 >
                   {l.label}
                 </a>
@@ -124,6 +144,7 @@ export function SiteNav() {
             <li>
               <a
                 href={STRAVA_CLUB}
+                onClick={() => setOpen(false)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block py-4 text-[15px] text-foreground/70"
@@ -140,7 +161,8 @@ export function SiteNav() {
   );
 }
 
-function RecommendationsBar() {
+/** Idea box. It writes a suggestion through submitRecommendation; lives on /about. */
+export function RecommendationsBar() {
   const submitRec = useServerFn(submitRecommendation);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -174,7 +196,7 @@ function RecommendationsBar() {
   if (done) {
     return (
       <div role="status" className="border-t border-foreground/15 pt-10 pb-2">
-        <p className="eyebrow text-foreground">THANKS — WE GOT IT.</p>
+        <p className="text-base font-semibold text-foreground">Thanks. We got it.</p>
         <p className="text-sm text-foreground/70 mt-2">
           Nick and Laura read every suggestion.
         </p>
@@ -184,14 +206,14 @@ function RecommendationsBar() {
 
   return (
     <div className="border-t border-foreground/15 pt-10 pb-2">
-      <p className="eyebrow text-foreground/70 mb-4">WHAT SHOULD WE DO NEXT?</p>
+      <h2 className="font-condensed text-3xl font-bold uppercase leading-none mb-5">What should we do next?</h2>
       <div className="flex flex-wrap gap-2.5 mb-4">
         {pills.map((p) => (
           <button
             key={p.label}
             disabled={submitting}
             onClick={() => send(p.category, p.label)}
-            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium uppercase tracking-wide border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
+            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-medium border border-foreground/25 text-foreground/90 hover:bg-blue hover:text-ink hover:border-blue transition-colors disabled:opacity-40"
           >
             {p.label}
           </button>
@@ -209,14 +231,15 @@ function RecommendationsBar() {
         <div className="flex-1 min-w-[240px]">
           <label
             htmlFor="rec-custom"
-            className="eyebrow text-foreground/70 block mb-1.5"
+            className="block text-sm font-semibold text-foreground mb-1.5"
           >
-            OR WRITE YOUR OWN
+            Or write your own
           </label>
           <input
             id="rec-custom"
             type="text"
             maxLength={500}
+            required
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
             placeholder="I wish we had..."
@@ -225,10 +248,10 @@ function RecommendationsBar() {
         </div>
         <button
           type="submit"
-          disabled={submitting || !custom.trim()}
-          className="btn-primary disabled:opacity-40"
+          disabled={submitting}
+          className="btn-primary disabled:cursor-wait disabled:opacity-60"
         >
-          {submitting ? "Sending..." : "Send idea →"}
+          {submitting ? "Sending..." : "Send idea"}
         </button>
       </form>
       {error && <p role="alert" className="text-sm text-red-800 mt-3">{error}</p>}
@@ -236,133 +259,72 @@ function RecommendationsBar() {
   );
 }
 
-export function SiteFooter() {
+/** `stickyBarSpace` leaves room on phones for the homepage's sticky RSVP bar. */
+export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolean } = {}) {
+  const [here, setHere] = useState("");
+  useEffect(() => setHere(window.location.pathname), []);
+  const linkCls = "inline-flex min-h-11 items-center py-1 text-[15px] leading-tight font-medium text-foreground underline-offset-4 hover:underline";
+  const headCls = "mb-2 text-sm font-bold text-foreground";
   return (
-    <footer className="bg-background text-foreground py-14 md:py-20 px-6 sm:px-12 lg:px-24">
-      <div className="max-w-[1180px] mx-auto">
-        <div className="flex justify-between gap-10 flex-wrap items-start pb-12 border-b border-foreground/15">
-          <div>
-            <MissionStamp size="md" align="left" className="text-foreground" />
-            <div className="flex flex-wrap gap-x-6 gap-y-0 mt-4">
-              <a
-                href={STRAVA_CLUB}
-                target="_blank"
-                rel="noopener"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Strava
-              </a>
-              <a
-                href="/about"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                About
-              </a>
-              <a
-                href="/press"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Press
-              </a>
-              <a
-                href="/calendar"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Calendar
-              </a>
-              <a
-                href="/resources"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Resources
-              </a>
-              <a
-                href="https://www.instagram.com/grytrunclub/"
-                target="_blank"
-                rel="noopener"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Instagram
-              </a>
-              <Link
-                to="/privacy"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Privacy
-              </Link>
-              <Link to="/partners" className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors">Partners</Link>
-              <Link to="/review" className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors">Leave a review</Link>
-              <Link
-                to="/terms"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Terms
-              </Link>
-              <a
-                href="/terms#sms"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Text terms
-              </a>
-              <a
-                href="/faq"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                FAQ
-              </a>
-              <a
-                href="/shop"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Shop
-              </a>
-              <a
-                href={insuranceAsset.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="eyebrow inline-flex min-h-11 items-center text-foreground/75 hover:text-foreground hover:underline underline-offset-4 transition-colors"
-              >
-                Proof of Insurance
-              </a>
-            </div>
-          </div>
-          <div className="flex-1 min-w-[260px] basis-[320px]">
-            <div className="flex items-center gap-2.5 mb-4">
-              <GrytBrand size="footer" />
-            </div>
-            <p className="text-sm leading-[1.6] text-foreground/70 max-w-[340px]">
-              Pittsburgh, PA · Saturdays · 7 AM · Montour / Peters Trail.
+    <footer className={`border-t-4 border-blue bg-background pt-14 text-foreground md:pb-16 md:pt-20 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
+      <div className="wrap">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
+          <div className="col-span-2 min-w-0 md:col-span-1">
+            <div><GrytBrand size="footer" /></div>
+            <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
+            <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
+              Pittsburgh, PA. Saturdays at 7 AM at 212 Valley Brook Road, McMurray, PA 15317, on the Montour/Peters Trail.
             </p>
-            <p className="text-sm leading-[1.6] text-foreground/75 max-w-[340px] mt-3">
-              GRYT Run Club carries general liability insurance.{" "}
-              <a
-                href={insuranceAsset.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-2 hover:decoration-ink transition-colors"
-              >
-                View proof of insurance (PDF)
-              </a>
-              .
+            <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
+              Built for Pittsburgh runners, South Hills parents, former athletes, and anyone trying to get consistent again.
+            </p>
+            <a href={chromeHref(here, "/#join")} className="btn-primary mt-6 min-h-12">RSVP for Saturday</a>
+            <p className="mt-6 text-sm leading-[1.6] text-foreground/75">
+              Questions? <a href="mailto:nick@grytrunclub.com" className="text-foreground underline underline-offset-2">nick@grytrunclub.com</a>.
             </p>
           </div>
+          <nav aria-label="Follow GRYT" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>Follow</h2>
+            <a href="https://www.instagram.com/grytrunclub/" target="_blank" rel="noopener noreferrer" className={linkCls}>Instagram</a>
+            <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className={linkCls}>Strava</a>
+            <a href={STRAVA_CLUB} target="_blank" rel="noopener noreferrer" className={linkCls}>Group Message</a>
+            <a href="https://www.facebook.com/profile.php?id=61591393315472" target="_blank" rel="noopener noreferrer" className={linkCls}>Facebook</a>
+            <Link to="/review" className={linkCls}>Leave a review</Link>
+          </nav>
+          <nav aria-label="The run" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>The run</h2>
+            <a href="/faq" className={linkCls}>FAQ</a>
+            <a href="/calendar" className={linkCls}>Calendar</a>
+            <a href="/races" className={linkCls}>Races</a>
+            <a href="/runs" className={linkCls}>Run reports</a>
+            <a href="/milestones" className={linkCls}>Milestone Club</a>
+            <a href="/resources" className={linkCls}>Resources</a>
+          </nav>
+          <nav aria-label="GRYT, partners and shop" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>GRYT</h2>
+            <a href="/about" className={linkCls}>About</a>
+            <a href="/press" className={linkCls}>Press</a>
+            <Link to="/partners" hash="become-a-partner" className={linkCls}>Partner with GRYT</Link>
+            <Link to="/partners" className={linkCls}>Partners</Link>
+            <Link to="/shop/pittsburgh-cap" className={linkCls}>The Pittsburgh GRYT Hat</Link>
+            <a href="/shop" className={linkCls}>Shop</a>
+          </nav>
+          <nav aria-label="Policies" className="flex min-w-0 flex-col">
+            <h2 className={headCls}>Policies</h2>
+            <Link to="/privacy" className={linkCls}>Privacy</Link>
+            <Link to="/terms" className={linkCls}>Terms</Link>
+            <a href="/terms#sms" className={linkCls}>Text terms</a>
+            <a href={insuranceAsset.url} target="_blank" rel="noopener noreferrer" className={linkCls}>Proof of Insurance</a>
+            <p className="mt-2 text-sm leading-[1.6] text-foreground/75">
+              GRYT Run Club carries general liability insurance.
+            </p>
+          </nav>
         </div>
-        <div className="border-t border-foreground/15 pt-10 pb-2">
-          <Link
-            to="/resources/recap"
-            className="active:translate-y-px motion-reduce:active:translate-y-0 inline-flex items-center gap-3 px-5 py-3 border border-blue text-foreground text-[12px] tracking-[0.22em] uppercase hover:bg-blue hover:text-ink transition-colors"
-            style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue" aria-hidden="true" />
-            Recap Run Generator · Open →
-          </Link>
-        </div>
-        <RecommendationsBar />
-        <div className="flex justify-between gap-4 pt-8 flex-wrap eyebrow text-foreground/70">
+        <div className="flex justify-between gap-4 pt-8 flex-wrap text-sm text-foreground/70">
           <span>© 2026 GRYT Run Club. All rights reserved.</span>
           <span>Built by Laura & Nick Merich.</span>
         </div>
-        <div className="pt-3 eyebrow text-foreground/75">
+        <div className="pt-3 text-sm text-foreground/75">
           Designed, written, and shipped by{" "}
           <a
             href="https://nick.pop.site"
@@ -375,11 +337,11 @@ export function SiteFooter() {
           .
         </div>
         <p className="pt-3 text-sm leading-relaxed text-foreground/70">
-          Executive produced by C.Y. Lee ·{" "}
+          Executive produced by C.Y. Lee,{" "}
           <a
             href="https://www.musicnerd.xyz/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             Music Nerd

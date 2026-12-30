@@ -116,10 +116,9 @@ function Page() {
       <Link
         to="/shop/checkout"
         search={{ sku: PITTSBURGH_SKU, quantity, fulfillment }}
-        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 hover:brightness-110"
-        style={{ background: "#E5AF36" }}
+        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 hover:brightness-110 bg-gold"
       >
-        {mobile ? "Get the cap · $30" : "Get the cap"}
+        {mobile ? "Get the hat, $30" : "Get the hat"}
       </Link>
     ) : (
       <button disabled className="min-h-14 w-full border border-current px-6 opacity-70">
@@ -201,8 +200,8 @@ function Page() {
               </div>
             </div>
             <div className="self-start px-6 py-10 md:sticky md:top-20 md:p-10 lg:p-14">
-              <p className="font-condensed text-sm tracking-[0.16em]">
-                GRYT · PITTSBURGH · 75 MADE
+              <p className="font-condensed text-base uppercase">
+                Pittsburgh, 75 made
               </p>
               <h1 className="my-5 font-condensed text-5xl font-bold uppercase leading-[0.95] lg:text-6xl">
                 The Pittsburgh GRYT Hat
@@ -211,7 +210,7 @@ function Page() {
               <p className="mt-2 text-sm leading-relaxed">
                 + $5 US shipping, or free pickup at a Saturday run
               </p>
-              <p role="status" className="mt-6 font-mono text-lg" style={{ color: "#E5AF36" }}>
+              <p role="status" className="mt-6 font-mono text-lg text-gold">
                 {capStockLabel(remaining)}
               </p>
               <label className="mt-6 block">
@@ -244,7 +243,7 @@ function Page() {
                       onChange={() => setFulfillment(value)}
                       className="size-5 accent-white focus-visible:outline-2 focus-visible:outline-white"
                     />
-                    {value === "shipping" ? "US shipping · $5" : "Saturday pickup · Free"}
+                    {value === "shipping" ? "US shipping, $5" : "Saturday pickup, free"}
                   </label>
                 ))}
               </fieldset>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteNav, SiteFooter, MissionStamp } from "@/components/site/Chrome";
+import { SiteNav, SiteFooter, MissionStamp, RecommendationsBar } from "@/components/site/Chrome";
 import mountain650Img from "@/assets/img/founders-mountain-650.webp";
 import mountainImg from "@/assets/img/founders-mountain.webp";
 import surfCity700Img from "@/assets/img/founders-surf-city-700.webp";
@@ -100,7 +100,7 @@ function Founder({ role, name, paras, linkedin, first }: { role: string; name: s
         href={linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="eyebrow text-foreground hover:text-foreground transition-colors"
+        className="inline-flex min-h-11 items-center text-[15px] font-semibold text-foreground underline underline-offset-4"
       >
         Meet {first} on LinkedIn
       </a>
@@ -142,8 +142,8 @@ function AboutPage() {
             <a href="/#join" className="btn-primary inline-block mt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
               RSVP Saturday
             </a>
-            <p className="mt-4 eyebrow text-foreground/70" style={body}>
-              Saturdays, 7 AM · Montour / Peters Trail
+            <p className="mt-4 text-sm font-semibold text-foreground/80" style={body}>
+              Saturdays at 7 AM on the Montour/Peters Trail.
             </p>
             <p className="mt-1 text-sm text-foreground/75" style={body}>
               Free runs. All paces. No membership required.
@@ -164,7 +164,6 @@ function AboutPage() {
 
       <section className="bg-paper text-ink" aria-labelledby="origin-heading">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-          <Eyebrow className="text-ink/70">WHO'S BEHIND GRYT</Eyebrow>
           <h2 id="origin-heading" className="font-condensed font-bold text-4xl sm:text-5xl uppercase leading-[0.95]">
             Built by people who've done hard things before.
           </h2>
@@ -204,7 +203,6 @@ function AboutPage() {
 
       <section className="bg-background text-foreground">
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-          <Eyebrow className="text-foreground">The team behind GRYT</Eyebrow>
           <H2 lines={["Nick. Laura.", "And the crew."]} />
           <p className="mt-5 text-foreground/75 max-w-xl" style={body}>
             Two different backgrounds. One shared belief: effort is better together.
@@ -251,7 +249,6 @@ function AboutPage() {
 
       <section className="bg-paper text-ink">
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-          <Eyebrow className="text-ink/60">What GRYT does</Eyebrow>
           <H2 lines={["Less scrolling.", "More showing up."]} />
           <div className="mt-10 border-b border-ink/20">
             <Pillar
@@ -272,7 +269,6 @@ function AboutPage() {
 
       <section className="bg-background text-foreground">
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-          <Eyebrow className="text-foreground">What makes GRYT different</Eyebrow>
           <H2 lines={["Hard things.", "Open door."]} />
           <p className="mt-5 text-foreground/75 max-w-xl" style={body}>
             Take the effort seriously. You don't have to take yourself so seriously.
@@ -313,7 +309,6 @@ function AboutPage() {
 
       <section className="bg-paper text-ink" aria-labelledby="not-fast-heading">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-          <Eyebrow className="text-ink/70">If you're not fast</Eyebrow>
           <h2 id="not-fast-heading" className="font-condensed font-bold text-4xl sm:text-5xl uppercase leading-[0.95]">
             A free run club for every pace in Pittsburgh's South Hills
           </h2>
@@ -344,6 +339,12 @@ function AboutPage() {
             </a>
             .
           </p>
+        </div>
+      </section>
+
+      <section id="ideas" aria-label="Ideas for GRYT" className="bg-background text-foreground">
+        <div className="mx-auto max-w-3xl px-6 pb-16 sm:pb-24">
+          <RecommendationsBar />
         </div>
       </section>
 
