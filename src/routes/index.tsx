@@ -335,7 +335,10 @@ function RSVP() {
       const h = window.location.hash.replace("#", "").toLowerCase();
       if (h === "join-sat" || h === "join-tue" || h === "join-both") {
         setDays({ sat: true });
-        document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("join")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          block: "start",
+        });
       }
     };
     applyHash();
