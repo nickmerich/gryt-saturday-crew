@@ -139,8 +139,17 @@ Never redraw, trace, recolor, or flatten the bear/shield crest or wordmark (`AGE
 - `GrytBear` (`BrandMarks.tsx:7-9`): Renders `bearAsset.url` imported from `@/assets/brand/gryt-bear-layered.svg.asset.json` (`width={124} height={124}`) with `.gryt-brand-mark`.
 - `GrytWordmark` (`BrandMarks.tsx:11-13`): Renders `wordmarkUrl` imported from `@/assets/img/gryt-wordmark-layered.webp?no-inline` (`width={690} height={376}`, `decoding="async"`) with `.gryt-brand-mark`.
 - `GrytBrand` (`BrandMarks.tsx:15-22`): Pairs both marks inside `role="img" aria-label="GRYT Run Club"`:
-  - `size="nav"` (default): bear `h-8 w-8 sm:h-11 sm:w-11`, wordmark `h-auto w-16 sm:w-20`.
-  - `size="footer"`: bear `h-16 w-16`, wordmark `h-auto w-32`.
+  - `size="nav"` (default): bear `h-8 w-8 sm:h-11 sm:w-11` (`32px` mobile / `44px` `640px+`), wordmark `h-auto w-16 sm:w-20` (`64px` / `80px`).
+  - `size="footer"`: bear `h-16 w-16` (`64px`), wordmark `h-auto w-32` (`128px`).
+
+### Measured Mark Sizing and Proposed Minimums (Audit Observations, Pending Owner Approval)
+
+The following measurements come from the Phase 1 logo audit (`audit/logo_auditor.md`) and are documented as observed behavior and proposed minimums, not yet owner-approved rules:
+
+- **Sizes in use today (CSS px)**: Crest (`GrytBear`, same SVG as `public/favicon.svg`) renders at `32px` (nav `<640px`), `44px` (nav `640px+`), `64px` (footer), `40px` (`/music-tectonics`), `96px` (graphics tiles), and `112px`/`176px` (homepage hero `390px`/`768px+`). Wordmark (`gryt-wordmark-layered.webp`, `690x376`, black fill + baby-blue offset, glyphs inset ~7% left/right) renders at `64px` wide (nav `<640px`), `80px` (nav `640px+`), and `128px` (footer).
+- **Measured legibility and proposed minimums**: At `16px` to `20px`, the crest reads as silhouette only (`GRYT` and bear face are lost); `GRYT` reads from ~`24px`, and `CLUB` reads from ~`44px`. Proposed crest minimum: `24px` (`32px` preferred; `44px+` where `CLUB` must read). Proposed wordmark minimum: `64px` wide.
+- **Backgrounds**: The crest holds on both paper (`#ffffff`) and ink (`#111111`) unchanged because it carries its own white keyline and baby-blue offset. The wordmark has a black fill with no white variant file; it is only placed on paper today (proposed rule: wordmark on paper only; on ink use the crest alone).
+- **Lockup gap and clear space**: Observed gap in `GrytBrand` is `4px` at `32px` crest (`1/8` crest height) and `8px` at `44px`/`64px` crest. Proposed rule: lockup gap `1/8` crest height; at least `1/4` crest height clear space on all sides.
 
 ### Photography Rules
 
