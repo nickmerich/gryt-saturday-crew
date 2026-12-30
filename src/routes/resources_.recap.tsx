@@ -839,7 +839,7 @@ function Field({
         inputMode={inputMode}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-12 w-full rounded-none bg-background border border-foreground/30 text-foreground placeholder:text-muted-foreground px-3 py-3 text-base focus:outline-none focus:border-blue focus-visible:ring-2 focus-visible:ring-blue transition-colors"
+        className="min-h-12 w-full rounded-none bg-background border border-foreground/30 text-foreground placeholder:text-muted-foreground px-3 py-3 text-base focus:outline-none focus:border-ink focus-visible:ring-2 focus-visible:ring-ink transition-colors"
       />
     </label>
   );

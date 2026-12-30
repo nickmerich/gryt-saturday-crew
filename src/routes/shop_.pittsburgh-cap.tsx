@@ -116,7 +116,7 @@ function Page() {
       <Link
         to="/shop/checkout"
         search={{ sku: PITTSBURGH_SKU, quantity, fulfillment }}
-        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 hover:brightness-110 bg-gold"
+        className="flex min-h-14 items-center justify-center px-6 text-base font-bold text-ink hover:brightness-110 bg-gold"
       >
         {mobile ? "Get the hat, $30" : "Get the hat"}
       </Link>
