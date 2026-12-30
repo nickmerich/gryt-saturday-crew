@@ -46,7 +46,7 @@ components:
 
 GRYT Run Club (grytrunclub.com) is a free Saturday morning community run club meeting at 7:00 AM at 212 Valley Brook Road, McMurray, PA 15317. All paces are welcome. No membership required.
 
-The visual system is a stark, editorial black-and-white publication accented by baby blue (`#89cff0`). Every corner is sharp (`0px` radius), depth comes from crisp hairline borders and full-bleed dark ink (`#111111`) bands rather than drop shadows, and real crew photography defaults to grayscale unless a page explicitly opts into color.
+The visual system is a stark, editorial black-and-white publication accented by baby blue (`#89cff0`). Every corner is sharp (`0px` radius), depth comes from crisp hairline borders and full-bleed dark ink (`#111111`) bands rather than drop shadows, and real crew photography defaults to grayscale unless a page explicitly opts into color (`body.photos-color`).
 
 This document records the real design tokens, component recipes, and rules extracted directly from this repository (`src/styles.css`, `public/fonts.css`, `src/fonts.css`, `src/components/site/`, `AGENTS.md`, and `docs/design-checks.md`). Every value maps to a file and line in the Source Traceability Appendix.
 
@@ -58,22 +58,22 @@ This document records the real design tokens, component recipes, and rules extra
 
 | Token | CSS Variable | Tailwind Utility | Hex / Value | Role and Usage Rules | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Ink | `--ink`, `--foreground`, `--card-foreground`, `--primary-foreground`, `--ring` | `text-ink`, `bg-ink`, `text-foreground`, `bg-foreground` | `#111111` | Primary text on light surfaces, full-bleed dark bands (hero, footer banner, cap drop), primary button text, default focus ring. | `src/styles.css:9,11,13,18,22,40,46,48,50,53,58` |
-| Paper | `--paper`, `--background`, `--card`, `--vintage` | `bg-paper`, `bg-background`, `text-background` | `#ffffff` | Default page canvas, card background, inverse text on `#111111` dark bands. Note: `--vintage` is aliased to `#ffffff` (`src/styles.css:45`). | `src/styles.css:10,12,17,21,41,45,47,49` |
-| Baby Blue | `--blue`, `--primary` | `bg-blue`, `text-blue`, `border-blue`, `bg-primary` | `#89cff0` | Primary CTA fills, rules, section accents, highlights, and focus rings on dark bands. Never use for small text on white (1.71:1 fails WCAG AA). | `src/styles.css:15,19,42,52`; `docs/design-checks.md:16` |
-| Blue Tint | `--blue-tint`, `--muted` | `bg-blue-tint`, `bg-muted` | `#f1f9fd` | Subtle tinted surface for callouts, muted panels, and selected option fills. | `src/styles.css:16,20,44,54` |
-| Gold (Product Accent) | `--gold` | `text-gold`, `bg-gold`, `border-gold` | `#e5af36` | Scoped strictly to the Pittsburgh GRYT Hat product page (`/shop/pittsburgh-cap`). Not a general site accent. | `src/styles.css:14,43` |
+| Ink | `--ink`, `--foreground`, `--card-foreground`, `--primary-foreground`, `--ring` | `text-ink`, `bg-ink`, `text-foreground`, `bg-foreground` | `#111111` | Primary text on light surfaces, full-bleed dark bands (hero, RSVP, cap drop), primary button text, default focus ring. | `src/styles.css:10,11,25,27,28,40,52,55,59,61` |
+| Paper | `--paper`, `--background`, `--card`, `--vintage` | `bg-paper`, `bg-background`, `text-background` | `#ffffff` | Default page canvas, card background, inverse text on `#111111` dark bands. Note: `--vintage` is aliased to `#ffffff` (`src/styles.css:45`). | `src/styles.css:9,12,15,26,41,45,51,54` |
+| Baby Blue | `--blue`, `--primary` | `bg-blue`, `text-blue`, `border-blue`, `bg-primary` | `#89cff0` | Primary CTA fills, rules, section accents, highlights, and focus rings on dark bands. Never use for small text on white (1.71:1 fails WCAG AA). | `src/styles.css:13,24,42,58`; `docs/design-checks.md:16` |
+| Blue Tint | `--blue-tint`, `--muted` | `bg-blue-tint`, `bg-muted` | `#f1f9fd` | Subtle tinted surface for callouts, muted panels, and selected option fills. | `src/styles.css:16,22,53,56` |
+| Gold (Product Accent) | `--gold` | `text-gold`, `bg-gold`, `border-gold` | `#e5af36` | Scoped strictly to the Pittsburgh GRYT Hat product page (`/shop/pittsburgh-cap`). Not a general site accent. | `src/styles.css:14,43-44` |
 
 ### Neutrals and Borders
 
 | Token | CSS Variable | Hex / Value | Role | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| Muted Foreground | `--muted-foreground` | `#4a4a4a` | Secondary body copy, captions, helper text on `#ffffff` (passes WCAG AA). | `src/styles.css:23,55` |
-| Neutral 500 | `--n-500` | `#6b6b6b` | Subtle metadata and muted labels. | `src/styles.css:27,60` |
-| Neutral 300 | `--n-300` | `#c0c0c0` | Light neutral divider/rule. | `src/styles.css:26,59` |
-| Neutral 200 | `--n-200` | `#e0e0e0` | Subtle neutral border. | `src/styles.css:25,58` |
-| Neutral 100 | `--n-100` | `#f5f5f5` | Light gray surface tint. | `src/styles.css:24,57` |
-| Hairline Border | `--border` | `rgba(17, 17, 17, 0.12)` | Default 1px structural border across cards, inputs, dividers, and nav. | `src/styles.css:28,61` |
+| Muted Foreground | `--muted-foreground` | `#4a4a4a` | Secondary body copy, captions, helper text on `#ffffff` (passes WCAG AA). | `src/styles.css:23,57` |
+| Neutral 500 | `--n-500` | `#6b6b6b` | Subtle metadata and muted labels. | `src/styles.css:20,49` |
+| Neutral 300 | `--n-300` | `#c0c0c0` | Light neutral divider/rule. | `src/styles.css:19,48` |
+| Neutral 200 | `--n-200` | `#e0e0e0` | Subtle neutral border. | `src/styles.css:18,47` |
+| Neutral 100 | `--n-100` | `#f5f5f5` | Light gray surface tint. | `src/styles.css:17,46` |
+| Hairline Border | `--border` | `rgba(17, 17, 17, 0.12)` | Default 1px structural border across cards, inputs, dividers, and nav. | `src/styles.css:21,60` |
 
 ### Contrast and Surface Rules
 
@@ -87,33 +87,33 @@ This document records the real design tokens, component recipes, and rules extra
 
 ### Font Families
 
-All fonts are self-hosted as variable WOFF2 files in `public/fonts/` and loaded via `public/fonts.css` with metric-matched fallback `@font-face` declarations in `src/fonts.css` to minimize layout shift.
+All fonts are self-hosted as variable WOFF2 files in `public/fonts/` (`*-latin.woff2` and `*-latin-ext.woff2`) and loaded via `public/fonts.css`, paired with metric-matched local fallback `@font-face` declarations in `src/fonts.css` to minimize layout shift.
 
-| Role | CSS Variable | Stack | Self-Hosted Weights | Status | Source |
+| Role | CSS Variable | Stack | Self-Hosted Files and Weights | Status | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Headings / Display Condensed | `--font-condensed` (alias `--font-display-condensed`) | `"Oswald", "Oswald Fallback", "Barlow Condensed", system-ui, sans-serif` | `500` to `700` (`oswald-latin-var.woff2`) | Approved primary heading face | `src/styles.css:30,32`; `public/fonts.css:31-47`; `src/fonts.css:12-27` |
-| Body / UI | `--font-body` | `"Inter", "Inter Fallback", system-ui, sans-serif` | `300` to `600` (`inter-latin-var.woff2`) | Approved body and UI face | `src/styles.css:31`; `public/fonts.css:50-66`; `src/fonts.css:30-45` |
-| Display (Legacy) | `--font-display` | `"Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif` | `400` to `700` (`space-grotesk-latin-var.woff2`) | Legacy face still present on secondary routes (see Known Gaps) | `src/styles.css:29`; `public/fonts.css:12-28`; `src/fonts.css:48-62` |
+| Headings / Display Condensed | `--font-condensed` (alias `--font-display-condensed`) | `"Oswald", "Oswald Fallback", "Barlow Condensed", system-ui, sans-serif` | `oswald-latin.woff2`, `oswald-latin-ext.woff2` (`500` to `700`) | Approved primary heading face | `src/styles.css:30-32`; `public/fonts.css:30-46`; `src/fonts.css:12-27` |
+| Body / UI | `--font-body` | `"Inter", "Inter Fallback", system-ui, sans-serif` | `inter-latin.woff2`, `inter-latin-ext.woff2` (`300` to `600`) | Approved body and UI face | `src/styles.css:33`; `public/fonts.css:48-64`; `src/fonts.css:30-45` |
+| Display (Legacy) | `--font-display` | `"Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif` | `space-grotesk-latin.woff2`, `space-grotesk-latin-ext.woff2` (`400` to `700`) | Legacy face still present on secondary routes (see Known Gaps) | `src/styles.css:29`; `public/fonts.css:12-28`; `src/fonts.css:48-62` |
 
-### Type Scale and Hierarchy
+### Type Classes and Hierarchy
 
-The codebase uses a fluid `clamp()` display scale in `@layer components` (`src/styles.css:151-190`) alongside Tailwind utility sizes on body copy:
+The shared stylesheet defines four typography helper classes in `@layer components` (`src/styles.css:151-190`), while individual routes apply Tailwind size utilities and responsive `clamp(...)` sizes (for example `text-[clamp(2.8rem,9vw,6.5rem)]` on hero headlines):
 
-| Style / Class | Font | Size | Weight | Line Height | Letter Spacing | Transform | Source |
+| Class | Font | Size | Weight | Line Height | Letter Spacing | Transform | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Hero H1 (`.h-hero`) | Oswald (`--font-condensed`) | `clamp(3.25rem, 11vw, 7.5rem)` | `700` | `0.88` | `-0.02em` | `uppercase` | `src/styles.css:151-158` |
-| Section H2 (`.h-section`) | Oswald (`--font-condensed`) | `clamp(2rem, 5.5vw, 3.75rem)` | `700` | `0.94` | `-0.015em` | `uppercase` | `src/styles.css:160-167` |
-| Statement (`.h-statement`) | Oswald (`--font-condensed`) | `clamp(1.75rem, 4.2vw, 3rem)` | `700` | `1.04` | `-0.015em` | `uppercase` | `src/styles.css:169-176` |
-| Eyebrow (`.eyebrow`) | Inter (`--font-body`) | `0.75rem` (`12px`) | `600` | default | `0.18em` | `uppercase` | `src/styles.css:178-184` |
-| Body Default | Inter (`--font-body`) | `1rem` (`16px`) | `400` | `1.5` | `0` | none | `src/styles.css:72-76` |
-| Button Primary (`.btn-primary`) | Oswald (`--font-condensed`) | `1rem` (`16px`) | `700` | `1` | `0.04em` | `uppercase` | `src/styles.css:192-206` |
-| Button Ghost (`.btn-ghost`) | Oswald (`--font-condensed`) | `0.95rem` (`15.2px`) | `700` | `1` | `0.04em` | `uppercase` | `src/styles.css:218-234` |
+| `.display-condensed` | Oswald (`--font-condensed`) | Route-level utility (e.g. `text-4xl`, `clamp(...)`) | `700` | `0.88` | `0.005em` | `uppercase` | `src/styles.css:162-168` |
+| `.eyebrow` | Inter (`--font-body`) | `0.75rem` (`12px`) | `500` | inherited | `0.14em` | `uppercase` | `src/styles.css:152-160` |
+| `.display` (legacy) | Space Grotesk (`--font-display`) | Route-level utility | `700` | `1.02` | `-0.035em` | none | `src/styles.css:170-175` |
+| `.wordmark` / `.wordmark-ink` | Space Grotesk (`--font-display`) | Route-level utility | `700` | inherited | `-0.05em` | none | `src/styles.css:177-190` |
+| Body default (`html, body`) | Inter (`--font-body`) | `1rem` (`16px`) | `400` | inherited | `0` | none | `src/styles.css:72-77` |
+| `.btn-primary` | Oswald (`--font-condensed`) | `1rem` (`16px`) | `700` | inherited | `0.04em` | `uppercase` | `src/styles.css:192-209` |
+| `.btn-ghost` | Oswald (`--font-condensed`) | `1rem` (`16px`) | `700` | inherited | `0.04em` | `uppercase` | `src/styles.css:211-228` |
 
 ### Typography Rules
 
-1. Headings use Oswald uppercase with tight leading (`0.88` to `1.04`) and slightly negative tracking (`-0.015em` to `-0.02em`).
-2. Body text uses Inter with `text-rendering: optimizeLegibility` and `-webkit-font-smoothing: antialiased` (`src/styles.css:73-75`).
-3. Keep tracking consistent on eyebrows (`0.18em`) rather than introducing ad-hoc arbitrary tracking values.
+1. Headings use Oswald (`.display-condensed` or `font-condensed`) uppercase with tight `0.88` leading and `text-wrap: balance` (`src/styles.css:81,162-168`).
+2. Body text uses Inter with `-webkit-font-smoothing: antialiased` and `p { text-wrap: pretty; }` (`src/styles.css:75-76,82`).
+3. Keep tracking consistent on eyebrows (`.eyebrow`, `0.14em`, weight `500`) rather than introducing ad-hoc arbitrary tracking values.
 
 ---
 
@@ -136,15 +136,17 @@ All user-facing copy follows the club's editorial rules (`AGENTS.md:27-33`, `doc
 
 Never redraw, trace, recolor, or flatten the bear/shield crest or wordmark (`AGENTS.md:35`, `docs/design-checks.md:6`). Always import from `src/components/site/BrandMarks.tsx`:
 
-- `GrytBear`: Renders `/assets/img/gryt-bear-layered.svg` (`width={124} height={124}`) with `.gryt-brand-mark` (`src/components/site/BrandMarks.tsx:3-10`).
-- `GrytWordmark`: Renders `/assets/img/gryt-wordmark-layered.webp` (`width={690} height={376}`) with `.gryt-brand-mark` (`src/components/site/BrandMarks.tsx:12-19`).
-- `GrytBrand`: Pairs `GrytBear` + `GrytWordmark` in `size="nav"` (`h-9` bear, `h-7` wordmark) or `size="footer"` (`h-11` bear, `h-8` wordmark) (`src/components/site/BrandMarks.tsx:21-23`).
+- `GrytBear` (`BrandMarks.tsx:7-9`): Renders `bearAsset.url` imported from `@/assets/brand/gryt-bear-layered.svg.asset.json` (`width={124} height={124}`) with `.gryt-brand-mark`.
+- `GrytWordmark` (`BrandMarks.tsx:11-13`): Renders `wordmarkUrl` imported from `@/assets/img/gryt-wordmark-layered.webp?no-inline` (`width={690} height={376}`, `decoding="async"`) with `.gryt-brand-mark`.
+- `GrytBrand` (`BrandMarks.tsx:15-22`): Pairs both marks inside `role="img" aria-label="GRYT Run Club"`:
+  - `size="nav"` (default): bear `h-8 w-8 sm:h-11 sm:w-11`, wordmark `h-auto w-16 sm:w-20`.
+  - `size="footer"`: bear `h-16 w-16`, wordmark `h-auto w-32`.
 
 ### Photography Rules
 
 1. **Real crew photos only**: No stock photography and no AI-generated imagery (`AGENTS.md:34`).
 2. **Default grayscale treatment**: `body:not(.photos-color) img.object-cover:not(.gryt-brand-mark)` and `object-contain` images render in `filter: grayscale(100%)` by default (`src/styles.css:83-84`). Brand marks carry `.gryt-brand-mark` to stay full color.
-3. **Hover interaction**: `.photo-hover` zooms `scale(1.035)` over `600ms var(--ease-gryt-out)` and transitions grayscale off on hover (`src/styles.css:130-142`), disabled under `prefers-reduced-motion: reduce`.
+3. **Hover interaction (`.photo-hover`)**: Transitions `filter 240ms var(--ease-gryt-out)` and `transform 260ms var(--ease-gryt-out)` (`src/styles.css:128-148`). On `@media (hover: hover) and (pointer: fine)`, hover scales to `scale(1.03)` and increases contrast/brightness (`grayscale(100%) contrast(1.15) brightness(1.03)`, or `contrast(1.15) brightness(1.03)` when `body.photos-color` is active). Under `prefers-reduced-motion: reduce`, transform is disabled (`transform: none`) and filter transitions in `150ms ease`.
 
 ---
 
@@ -162,8 +164,8 @@ The canonical page container is the `@utility wrap` helper (`src/styles.css:422-
 
 ### Chrome and Landmark Dimensions
 
-- **Top Navigation (`SiteNav`)**: Sticky `top-0 z-40`, height `68px` (`h-[68px]`), white background (`bg-paper/95 backdrop-blur-sm`) with `1px` bottom border (`border-b border-border`) (`src/components/site/Chrome.tsx:76-82`).
-- **Skip Link (`.skip-link`)**: Off-screen until keyboard focus; docks at `top: 12px; left: 12px; z-index: 100` in `#111111` ink with `#ffffff` text and `2px` `#89cff0` outline (`src/styles.css:352-380`).
+- **Top Navigation (`SiteNav`)**: Sticky `top-0 z-50`, height `68px` (`h-[68px]`), solid white `bg-background` with `1px` bottom border `border-b border-foreground/15` (`src/components/site/Chrome.tsx:85-87`).
+- **Skip Link (`.skip-link`)**: Visually hidden (`clip-path: inset(50%)`) until keyboard focus; docks at `top: 0.75rem; left: 0.75rem; z-index: 100` in `var(--paper)` (`#ffffff`) with `var(--ink)` (`#111111`) text, `2px solid var(--ink)` border, and `2px solid var(--ink)` focus outline (`src/styles.css:352-380`).
 - **Homepage Section Order**: Fixed by the owner (`AGENTS.md:38`). Do not reorder homepage sections or add countdowns, stats bars, or sponsor strips.
 
 ---
@@ -173,8 +175,8 @@ The canonical page container is the `@utility wrap` helper (`src/styles.css:422-
 GRYT uses a flat editorial surface model. Depth is communicated through surface contrast (`#ffffff` paper vs `#111111` ink vs `#f1f9fd` blue tint) and `1px` or `2px` solid borders rather than drop shadows.
 
 - **Default elevation**: `box-shadow: none`.
-- **Structural borders**: `1px solid var(--border)` (`rgba(17, 17, 17, 0.12)`) for cards, inputs, nav bar, and horizontal rules; `2px solid var(--ink)` or `2px solid var(--blue)` for buttons and emphasis frames.
-- **Baby-blue section texture**: Full-bleed `section.bg-blue` and `.bg-blue-texture` apply a subtle CSS dot grid (`radial-gradient(rgb(10 10 10 / 0.1) 1px, transparent 1.4px)` at `7px 7px`) over `#89cff0`, while buttons, chips, and banners using `.bg-blue` stay flat (`src/styles.css:301-305`).
+- **Structural borders**: `1px solid var(--border)` (`rgba(17, 17, 17, 0.12)`) for cards, inputs, and dividers; `border-foreground/15` on nav/footer chrome; `2px solid var(--ink)` or `2px solid var(--blue)` for buttons; `4px` baby-blue top rule (`border-t-4 border-blue`) on `SiteFooter`.
+- **Baby-blue section texture**: Full-bleed `section.bg-blue` and `.bg-blue-texture` apply a CSS dot grid (`radial-gradient(rgb(10 10 10 / 0.1) 1px, transparent 1.4px)` at `7px 7px`) over `#89cff0`, while buttons, chips, and banners using `.bg-blue` stay flat (`src/styles.css:297-305`).
 
 ---
 
@@ -185,7 +187,7 @@ GRYT uses a flat editorial surface model. Depth is communicated through surface 
 - **Focus rings**:
   - Light surfaces: `2px solid #111111`, `outline-offset: 2px` (`src/styles.css:79`).
   - Dark surfaces (`.on-dark`): `outline-color: var(--blue)` (`#89cff0`) (`src/styles.css:347`).
-  - Light island inside dark surface (`.on-dark .on-light`): `outline-color: var(--ink)` (`#111111`) (`src/styles.css:348`).
+  - Light island inside dark surface (`.on-dark .on-light`): `outline-color: var(--ink)` (`#111111`) (`src/styles.css:349`).
 
 ---
 
@@ -195,14 +197,14 @@ GRYT uses a flat editorial surface model. Depth is communicated through surface 
 
 | Token | Curve | Usage |
 | :--- | :--- | :--- |
-| `--ease-gryt-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Primary deceleration curve for scroll reveals (`.reveal-init`/`.reveal-in`), photo hover zoom (`.photo-hover`), RSVP confirmation entrance (`.rsvp-confirm-in`), FAQ disclosure transitions, and interactive control transitions (`src/styles.css:133,337,385,409`). |
+| `--ease-gryt-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Primary deceleration curve for `.photo-hover`, `.btn-primary`/`.btn-ghost` press, `.faq-item`, `.rsvp-confirm-in`/`.rsvp-check-pop`, `.reveal-init`/`.reveal-in`, and interactive transitions (`src/styles.css:129,206,225,339,392,395,409`). |
 | `--ease-gryt-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Defined in `:root` (`src/styles.css:64`) for symmetric state transitions. |
 | `--ease-gryt-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Defined in `:root` (`src/styles.css:65`) for drawers and rails (`src/components/ui/sidebar.tsx:299`). |
 
 ### Motion Rules
 
-1. **No `transition-all`**: Animate explicit properties only (`transform`, `opacity`, `background-color`, `color`, `border-color`, `filter`) (`docs/design-checks.md:38`).
-2. **Reduced motion**: Every transition, keyframe animation, and programmatic scroll respects `prefers-reduced-motion: reduce` (`src/styles.css:139-142,341-344,398-402,414-417`).
+1. **No `transition-all`**: Animate explicit properties only (`transform`, `scale`, `opacity`, `background-color`, `color`, `border-color`, `filter`) (`docs/design-checks.md:38`).
+2. **Reduced motion**: Core motion utilities in `src/styles.css` guard movement under `prefers-reduced-motion` (`.photo-hover` `:136-141`, `.btn-primary`/`.btn-ghost` `:229-234`, `.faq-item` `:332`, `.rsvp-confirm-in`/`.rsvp-check-pop` `:397-402`, `.reveal-init` `:412-417`), and programmatic smooth scrolling checks `window.matchMedia("(prefers-reduced-motion: reduce)")`. Note: legacy `.marquee-track` and `.member-marquee-track` (`src/styles.css:281-294`) do not yet carry a reduced-motion rule.
 3. **No runtime animation libraries**: GSAP and other runtime motion dependencies are prohibited; use CSS transitions/keyframes and `IntersectionObserver` (`AGENTS.md:37`).
 
 ---
@@ -210,29 +212,29 @@ GRYT uses a flat editorial surface model. Depth is communicated through surface 
 ## Components
 
 ### Primary Button (`.btn-primary`)
-Defined in `src/styles.css:192-216`. One canonical recipe for primary actions (`docs/design-checks.md:18`):
+Defined in `src/styles.css:192-209, 229-234`. One canonical recipe for primary actions (`docs/design-checks.md:18`):
 - **Surface**: `background: var(--blue)` (`#89cff0`), `border: 2px solid var(--blue)`.
 - **Label**: `color: var(--ink)` (`#111111`), Oswald `700`, `1rem`, `uppercase`, `letter-spacing: 0.04em`.
 - **Padding**: `1rem 1.75rem`, `border-radius: 0px`.
 - **Hover**: `background: var(--ink)` (`#111111`), `border-color: var(--ink)`, `color: #ffffff`.
-- **Active**: `transform: translateY(1px)`.
+- **Active**: `transform: translateY(1px)` (disabled under `prefers-reduced-motion: reduce`).
 
 ### Ghost / Secondary Button (`.btn-ghost`)
-Defined in `src/styles.css:218-234`:
+Defined in `src/styles.css:211-234`:
 - **Surface**: `background: transparent`, `border: 2px solid var(--ink)` (`#111111`).
-- **Label**: `color: var(--ink)`, Oswald `700`, `0.95rem`, `uppercase`, `letter-spacing: 0.04em`.
-- **Padding**: `0.85rem 1.5rem`, `border-radius: 0px`.
+- **Label**: `color: var(--ink)`, Oswald `700`, `1rem`, `uppercase`, `letter-spacing: 0.04em`.
+- **Padding**: `1rem 1.75rem`, `border-radius: 0px`.
 - **Hover**: `background: var(--blue)` (`#89cff0`), `border-color: var(--blue)`, `color: var(--ink)`.
-- **Active**: `transform: translateY(1px)`.
+- **Active**: `transform: translateY(1px)` (disabled under `prefers-reduced-motion: reduce`).
 
 ### Site Navigation (`SiteNav`)
-Defined in `src/components/site/Chrome.tsx:76-184`:
-- Sticky `68px` white bar with `GrytBrand size="nav"` on the left, desktop navigation links in the center, and a primary RSVP CTA on the right.
-- Mobile (`< lg`) collapses links into a full-width drawer with Escape-to-close and `aria-expanded` state.
+Defined in `src/components/site/Chrome.tsx:85-162`:
+- Sticky `68px` (`h-[68px]`) `z-50` white bar (`bg-background border-b border-foreground/15`) using `wrap`, with `GrytBrand` on the left, desktop navigation links (`hidden lg:flex items-center gap-7`) in the center, and a primary RSVP CTA on the right.
+- Below `lg` (`1024px`), collapses links into `#site-mobile-nav` drawer with Escape-to-close and `aria-expanded` state.
 
 ### Site Footer (`SiteFooter`)
-Defined in `src/components/site/Chrome.tsx:222-354`:
-- Top `2px` baby-blue border (`border-t-2 border-blue`), white paper surface, `GrytBrand size="footer"`, club tagline, `.btn-primary` RSVP button, and 4-column link grid (Follow, The run, GRYT, Policies).
+Defined in `src/components/site/Chrome.tsx:263-354`:
+- Top `4px` baby-blue border (`border-t-4 border-blue`), white `bg-background` surface, `GrytBrand size="footer"`, `MissionStamp`, `.btn-primary` RSVP button, and 4-column link grid (`Follow`, `The run`, `GRYT`, `Policies`).
 
 ### Sticky Mobile RSVP Bar (`StickyRsvpBar`)
 Defined in `src/components/site/HomeSections.tsx:125-156`:
@@ -240,11 +242,11 @@ Defined in `src/components/site/HomeSections.tsx:125-156`:
 
 ### FAQ Accordion (`.faq-item`)
 Defined in `src/styles.css:331-344`:
-- Uses native HTML `<details>` / `<summary>` elements with custom `::details-content` transitions (`var(--ease-gryt-out)`), avoiding JavaScript accordion state.
+- Uses native HTML `<details>` / `<summary>` elements with `@supports (interpolate-size: allow-keywords)` and `::details-content` transitions (`200ms var(--ease-gryt-out)`), gated by `@media (prefers-reduced-motion: no-preference)`.
 
 ### Scroll Reveal (`Reveal` / `.reveal-init` / `.reveal-in`)
 Defined in `src/styles.css:406-417` and `src/components/site/HomeSections.tsx:10-49`:
-- Elements start at `opacity: 0; transform: translateY(18px)` when `.reveal-init` is applied via `IntersectionObserver` and transition to `opacity: 1; transform: translateY(0)` over `550ms var(--ease-gryt-out)`.
+- Elements start at `opacity: 0; translate: 0 10px` when `.reveal-init` is applied after hydration and transition to `opacity: 1; translate: 0 0` over `280ms var(--ease-gryt-out)` when `.reveal-in` is added. Under `prefers-reduced-motion: reduce`, `translate` is `none` and opacity transitions in `150ms ease`.
 
 ---
 
@@ -270,16 +272,16 @@ Defined in `src/styles.css:406-417` and `src/components/site/HomeSections.tsx:10
 
 ## Responsive Behavior
 
-- **Mobile (`390px` / `< 640px`)**: Single-column stacking, `20px` side gutters (`100% - 2.5rem`), collapsible mobile nav drawer, and `StickyRsvpBar` pinned to the bottom of the viewport.
-- **Tablet (`768px` / `>= 640px`)**: `48px` side gutters (`100% - 6rem`), multi-column card grids begin expanding (`sm:` and `md:` breakpoints).
-- **Desktop (`1024px` to `1440px` / `>= 1024px`)**: `96px` side gutters (`100% - 12rem`) capped at `1180px` max width via `wrap`. Desktop inline navigation bar replaces the mobile drawer.
+- **Mobile (`390px` / `< 640px`)**: Single-column stacking, `20px` side gutters (`100% - 2.5rem`), collapsible mobile nav drawer (`< 1024px`), and `StickyRsvpBar` pinned to the bottom of the viewport (`md:hidden`).
+- **Tablet (`768px` / `>= 640px`)**: `48px` side gutters (`100% - 6rem`), multi-column card grids begin expanding (`sm:` and `md:` breakpoints), mobile nav drawer remains active until `lg` (`1024px`).
+- **Desktop (`1024px` to `1440px` / `>= 1024px`)**: `96px` side gutters (`100% - 12rem`) capped at `1180px` max width via `wrap`. Desktop inline navigation bar (`lg:flex`) replaces the mobile drawer.
 
 ---
 
 ## Historical Notes and Competing Tokens
 
 ### Surface and Layout Updates from Earlier `main`
-- **Flat `.bg-blue` surfaces**: Earlier `main` applied `texture-blue.webp` to every `.bg-blue` element. This tree keeps `.bg-blue` flat on buttons, chips, and banners, applying a CSS `radial-gradient` dot grid (`7px 7px`) only to `section.bg-blue` and `.bg-blue-texture` (`src/styles.css:301-305`).
+- **Flat `.bg-blue` surfaces**: Earlier `main` applied `texture-blue.webp` to every `.bg-blue` element. This tree keeps `.bg-blue` flat on buttons, chips, and banners, applying a CSS `radial-gradient` dot grid (`7px 7px`) only to `section.bg-blue` and `.bg-blue-texture` (`src/styles.css:297-305`).
 - **Added tokens and chrome**: This tree adds `--gold` (`#e5af36`) for `/shop/pittsburgh-cap`, `@utility wrap` (`1180px` container), and consolidated shared navigation/footer chrome in `src/components/site/Chrome.tsx`.
 
 ### Baby Blue Values (`#89CFF0` vs `#84C3E6` vs `#8ecfee`)
@@ -318,25 +320,25 @@ Every token and rule in this document maps to the exact file and line below:
 | Token / Rule | File and Line |
 | :--- | :--- |
 | Tailwind v4 `@theme inline` color and font mappings | `src/styles.css:8-37` |
-| `--ink` (`#111111`), `--paper` (`#ffffff`), `--blue` (`#89cff0`), `--gold` (`#e5af36`), `--blue-tint` (`#f1f9fd`), `--vintage` (`#ffffff`) | `src/styles.css:39-45` |
-| Semantic aliases (`--background`, `--foreground`, `--card`, `--primary`, `--muted`, `--muted-foreground`, `--border`, `--ring`) | `src/styles.css:46-61` |
-| Neutral scale (`--n-100`, `--n-200`, `--n-300`, `--n-500`) | `src/styles.css:24-27,57-60` |
+| `--ink` (`#111111`), `--paper` (`#ffffff`), `--blue` (`#89cff0`), `--gold` (`#e5af36`), `--vintage` (`#ffffff`) | `src/styles.css:39-45` |
+| Neutral scale (`--n-100`, `--n-200`, `--n-300`, `--n-500`) | `src/styles.css:17-20,46-49` |
+| Semantic aliases (`--background`, `--foreground`, `--blue-tint`, `--card`, `--muted`, `--muted-foreground`, `--primary`, `--border`, `--ring`) | `src/styles.css:51-61` |
 | Easing tokens (`--ease-gryt-out`, `--ease-gryt-in-out`, `--ease-gryt-drawer`) | `src/styles.css:63-65` |
 | Zero-radius tokens (`--radius-lg/md/sm: 0px`) | `src/styles.css:34-36` |
 | Base typography, default `:focus-visible`, grayscale photo rule | `src/styles.css:70-85` |
-| `.photo-hover` utility and reduced-motion guard | `src/styles.css:130-142` |
-| Type classes (`.h-hero`, `.h-section`, `.h-statement`, `.eyebrow`) | `src/styles.css:151-190` |
+| `.photo-hover` utility and reduced-motion guard | `src/styles.css:128-148` |
+| Type classes (`.eyebrow`, `.display-condensed`, `.display`, `.wordmark`) | `src/styles.css:151-190` |
 | Button recipes (`.btn-primary`, `.btn-ghost`) | `src/styles.css:192-234` |
-| Baby-blue section dot grid (`section.bg-blue, .bg-blue-texture`) | `src/styles.css:301-305` |
+| Baby-blue section dot grid (`section.bg-blue, .bg-blue-texture`) | `src/styles.css:297-305` |
 | Native `<details>` FAQ transitions (`.faq-item`) | `src/styles.css:331-344` |
 | Focus ring overrides (`.on-dark`, `.on-dark .on-light`) | `src/styles.css:347-349` |
 | Skip link (`.skip-link`) | `src/styles.css:352-380` |
 | RSVP confirmation and scroll reveal keyframes (`.rsvp-confirm-in`, `.reveal-init`, `.reveal-in`) | `src/styles.css:383-417` |
 | Container utility (`@utility wrap`) | `src/styles.css:422-431` |
-| Self-hosted variable WOFF2 `@font-face` declarations | `public/fonts.css:12-66` |
+| Self-hosted variable WOFF2 `@font-face` declarations | `public/fonts.css:12-64` |
 | Metric-matched fallback `@font-face` declarations | `src/fonts.css:12-62` |
-| Shared brand marks (`GrytBear`, `GrytWordmark`, `GrytBrand`) | `src/components/site/BrandMarks.tsx:3-23` |
-| Shared site nav and footer (`SiteNav`, `SiteFooter`) | `src/components/site/Chrome.tsx:76-354` |
+| Shared brand marks (`GrytBear`, `GrytWordmark`, `GrytBrand`) | `src/components/site/BrandMarks.tsx:1-22` |
+| Shared site nav and footer (`SiteNav`, `SiteFooter`) | `src/components/site/Chrome.tsx:85-162,263-354` |
 | Scroll reveal and sticky mobile RSVP bar (`Reveal`, `StickyRsvpBar`) | `src/components/site/HomeSections.tsx:10-49,125-156` |
 | House copy, photo, brand mark, and dependency rules | `AGENTS.md:27-38` |
 | Design check rules (contrast, one button recipe, no `transition-all`) | `docs/design-checks.md:6-42` |
