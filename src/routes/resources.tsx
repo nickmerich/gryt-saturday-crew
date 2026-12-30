@@ -3,7 +3,8 @@ import irlEventsReport from "@/assets/reports/irl-creator-led-events-2026.pdf.as
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { SiteNav, SiteFooter, MonogramG } from "@/components/site/Chrome";
+import { SiteNav, SiteFooter } from "@/components/site/Chrome";
+import { GrytBear } from "@/components/site/BrandMarks";
 import { submitPartnerInquiry } from "@/lib/partner-inquiries.functions";
 import { submitStorySubmission } from "@/lib/story-submissions.functions";
 import { TwoDoors, StartHere, Library } from "@/components/site/RunnerLibrary";
@@ -420,7 +421,7 @@ function ArtifactsAndTools() {
                     aria-hidden
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <MonogramG className="h-20 w-20" />
+                    <GrytBear className="h-20 w-20" alt="" />
                   </div>
                   <span
                     className="absolute top-3 left-3 text-[11px] tracking-[0.22em] uppercase text-foreground/85"
