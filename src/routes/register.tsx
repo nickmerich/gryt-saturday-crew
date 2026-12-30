@@ -39,7 +39,7 @@ function RegisterRetiredPage() {
         <div className="max-w-2xl mx-auto">
           <Link
             to="/"
-            className="text-[11px] tracking-[0.2em] uppercase text-ink/60 hover:text-ink underline underline-offset-4"
+            className="inline-flex min-h-11 items-center text-[11px] tracking-[0.2em] uppercase text-ink/60 hover:text-ink underline underline-offset-4"
           >
             ← Back to home
           </Link>

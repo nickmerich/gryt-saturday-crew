@@ -155,7 +155,7 @@ export function SaturdayWeather({ embedded = false }: { embedded?: boolean } = {
             </div>
             <a
               href="/resources/what-to-wear-running?saturday=1"
-              className="mt-5 inline-block text-[14px] font-bold text-foreground underline underline-offset-4 hover:text-foreground"
+              className="mt-3 inline-flex min-h-11 items-center text-[14px] font-bold text-foreground underline underline-offset-4 hover:text-foreground"
             >
               What should I wear for this? Build your outfit
             </a>
