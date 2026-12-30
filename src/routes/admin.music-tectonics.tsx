@@ -27,7 +27,7 @@ function Page() {
     <Link to="/admin/roster" className="text-sm text-foreground underline">Back to admin</Link>
     <h1 className="mt-6 font-condensed text-4xl uppercase">Music Tectonics RSVPs</h1>
     {q.isLoading && <p className="mt-6 text-foreground/75">Loading...</p>}
-    {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error ? q.error.message : 'Sign in first.'} <Link to="/auth" search={{ next: '/admin/music-tectonics' }} className="underline">Sign in</Link></p>}
+    {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error && q.error.message !== 'Unauthorized: No authorization header provided' ? q.error.message : 'Sign in first.'} <Link to="/auth" search={{ next: '/admin/music-tectonics' }} className="underline">Sign in</Link></p>}
     {q.data && <>
       <p className="mt-4 text-foreground/70">{rows.length} RSVPs</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
