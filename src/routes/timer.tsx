@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { encodePayload, formatDuration } from "@/lib/timer-share";
+import { guardTimerUnload, nextRemovalPrompt, shouldWarnBeforeLeaving } from "@/lib/timer-guard";
 
 
 export const Route = createFileRoute("/timer")({
@@ -63,6 +64,7 @@ function TimerPage() {
 
   // Participants
   const [participants, setParticipants] = useState<Participant[]>([]);
+  const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [bib, setBib] = useState("");
 
@@ -84,6 +86,7 @@ function TimerPage() {
   const captureFinish = (id: string) => {
     if (startAt === null) return;
     const t = Date.now() - startAt;
+    setConfirmRemove((current) => nextRemovalPrompt(current, id, "finish"));
     setParticipants((prev) =>
       prev.map((p) => (p.id === id ? { ...p, finishMs: t } : p)),
     );
@@ -109,6 +112,7 @@ function TimerPage() {
 
   const clearAll = () => {
     if (!confirm("Remove all participants and reset the event?")) return;
+    setConfirmRemove(null);
     setStartAt(null);
     setNow(Date.now());
     setParticipants([]);
@@ -122,6 +126,13 @@ function TimerPage() {
   }, [participants]);
 
   const pending = participants.filter((p) => p.finishMs === null);
+  const warnBeforeLeaving = shouldWarnBeforeLeaving(startAt, results.length);
+
+  useEffect(() => {
+    if (!warnBeforeLeaving) return;
+    window.addEventListener("beforeunload", guardTimerUnload);
+    return () => window.removeEventListener("beforeunload", guardTimerUnload);
+  }, [warnBeforeLeaving]);
 
   const exportCsv = () => {
     const rows = [
@@ -239,7 +250,7 @@ function TimerPage() {
           </div>
           {startAt !== null && (
             <div className="mt-4 text-[10px] tracking-[0.25em] uppercase text-foreground/70">
-              Started {new Date(startAt).toLocaleTimeString()}
+              Started {new Date(startAt).toLocaleTimeString("en-US")}
             </div>
           )}
         </div>
@@ -290,7 +301,7 @@ function TimerPage() {
             {pending.map((p) => (
               <li
                 key={p.id}
-                className="py-3 flex items-center gap-3"
+                className="py-3 flex flex-wrap items-center gap-3"
               >
                 <span className="w-10 font-condensed text-foreground/70 tabular-nums text-sm">
                   {p.bib ?? "—"}
@@ -299,17 +310,37 @@ function TimerPage() {
                 <button
                   onClick={() => captureFinish(p.id)}
                   disabled={startAt === null}
-                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-foreground hover:text-background transition-colors"
+                  className="min-h-11 px-5 py-2 bg-blue text-ink border-2 border-ink font-condensed font-bold uppercase tracking-widest text-sm disabled:opacity-30 disabled:cursor-not-allowed [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-background transition-colors"
                 >
                   Finish
                 </button>
                 <button
-                  onClick={() => removeParticipant(p.id)}
-                  aria-label={`Remove ${p.name}`}
+                  type="button"
+                  onClick={() => setConfirmRemove((current) => nextRemovalPrompt(current, p.id, "toggle"))}
+                  aria-expanded={confirmRemove === p.id}
+                  aria-label={confirmRemove === p.id ? `Cancel removing ${p.name}` : `Remove ${p.name}`}
                   className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/70 hover:text-foreground text-lg leading-none"
                 >
                   ×
                 </button>
+                {confirmRemove === p.id && (
+                  <div role="group" aria-label={`Remove ${p.name}?`} className="basis-full min-w-0 flex flex-wrap items-center gap-2 text-sm">
+                    <span className="[overflow-wrap:anywhere]">Remove {p.name}?</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeParticipant(p.id);
+                        setConfirmRemove(null);
+                      }}
+                      className="min-h-11 px-3 border border-ink font-bold"
+                    >
+                      Yes, remove
+                    </button>
+                    <button type="button" onClick={() => setConfirmRemove(null)} className="min-h-11 px-3 underline underline-offset-4">
+                      Keep
+                    </button>
+                  </div>
+                )}
               </li>
             ))}
             {pending.length === 0 && participants.length > 0 && (
@@ -353,7 +384,7 @@ function TimerPage() {
               <span>Pl</span>
               <span>Bib</span>
               <span>Name</span>
-              <span className="text-right">Time</span>
+              <span className="pr-[calc(2.75rem+0.5rem)] text-right">Time</span>
             </div>
             <ul className="divide-y divide-foreground/10">
               {results.length === 0 && (
