@@ -63,6 +63,7 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
 export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("");
+  const homeRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => setHere(window.location.pathname), []);
   // Escape closes the open mobile menu and returns focus to its button.
@@ -74,8 +75,22 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         toggleRef.current?.focus();
       }
     };
+    // At xl the compact controls disappear. Don't reopen a stale menu on resize.
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const onBreakpoint = () => {
+      if (!desktop.matches) return;
+      const active = document.activeElement;
+      setOpen(false);
+      if (active === document.body || active === toggleRef.current || active?.closest("#site-mobile-nav")) {
+        homeRef.current?.focus({ preventScroll: true });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onBreakpoint);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onBreakpoint);
+    };
   }, [open]);
   const isCurrent = (href: string) =>
     !href.includes("#") && (here === href || (href !== "/" && here.startsWith(`${href}/`)));
@@ -85,7 +100,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
     <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
       <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
       <div className="flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
-        <a href={to("/")} className="flex shrink-0 min-h-11 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
+        <a ref={homeRef} href={to("/")} className="flex shrink-0 min-h-11 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
         <div className="hidden xl:flex items-center gap-7">
@@ -127,7 +142,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="xl:hidden border-t border-foreground/15 bg-background pb-6">
+        <div id="site-mobile-nav" className="xl:hidden max-h-[calc(100dvh-69px)] overflow-y-auto scroll-py-1 border-t border-foreground/15 bg-background pt-1 pb-6">
           <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
