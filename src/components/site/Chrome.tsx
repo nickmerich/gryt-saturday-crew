@@ -84,17 +84,17 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
     <>
     <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
       <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
-        <a href={to("/")} className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
+      <div className="flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
+        <a href={to("/")} className="flex shrink-0 min-h-11 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden xl:flex items-center gap-7">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={to(l.href)}
               aria-current={isCurrent(l.href) ? "page" : undefined}
-              className={`text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
                 isCurrent(l.href) ? "text-foreground underline decoration-blue decoration-2" : "text-foreground/80"
               }`}
             >
@@ -114,7 +114,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
           <button
             ref={toggleRef}
             type="button"
-            className="lg:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
+            className="xl:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
             aria-expanded={open}
             aria-controls="site-mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -127,7 +127,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background pb-6">
+        <div id="site-mobile-nav" className="xl:hidden border-t border-foreground/15 bg-background pb-6">
           <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
