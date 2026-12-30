@@ -50,23 +50,27 @@ function SignInForm({ onSent }: { onSent: () => void }) {
   return (
     <div className="max-w-md">
       <p className="eyebrow eyebrow-blue">Admin sign-in</p>
-      <h2 className="display-condensed text-3xl mt-2">Magic link required</h2>
+      <h1 className="display-condensed text-3xl mt-2">Magic link required</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Sign in with an admin-allowlisted email (Nick or Laura). We'll send a one-time link.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-3">
+        <label htmlFor="members-admin-email" className="block text-sm font-medium">
+          Admin email
+        </label>
         <input
+          id="members-admin-email"
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@grytrunclub.com"
-          className="w-full bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue"
+          className="w-full min-h-11 bg-background border border-foreground/10 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-blue"
         />
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+          className="min-h-11 bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
         >
           {status === 'sending' ? 'Sending…' : 'Send magic link'}
         </button>
@@ -92,7 +96,7 @@ function SignInForm({ onSent }: { onSent: () => void }) {
             setMsg(result.error.message ?? 'Google sign-in failed')
           }
         }}
-        className="mt-4 w-full flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
+        className="mt-4 w-full min-h-11 flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -114,7 +118,7 @@ function SignInForm({ onSent }: { onSent: () => void }) {
             setMsg(result.error.message ?? 'Apple sign-in failed')
           }
         }}
-        className="mt-2 w-full flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
+        className="mt-2 w-full min-h-11 flex items-center justify-center gap-2 border border-foreground bg-background text-foreground px-4 py-2.5 text-sm font-medium hover:bg-foreground hover:text-background"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
