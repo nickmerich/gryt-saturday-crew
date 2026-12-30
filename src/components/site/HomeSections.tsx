@@ -134,11 +134,11 @@ export function StickyRsvpBar() {
   return (
     <div
       inert={!show}
-      className={`on-dark fixed inset-x-0 bottom-0 z-40 border-t border-paper/20 bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`on-dark fixed inset-x-0 bottom-0 z-40 border-t border-paper/20 bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-[var(--ease-gryt-drawer)] motion-reduce:transition-none md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
     >
       <a
         href="#join"
-        className="flex min-h-12 w-full items-center justify-center bg-blue font-condensed text-lg font-bold uppercase tracking-[0.04em] text-ink active:translate-y-px"
+        className="flex min-h-12 w-full items-center justify-center bg-blue font-condensed text-lg font-bold uppercase tracking-[0.04em] text-ink active:translate-y-px motion-reduce:active:translate-y-0"
       >
         RSVP this Saturday
       </a>
