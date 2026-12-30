@@ -753,7 +753,7 @@ function RSVP() {
                 We'll only use this to send run reminders and GRYT updates. No spam.
               </p>
               <p className="mt-2 text-xs text-center">
-                <Link to="/privacy" className="text-ink/75 underline hover:text-ink transition-colors">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center text-ink/75 underline hover:text-ink transition-colors">
                   Privacy Policy
                 </Link>
               </p>
