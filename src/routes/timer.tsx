@@ -35,14 +35,8 @@ function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-// ---------- Page ----------
-function TimerPage() {
-  // Event metadata
-  const [eventTitle, setEventTitle] = useState("Saturday Run");
-  // Event clock
-  const [startAt, setStartAt] = useState<number | null>(null);
-  const [now, setNow] = useState<number>(Date.now());
-  const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
+function EventClock({ startAt }: { startAt: number | null }) {
+  const [now, setNow] = useState<number>(() => Date.now());
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -60,7 +54,26 @@ function TimerPage() {
     };
   }, [startAt]);
 
-  const elapsedMs = startAt === null ? 0 : now - startAt;
+  const elapsedMs = startAt === null ? 0 : Math.max(0, now - startAt);
+
+  return (
+    <div
+      className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
+        startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
+      }`}
+    >
+      {formatDuration(elapsedMs)}
+    </div>
+  );
+}
+
+// ---------- Page ----------
+function TimerPage() {
+  // Event metadata
+  const [eventTitle, setEventTitle] = useState("Saturday Run");
+  // Event clock
+  const [startAt, setStartAt] = useState<number | null>(null);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
 
   // Participants
   const [participants, setParticipants] = useState<Participant[]>([]);
@@ -106,7 +119,6 @@ function TimerPage() {
   const resetEvent = () => {
     if (!confirm("Reset the clock and clear all finish times?")) return;
     setStartAt(null);
-    setNow(Date.now());
     setParticipants((prev) => prev.map((p) => ({ ...p, finishMs: null })));
   };
 
@@ -114,7 +126,6 @@ function TimerPage() {
     if (!confirm("Remove all participants and reset the event?")) return;
     setConfirmRemove(null);
     setStartAt(null);
-    setNow(Date.now());
     setParticipants([]);
   };
 
@@ -217,13 +228,7 @@ function TimerPage() {
           <div className="text-[10px] tracking-[0.3em] uppercase text-foreground/70 mb-3">
             Event Clock
           </div>
-          <div
-            className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
-              startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
-            }`}
-          >
-            {formatDuration(elapsedMs)}
-          </div>
+          <EventClock startAt={startAt} />
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {startAt === null ? (
               <button
