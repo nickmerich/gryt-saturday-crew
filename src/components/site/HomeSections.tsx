@@ -27,8 +27,9 @@ export function useScrollReveal() {
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
-    for (const el of els) {
-      if (el.getBoundingClientRect().top < window.innerHeight) continue;
+    const vh = window.innerHeight;
+    const belowFold = els.filter((el) => el.getBoundingClientRect().top >= vh);
+    for (const el of belowFold) {
       el.classList.add("reveal-init");
       io.observe(el);
     }
