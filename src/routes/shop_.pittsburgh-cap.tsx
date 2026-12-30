@@ -151,7 +151,7 @@ function Page() {
     <div className="bg-background text-foreground">
       <SiteNav />
       <main>
-        <section className="bg-ink text-white" aria-label="The Pittsburgh GRYT Hat">
+        <section className="bg-ink text-white on-dark" aria-label="The Pittsburgh GRYT Hat">
           <div className="mx-auto grid max-w-6xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <div
@@ -310,7 +310,7 @@ function Page() {
         </div>
         {showBar && (
           <div
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-white/30 bg-ink p-3 text-white md:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-white/30 bg-ink on-dark p-3 text-white md:hidden"
             style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
           >
             {button(true)}
