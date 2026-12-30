@@ -198,7 +198,7 @@ function TimerPage() {
             value={eventTitle}
             onChange={(e) => setEventTitle(e.target.value)}
             aria-label="Event title"
-            className="font-condensed uppercase text-3xl sm:text-4xl mt-1 bg-transparent border-b border-transparent hover:border-foreground/20 focus:border-blue focus:outline-none w-full max-w-md"
+            className="font-condensed uppercase text-3xl sm:text-4xl mt-1 bg-transparent border-b border-transparent hover:border-foreground/20 focus:border-blue w-full max-w-md"
             style={{ letterSpacing: "0.01em" }}
           />
 
