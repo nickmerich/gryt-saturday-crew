@@ -282,7 +282,7 @@ function Hero() {
         </p>
         <a
           href="#join"
-          className="mt-6 inline-flex min-h-14 w-full items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px sm:w-auto"
+          className="mt-6 inline-flex min-h-14 w-full items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px motion-reduce:active:translate-y-0 sm:w-auto"
         >
           RSVP for Saturday
         </a>
