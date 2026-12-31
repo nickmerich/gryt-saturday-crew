@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/integrations/supabase/client'
 import { isAdminEmail } from '@/lib/admin/allowlist'
 import type { RosterResponse } from '@/lib/roster/types'
+import { ACTIVE_WAIVER } from '@/lib/waiver-season'
+import { rosterWaiverView } from '@/lib/roster/view'
 
 export const Route = createFileRoute('/admin/roster')({
   ssr: false,
@@ -138,8 +140,9 @@ function AdminRosterPage() {
     const rows = data?.roster ?? []
     const query = q.trim().toLowerCase()
     return rows.filter((row) => {
-      if (waiverFilter === 'signed' && !row.waiver) return false
-      if (waiverFilter === 'missing' && row.waiver) return false
+      const { current } = rosterWaiverView(row)
+      if (waiverFilter === 'signed' && !current) return false
+      if (waiverFilter === 'missing' && current) return false
       if (!query) return true
       return row.name.toLowerCase().includes(query) || row.contact.toLowerCase().includes(query)
     })
@@ -179,7 +182,7 @@ function AdminRosterPage() {
         <p className="eyebrow eyebrow-blue">Private · admin only</p>
         <h1 className="display-condensed text-4xl sm:text-5xl mt-2">Runner Roster</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-          Everyone who has RSVP'd, when they signed up, and whether the 2026 waiver is on file. This page is never public
+          Everyone who has RSVP'd, when they signed up, and whether the {ACTIVE_WAIVER.season} waiver is on file. This page is never public
           and is excluded from search engines.
         </p>
         <a href="/admin/saturday-list" className="mt-3 inline-block text-sm text-foreground underline">
@@ -187,7 +190,7 @@ function AdminRosterPage() {
         </a>
         {data && (
           <p className="mt-4 text-xs uppercase tracking-wider text-muted-foreground">
-            {data.totals.people} runners · {data.totals.rsvps} RSVPs · {data.totals.withWaiver} waivers on file
+            {data.totals.people} runners · {data.totals.rsvps} RSVPs · {data.roster.filter((row) => rosterWaiverView(row).current).length} {ACTIVE_WAIVER.season} waivers on file
           </p>
         )}
       </div>
@@ -227,7 +230,9 @@ function AdminRosterPage() {
 
       {data && (
         <div className="divide-y divide-foreground/5">
-          {filtered.map((row) => (
+          {filtered.map((row) => {
+            const waiver = rosterWaiverView(row)
+            return (
             <div key={row.key} className="px-6 sm:px-12 py-4 flex flex-wrap items-start gap-x-6 gap-y-2">
               <div className="flex-1 min-w-[200px]">
                 <div className="font-medium">{row.name}</div>
@@ -242,18 +247,24 @@ function AdminRosterPage() {
                 </div>
               </div>
               <div className="min-w-[150px]">
-                {row.waiver ? (
+                {waiver.current ? (
                   <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium uppercase tracking-wider border border-green-700/40 bg-green-50 text-green-900">
-                    Waiver · {formatDay(row.waiver.signedOn)}
+                    Waiver · {formatDay(waiver.current.signedOn)}
                   </span>
                 ) : (
                   <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium uppercase tracking-wider border border-amber-700/40 bg-amber-100 text-amber-900">
-                    No waiver on file
+                    {waiver.past ? `No ${ACTIVE_WAIVER.season} waiver on file` : 'No waiver on file'}
                   </span>
+                )}
+                {waiver.past && (
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {waiver.past.season} waiver, signed {formatDay(waiver.past.signedOn)}
+                  </div>
                 )}
               </div>
             </div>
-          ))}
+            )
+          })}
           {filtered.length === 0 && (
             <div className="px-6 sm:px-12 py-12 text-muted-foreground text-sm">No runners match.</div>
           )}

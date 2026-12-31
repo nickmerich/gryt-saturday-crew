@@ -3,20 +3,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { signWaiver } from "@/lib/waiver.functions";
+import {
+  ACTIVE_WAIVER,
+  ACTIVE_WAIVER_SEASON,
+  activeStoredWaiverReceipt,
+  seasonOfSignature,
+  waiverSeasonInfo,
+  type StoredWaiverReceipt,
+} from "@/lib/waiver-season";
 
 export const Route = createFileRoute("/waiver")({
   head: () => ({
     meta: [
-      { title: "2026 Waiver · gryt run club" },
+      { title: `${ACTIVE_WAIVER.season} Waiver · gryt run club` },
       {
         name: "description",
         content:
-          "Sign the gryt run club release of liability for the 2026 season. One signature covers you all year.",
+          `Sign the gryt run club release of liability for the ${ACTIVE_WAIVER.season} season. One signature covers you all year.`,
       },
-      { property: "og:title", content: "2026 Waiver · gryt run club" },
+      { property: "og:title", content: `${ACTIVE_WAIVER.season} Waiver · gryt run club` },
       {
         property: "og:description",
-        content: "Read it, sign it once, you're good through Dec 31, 2026.",
+        content: `Read it, sign it once, you're good through ${ACTIVE_WAIVER.coverageEndShort}.`,
       },
       { name: "robots", content: "noindex" },
     ],
@@ -27,7 +35,9 @@ export const Route = createFileRoute("/waiver")({
 const TODAY_ISO = () => new Date().toISOString().slice(0, 10);
 const PREFILL_KEY = "gryt_waiver_prefill";
 const RSVP_PREFILL_KEY = "gryt_rsvp_prefill";
-const SIGNED_KEY = "gryt_waiver_2026";
+// Only the active season's key. Older keys (gryt_waiver_2026) stay in place
+// and are never read here, so they cannot mark the active season signed.
+const SIGNED_KEY = ACTIVE_WAIVER.storageKey;
 const STEPS = ["You", "Emergency contact", "Read & sign"] as const;
 
 type FormState = {
@@ -60,25 +70,15 @@ const EMPTY: FormState = {
   agree_adult: false,
 };
 
-type SignedRecord = {
-  id: string;
-  signed_on: string;
-  /** The participant. */
-  name: string;
-  /** Parent or legal guardian who signed, when the participant is under 18. */
-  guardian?: string;
-};
+/** name is the participant; guardian is the parent or legal guardian who signed for a minor. */
+type SignedRecord = StoredWaiverReceipt;
 
 function readSigned(): SignedRecord | null {
   try {
-    const raw = localStorage.getItem(SIGNED_KEY);
-    if (!raw) return null;
-    const v = JSON.parse(raw);
-    if (v?.id && v?.signed_on && v?.name) return v as SignedRecord;
+    return activeStoredWaiverReceipt(localStorage);
   } catch {
-    /* ignore */
+    return null;
   }
-  return null;
 }
 
 function WaiverPage() {
@@ -179,6 +179,7 @@ function WaiverPage() {
           agree_release: form.agree_release as true,
           agree_fitness: form.agree_fitness as true,
           agree_adult: form.agree_adult as true,
+          waiver_version: ACTIVE_WAIVER.version,
         },
       });
       const record: SignedRecord = {
@@ -186,7 +187,13 @@ function WaiverPage() {
         signed_on: res.signed_on,
         name: form.full_name.trim(),
         ...(isMinor ? { guardian: form.guardian_name.trim() } : {}),
+        // The server says which season it wrote; a reply without one is 2026.
+        season: seasonOfSignature(res as { season?: number }),
       };
+      // Only an active-season row is saved or shown as completed.
+      if (record.season !== ACTIVE_WAIVER_SEASON) {
+        throw new Error("This page is out of date. Refresh and sign again.");
+      }
       try {
         localStorage.setItem(SIGNED_KEY, JSON.stringify(record));
         if (remember) {
@@ -226,12 +233,12 @@ function WaiverPage() {
 
       <section className="px-6 sm:px-12 lg:px-24 pt-14 md:pt-20 pb-8">
         <div className="max-w-[1100px] mx-auto">
-          <div className="eyebrow eyebrow-blue mb-4">2026 season</div>
+          <div className="eyebrow eyebrow-blue mb-4">{ACTIVE_WAIVER.season} season</div>
           <h1 className="display-condensed text-foreground text-[clamp(46px,7vw,104px)] leading-[0.9] mb-4">
             Run club waiver.
           </h1>
           <p className="text-lg text-foreground/80 max-w-[620px]">
-            Three quick steps. About a minute. You're good through Dec 31, 2026.
+            Three quick steps. About a minute. You're good through {ACTIVE_WAIVER.coverageEndShort}.
           </p>
         </div>
       </section>
@@ -504,7 +511,7 @@ function WaiverPage() {
                   className="active:translate-y-px motion-reduce:active:translate-y-0 text-[13px] font-bold tracking-[0.1em] uppercase px-6 py-3 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   style={{ fontFamily: "var(--font-body)" }}
                 >
-                  {submitting ? "Signing…" : "Sign the 2026 waiver"}
+                  {submitting ? "Signing…" : `Sign the ${ACTIVE_WAIVER.season} waiver`}
                 </button>
               )}
             </div>
@@ -517,6 +524,8 @@ function WaiverPage() {
 
 function SignedView({ record }: { record: SignedRecord }) {
   const [downloading, setDownloading] = useState(false);
+  // Describe the record's own season, not the active one.
+  const season = waiverSeasonInfo(record.season);
 
   const downloadPdf = async () => {
     setDownloading(true);
@@ -529,7 +538,7 @@ function SignedView({ record }: { record: SignedRecord }) {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10);
       doc.setTextColor(58, 124, 165);
-      doc.text("GRYT RUN CLUB · 2026 SEASON", 48, y);
+      doc.text(`GRYT RUN CLUB · ${season.season} SEASON`, 48, y);
 
       y += 28;
       doc.setFontSize(22);
@@ -542,7 +551,7 @@ function SignedView({ record }: { record: SignedRecord }) {
       doc.setTextColor(58, 58, 58);
       doc.text(
         doc.splitTextToSize(
-          "This document confirms that the signer below executed the gryt run club release of liability, assumption of risk, and indemnity agreement for the 2026 season. One signature provides coverage through December 31, 2026.",
+          `This document confirms that the signer below executed the gryt run club release of liability, assumption of risk, and indemnity agreement for the ${season.season} season. One signature provides coverage through ${season.coverageEndLong}.`,
           W - 96,
         ),
         48,
@@ -571,9 +580,9 @@ function SignedView({ record }: { record: SignedRecord }) {
         writeRow(r++, "Signed by guardian", record.guardian);
       }
       writeRow(r++, "Signed on", record.signed_on);
-      writeRow(r++, "Coverage", "Through Dec 31, 2026");
+      writeRow(r++, "Coverage", `Through ${season.coverageEndShort}`);
       writeRow(r++, "Confirmation", record.id);
-      writeRow(r++, "Version", "gryt-run-club-2026-v1");
+      writeRow(r++, "Version", season.version);
 
       y += 160 + (record.guardian ? 20 : 0);
       doc.setFont("helvetica", "italic");
@@ -594,7 +603,7 @@ function SignedView({ record }: { record: SignedRecord }) {
       doc.setTextColor(10, 10, 10);
       doc.text("DO HARD THINGS TOGETHER.", 48, y);
 
-      doc.save(`gryt-waiver-2026-${record.name.replace(/\s+/g, "-").toLowerCase()}.pdf`);
+      doc.save(`${season.pdfPrefix}${record.name.replace(/\s+/g, "-").toLowerCase()}.pdf`);
     } finally {
       setDownloading(false);
     }
@@ -605,19 +614,19 @@ function SignedView({ record }: { record: SignedRecord }) {
       <PageHeader />
       <section className="px-6 sm:px-12 lg:px-24 py-20 md:py-28">
         <div className="max-w-[760px] mx-auto">
-          <div className="eyebrow eyebrow-blue mb-4">Signed · 2026 season</div>
+          <div className="eyebrow eyebrow-blue mb-4">Signed · {season.season} season</div>
           <h1
             className="display-condensed text-foreground text-[clamp(44px,6vw,92px)] leading-[0.92] mb-6"
             aria-live="polite"
           >
             Waiver signed —<br />
             <span className="text-foreground">
-              you're covered through Dec 31, 2026.
+              you're covered through {season.coverageEndShort}.
             </span>
           </h1>
           <p className="text-lg text-foreground/80 mb-10 max-w-[560px]">
             Nice work, {record.name.split(" ")[0]}. One signature covers you
-            for the whole 2026 season. We just emailed your confirmation —
+            for the whole {season.season} season. We just emailed your confirmation —
             check your inbox (and spam, just in case).
           </p>
           <div className="border border-foreground/20 p-6 md:p-8 bg-background/40 mb-10 text-[14px] font-mono text-foreground/70 flex flex-col gap-1.5">
@@ -637,7 +646,7 @@ function SignedView({ record }: { record: SignedRecord }) {
               <span className="text-foreground/70">Confirmation:</span> {record.id}
             </div>
             <div>
-              <span className="text-foreground/70">Version:</span> gryt-run-club-2026-v1
+              <span className="text-foreground/70">Version:</span> {season.version}
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -736,7 +745,7 @@ function WaiverText() {
         Release of liability, assumption of risk, and indemnity agreement
       </h2>
       <p className="text-[12px] tracking-[0.14em] uppercase text-foreground/70 mb-6">
-        gryt run club · 2026 season · v1
+        gryt run club · {ACTIVE_WAIVER.season} season · v1
       </p>
       <div className="flex flex-col gap-5 text-[15px] leading-[1.7]">
         <p>
@@ -804,7 +813,7 @@ function WaiverText() {
         </Clause>
         <Clause n="8. Term and governing law">
           This agreement is effective from the date of signing through{" "}
-          <strong>December 31, 2026</strong>. It is governed by the laws of
+          <strong>{ACTIVE_WAIVER.coverageEndLong}</strong>. It is governed by the laws of
           the Commonwealth of Pennsylvania. If any provision is held
           unenforceable, the remainder shall remain in full force.
         </Clause>

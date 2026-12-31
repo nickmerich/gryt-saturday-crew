@@ -6,6 +6,7 @@
  * is service-role only (no anon/authenticated grants, RLS on).
  */
 import { createHash, randomBytes } from "crypto";
+import { ACTIVE_WAIVER } from "./waiver-season";
 
 export const SIGNUP_COOKIE = "gryt_signup";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 60; // 60 days
@@ -74,6 +75,36 @@ type SessionPatch = {
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
+}
+
+async function linkedSignature(id: string) {
+  const supabase = await admin();
+  const { data, error } = await supabase
+    .from("waiver_signatures")
+    .select("season, signed_on")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+// A session can outlive a season. Check its exact signature, not the signing
+// date or another signature for a similar name. Never discard prefill on error.
+export async function currentSessionWaiver(
+  waiverId: string | null,
+  lookup: (id: string) => Promise<{ season: number; signed_on: string } | null> = linkedSignature,
+) {
+  if (!waiverId) return null;
+  try {
+    const row = await lookup(waiverId);
+    return row?.season === ACTIVE_WAIVER.season ? { signedOn: row.signed_on } : null;
+  } catch (error) {
+    // Log only a database status code, never the query, user data or error text.
+    const code = (error as { code?: unknown } | null)?.code;
+    console.error("signup_session_waiver_lookup_failed",
+      typeof code === "string" && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(code) ? code : "unknown");
+    return null;
+  }
 }
 
 export async function getSignupSession(token: string | null): Promise<SignupSessionRow | null> {

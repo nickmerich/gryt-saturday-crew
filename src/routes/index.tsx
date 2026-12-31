@@ -15,6 +15,14 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "./__root";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signWaiver } from "@/lib/waiver.functions";
+import {
+  ACTIVE_WAIVER,
+  ACTIVE_WAIVER_SEASON,
+  activeStoredWaiverReceipt,
+  seasonOfSignature,
+  waiverSeasonInfo,
+  type StoredWaiverReceipt,
+} from "@/lib/waiver-season";
 import { clearSignupSession, loadSignupSession } from "@/lib/signup-session.functions";
 import { SaturdayWeather } from "@/components/site/SaturdayWeather";
 import { ROUTE_URL } from "@/components/site/MontourRouteMap";
@@ -1128,7 +1136,7 @@ function RSVPConfirmation({
           [string, React.ReactNode]
         >)
       : []),
-    ["Waiver", waiverSigned ? "Signed · covered through Dec 31, 2026" : "Not signed yet"],
+    ["Waiver", waiverSigned ? `Signed · covered through ${ACTIVE_WAIVER.coverageEndShort}` : "Not signed yet"],
     ["When", nextSaturdayLabelLong()],
     [
       "Where",
@@ -1467,7 +1475,7 @@ function RSVPWaiverBlock({
   prefill?: WaiverPrefill;
   onStatusChange?: (signed: boolean) => void;
 }) {
-  const [waiver, setWaiver] = useState<{ id: string; signed_on: string; name: string } | null>(null);
+  const [waiver, setWaiver] = useState<StoredWaiverReceipt | null>(null);
 
   useEffect(() => {
     const stored = readStoredWaiver();
@@ -1484,7 +1492,7 @@ function RSVPWaiverBlock({
         <span aria-hidden="true" className="w-7 h-7 bg-blue flex items-center justify-center text-ink text-[12px] font-bold shrink-0">✓</span>
         <div>
           <p className="text-[13px] font-semibold text-ink">Waiver completed</p>
-          <p className="text-[11px] text-ink/60">Signed {waiver.signed_on} · Covered through Dec 31, 2026</p>
+          <p className="text-[11px] text-ink/60">Signed {waiver.signed_on} · Covered through {waiverSeasonInfo(waiver.season).coverageEndShort}</p>
         </div>
       </div>
     );
@@ -1493,10 +1501,10 @@ function RSVPWaiverBlock({
   return (
     <div>
       <div className="text-xs font-bold tracking-[0.14em] uppercase text-ink/70 mb-2">
-        Last step · Sign the 2026 waiver
+        Last step · Sign the {ACTIVE_WAIVER.season} waiver
       </div>
       <p className="text-[13px] leading-[1.55] text-ink/70 mb-3">
-        We carried your name and contact over — one signature covers you through Dec 31, 2026.
+        We carried your name and contact over — one signature covers you through {ACTIVE_WAIVER.coverageEndShort}.
       </p>
       <InlineWaiver
         prefill={prefill}
@@ -1522,21 +1530,19 @@ const EMPTY_FORM: WaiverForm = {
   agree_adult: false,
 };
 
-const WAIVER_STORAGE_KEY = "gryt_waiver_2026";
+// Only the active season's key. Older keys (gryt_waiver_2026) stay in place
+// and are never read here, so they cannot mark the active season signed.
+const WAIVER_STORAGE_KEY = ACTIVE_WAIVER.storageKey;
 
-function readStoredWaiver(): { id: string; signed_on: string; name: string } | null {
+function readStoredWaiver(): StoredWaiverReceipt | null {
   try {
-    const raw = localStorage.getItem(WAIVER_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && parsed.id && parsed.signed_on && parsed.name) return parsed;
+    return activeStoredWaiverReceipt(localStorage);
   } catch {
-    // ignore
+    return null;
   }
-  return null;
 }
 
-function saveStoredWaiver(v: { id: string; signed_on: string; name: string }) {
+function saveStoredWaiver(v: StoredWaiverReceipt) {
   try {
     localStorage.setItem(WAIVER_STORAGE_KEY, JSON.stringify(v));
   } catch {
@@ -1561,7 +1567,7 @@ function InlineWaiver({
   const [form, setForm] = useState<WaiverForm>(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ id: string; signed_on: string; name: string } | null>(null);
+  const [done, setDone] = useState<StoredWaiverReceipt | null>(null);
 
   useEffect(() => {
     const stored = readStoredWaiver();
@@ -1626,9 +1632,20 @@ function InlineWaiver({
           agree_release: form.agree_release as true,
           agree_fitness: form.agree_fitness as true,
           agree_adult: form.agree_adult as true,
+          waiver_version: ACTIVE_WAIVER.version,
         },
       });
-      const result = { id: res.id, signed_on: res.signed_on, name: form.full_name.trim() };
+      const result: StoredWaiverReceipt = {
+        id: res.id,
+        signed_on: res.signed_on,
+        name: form.full_name.trim(),
+        // The server says which season it wrote; a reply without one is 2026.
+        season: seasonOfSignature(res as { season?: number }),
+      };
+      // Only an active-season row is saved or shown as completed.
+      if (result.season !== ACTIVE_WAIVER_SEASON) {
+        throw new Error("This page is out of date. Refresh and sign again.");
+      }
       setDone(result);
       saveStoredWaiver(result);
       onSigned?.();
@@ -1646,7 +1663,7 @@ function InlineWaiver({
         <div className="inline-flex items-center gap-2.5 bg-background text-foreground px-4 py-3 border border-foreground/20">
           <span className="w-6 h-6 bg-blue flex items-center justify-center text-ink text-[13px] font-bold">✓</span>
           <span className="text-[13px] font-semibold tracking-[0.04em]">
-            Waiver completed — covered through Dec 31, 2026
+            Waiver completed — covered through {waiverSeasonInfo(done.season).coverageEndShort}
           </span>
         </div>
         <p className="mt-2 text-[12px] text-[#13313f]">
@@ -1665,10 +1682,10 @@ function InlineWaiver({
           className="inline-block text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 border-2 border-ink text-ink hover:bg-background hover:text-foreground transition-colors"
           style={{ fontFamily: "var(--font-body)" }}
         >
-          Sign the 2026 waiver →
+          Sign the {ACTIVE_WAIVER.season} waiver →
         </button>
         <p className="mt-3 text-[13px] text-[#13313f]">
-          One signature covers you through Dec 31, 2026. Takes about a minute.
+          One signature covers you through {ACTIVE_WAIVER.coverageEndShort}. Takes about a minute.
         </p>
       </div>
     );
@@ -1706,7 +1723,7 @@ function InlineWaiver({
         {step === 1 && (
           <div>
             <h3 className="display-condensed text-foreground text-[26px] mb-2">
-              Release of liability · 2026 season
+              Release of liability · {ACTIVE_WAIVER.season} season
             </h3>
             <p className="text-[12px] tracking-[0.14em] uppercase text-foreground/70 mb-5">
               gryt run club · v1
@@ -1735,7 +1752,7 @@ function InlineWaiver({
                 welcome: a parent or legal guardian signs the full waiver on their behalf.
               </p>
               <p>
-                This agreement is effective from signing through <strong>December 31, 2026</strong>{" "}
+                This agreement is effective from signing through <strong>{ACTIVE_WAIVER.coverageEndLong}</strong>{" "}
                 and is governed by the laws of the Commonwealth of Pennsylvania.
               </p>
               <p className="italic text-foreground/70">
@@ -1938,7 +1955,7 @@ function InlineWaiver({
                 className="active:translate-y-px motion-reduce:active:translate-y-0 text-sm font-bold tracking-[0.1em] uppercase px-7 py-4 bg-blue text-ink hover:bg-foreground hover:text-background transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                {submitting ? "Signing…" : "Sign the 2026 waiver"}
+                {submitting ? "Signing…" : `Sign the ${ACTIVE_WAIVER.season} waiver`}
               </button>
             </div>
           </form>
