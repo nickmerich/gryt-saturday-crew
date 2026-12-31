@@ -1,5 +1,35 @@
 import { expect, test, setSystemTime } from "bun:test";
+import { icsForMonth } from "../src/routes/calendar";
 import { nextSaturdayIcsDataUrl, upcomingOccurrences, occurrenceTime, getOccurrence } from "../src/lib/run-schedule";
+
+test("month export uses the loader clock and preserves every December event field", () => {
+  const loaderNow = "2026-12-01T14:00:01.987Z";
+  try {
+    setSystemTime(new Date(loaderNow));
+    const server = icsForMonth(2026, 11, loaderNow);
+    setSystemTime(new Date("2026-12-01T14:00:04.000Z"));
+    expect(icsForMonth(2026, 11, loaderNow)).toBe(server);
+    const decode = (href: string) => decodeURIComponent(href.slice(href.indexOf(",") + 1));
+    const calendar = decode(server);
+    const later = decode(icsForMonth(2026, 11, "2026-12-01T14:00:04.000Z"));
+    expect(later).toBe(calendar.replaceAll("DTSTAMP:20261201T140001Z", "DTSTAMP:20261201T140004Z"));
+    const events = calendar.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g);
+    expect(events).toEqual(["05", "12", "19", "26"].map((day) => [
+      "BEGIN:VEVENT",
+      `UID:gryt-202612${day}-070000@grytrunclub.com`,
+      "DTSTAMP:20261201T140001Z",
+      `DTSTART;TZID=America/New_York:202612${day}T070000`,
+      `DTEND;TZID=America/New_York:202612${day}T083000`,
+      "SUMMARY:GRYT Saturday Long Run",
+      "LOCATION:212 Valley Brook Rd\\, McMurray\\, PA 15317",
+      "DESCRIPTION:All paces. Nobody gets dropped. https://grytrunclub.com",
+      "URL:https://grytrunclub.com",
+      "END:VEVENT",
+    ].join("\r\n")));
+  } finally {
+    setSystemTime();
+  }
+});
 
 test("the same Saturday calendar export stays identical across render clocks", () => {
   const localMonday = new Date(2026, 9, 19, 4, 18);

@@ -23,7 +23,7 @@ function CapWaitlistPage() {
       <Link to="/admin/roster" className="text-sm text-foreground underline">Back to admin</Link>
       <h1 className="mt-6 font-condensed text-4xl uppercase">Cap waitlist</h1>
       {q.isLoading && <p className="mt-6 text-foreground/75">Loading...</p>}
-      {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error ? q.error.message : 'Sign in with your admin email first.'} <Link to="/auth" search={{ next: '/admin/cap-waitlist' }} className="underline">Sign in</Link></p>}
+      {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error ? (q.error.message === 'Unauthorized: No authorization header provided' ? 'Admin sign-in required.' : q.error.message) : 'Sign in with your admin email first.'} <Link to="/auth" search={{ next: '/admin/cap-waitlist' }} className="underline">Sign in</Link></p>}
       {q.data && <>
         <div className="mt-4 flex items-center gap-6"><p className="text-foreground/70">{rows.length} signed up</p>{rows.length > 0 && <button onClick={exportCsv} className="text-sm text-foreground underline">Download CSV</button>}</div>
         {rows.length === 0 ? <p className="mt-6 text-foreground/75">No one is on the waitlist yet.</p> : <ul className="mt-6 divide-y divide-foreground/15 border-y border-foreground/15">

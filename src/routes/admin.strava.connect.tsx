@@ -76,7 +76,7 @@ function SignIn() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@grytrunclub.com"
-          className="w-full bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue"
+          className="w-full bg-background border border-foreground/10 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-blue"
         />
         <button
           type="submit"

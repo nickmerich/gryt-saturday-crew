@@ -67,7 +67,7 @@ function SoundtrackAdminPage() {
         {q.isLoading && <p className="mt-6 text-foreground/75">Loading...</p>}
         {q.error && (
           <p className="mt-6 text-foreground">
-            {q.error instanceof Error ? q.error.message : 'Sign in with your admin email first.'}{' '}
+            {q.error instanceof Error ? (q.error.message === 'Unauthorized: No authorization header provided' ? 'Admin sign-in required.' : q.error.message) : 'Sign in with your admin email first.'}{' '}
             <Link to="/auth" search={{ next: '/admin/soundtrack' }} className="underline">Sign in</Link>
           </p>
         )}
