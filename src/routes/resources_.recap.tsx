@@ -12,6 +12,7 @@ import {
   type StravaActivity,
 } from "@/lib/strava.functions";
 import { uploadRecap } from "@/lib/recap-share.functions";
+import { friendlyErrorMessage } from "@/lib/friendly-error";
 import { parseGarminFile, type ParsedActivity } from "@/lib/garmin-parse";
 import {
   CANVAS_H,
@@ -117,7 +118,7 @@ function RecapGeneratorPage() {
       return url;
     } catch (e) {
       setShareState("error");
-      toast.error(e instanceof Error ? e.message : "Couldn't create a link.");
+      toast.error(friendlyErrorMessage(e, "Couldn't create a share link. Please try again."));
       return null;
     }
   }, [uploadRecapFn]);
@@ -136,7 +137,7 @@ function RecapGeneratorPage() {
   async function challengeFriend() {
     const url = shareUrl ?? (await generateShareLink());
     if (!url) return;
-    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn — post yours. ${url}`;
+    const text = `I ran ${form.distance} mi with @grytrunclub. Your turn. Post yours. ${url}`;
     if (navigator.share) {
       try {
         await navigator.share({ text });
@@ -183,7 +184,7 @@ function RecapGeneratorPage() {
         setStravaState("ready");
         if (activities.length === 0) toast.message("No recent runs found.");
       } catch (err) {
-        const msg = err instanceof Error ? err.message : "Couldn't load runs.";
+        const msg = friendlyErrorMessage(err, "Couldn't load your runs. Please try again.");
         setStravaError(msg);
         setStravaState("error");
         toast.error(msg);
@@ -230,7 +231,7 @@ function RecapGeneratorPage() {
         setStravaAthlete(result.athlete);
         await loadActivities(result.accessToken);
       } catch (e) {
-        const msg = e instanceof Error ? e.message : "Couldn't connect to Strava.";
+        const msg = friendlyErrorMessage(e, "Couldn't connect to Strava. Please try again.");
         setStravaError(msg);
         setStravaState("error");
         toast.error(msg);
@@ -361,7 +362,7 @@ function RecapGeneratorPage() {
       setPhotoUrl(null);
       setShowCrop(false);
       toast.error("That image format isn't supported here.", {
-        description: "HEIC photos from iPhone often fail — save it as JPEG and try again.",
+        description: "HEIC photos from iPhone often fail. Save it as JPEG and try again.",
       });
     };
     img.src = photoUrl;
@@ -446,7 +447,7 @@ function RecapGeneratorPage() {
         <div className="max-w-[1240px] mx-auto">
           <p className="eyebrow text-foreground mb-3">
             <Link to="/resources" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-4">
-              ← Resources
+              Resources
             </Link>
           </p>
           <h1 className="display-condensed uppercase text-4xl sm:text-6xl lg:text-7xl leading-none tracking-normal">
@@ -457,7 +458,7 @@ function RecapGeneratorPage() {
           </p>
           <p className="mt-3 text-sm">
             <Link to="/resources/runs" className="text-foreground underline underline-offset-4 hover:text-foreground">
-              Or browse your Strava runs with pace, elevation, and splits →
+              Or browse your Strava runs with pace, elevation, and splits
             </Link>
           </p>
         </div>

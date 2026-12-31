@@ -11,6 +11,7 @@ import {
   type StravaActivity,
 } from "@/lib/strava.functions";
 import { formatDuration, formatPace, pad2 } from "@/lib/recap-render";
+import { friendlyErrorMessage } from "@/lib/friendly-error";
 
 export const Route = createFileRoute("/resources_/runs")({
   head: () => ({
@@ -107,7 +108,7 @@ function RunsPage() {
         setState("ready");
         if (list.length === 0) toast.message("No recent runs found on Strava.");
       } catch (err) {
-        const msg = err instanceof Error ? err.message : "Couldn't load your runs.";
+        const msg = friendlyErrorMessage(err, "Couldn't load your runs. Please try again.");
         setError(msg);
         setState("error");
       }
@@ -150,7 +151,7 @@ function RunsPage() {
         setAthlete(result.athlete);
         await loadActivities(result.accessToken);
       } catch (e) {
-        const msg = e instanceof Error ? e.message : "Couldn't connect to Strava.";
+        const msg = friendlyErrorMessage(e, "Couldn't connect to Strava. Please try again.");
         setError(msg);
         setState("error");
       }
@@ -189,7 +190,7 @@ function RunsPage() {
       const d = await fetchDetail({ data: { accessToken: token, activityId: a.id } });
       setDetails((prev) => ({ ...prev, [a.id]: d }));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Couldn't load splits.");
+      toast.error(friendlyErrorMessage(e, "Couldn't load splits. Please try again."));
     } finally {
       setDetailLoading(null);
     }
@@ -217,7 +218,7 @@ function RunsPage() {
           Every mile, broken down.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/70">
-          Connect Strava to see your recent runs with pace, elevation gain, and mile-by-mile splits —
+          Connect Strava to see your recent runs with pace, elevation gain, and mile-by-mile splits,
           then turn any of them into a shareable recap graphic.
         </p>
 
