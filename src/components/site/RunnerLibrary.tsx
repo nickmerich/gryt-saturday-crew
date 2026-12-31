@@ -20,7 +20,7 @@ export function TwoDoors() {
       <Link
         to="/"
         hash="join"
-        className={`group block bg-blue text-ink p-7 md:p-10 hover:bg-foreground hover:text-background transition-colors ${focusRing}`}
+        className={`group block bg-blue bg-blue-texture text-ink p-7 md:p-10 hover:bg-foreground hover:text-background transition-colors ${focusRing}`}
       >
         <span className="text-[12px] tracking-[0.22em] uppercase" style={mono}>
           Here to run

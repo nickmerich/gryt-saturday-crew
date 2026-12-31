@@ -204,10 +204,10 @@ function Page() {
               <p className="font-condensed text-sm tracking-[0.16em]">
                 GRYT · PITTSBURGH · 75 MADE
               </p>
-              <h1 className="my-5 font-display text-5xl font-bold leading-[1.05] tracking-tight lg:text-6xl">
+              <h1 className="my-5 font-condensed text-5xl font-bold uppercase leading-[0.95] lg:text-6xl">
                 The Pittsburgh GRYT Hat
               </h1>
-              <p className="mt-7 font-display text-4xl font-bold">$30</p>
+              <p className="mt-7 font-condensed text-4xl font-bold">$30</p>
               <p className="mt-2 text-sm leading-relaxed">
                 + $5 US shipping, or free pickup at a Saturday run
               </p>
@@ -272,7 +272,7 @@ function Page() {
                 style={{ filter: "none" }}
               />
               <div>
-                <h2 className="font-display text-3xl font-bold">{detail.title}</h2>
+                <h2 className="font-condensed text-3xl font-bold uppercase leading-none">{detail.title}</h2>
                 <p className="mt-5 text-lg leading-relaxed">{detail.text}</p>
               </div>
             </section>

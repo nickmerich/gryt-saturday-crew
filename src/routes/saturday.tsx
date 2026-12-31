@@ -123,7 +123,7 @@ function SaturdayPage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="/#join"
-                className="inline-flex min-h-12 items-center justify-center bg-blue px-6 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-ink hover:bg-foreground hover:text-background transition-colors"
+                className="btn-primary min-h-12"
               >
                 RSVP for Saturday
               </a>
@@ -131,7 +131,7 @@ function SaturdayPage() {
                 href={occurrenceCalendarUrl(occ)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 border-[1.5px] border-foreground px-5 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground hover:bg-foreground hover:text-background transition-colors"
+                className="btn-ghost min-h-12"
               >
                 <Calendar size={15} strokeWidth={2.25} />
                 Google Calendar
@@ -152,8 +152,8 @@ function SaturdayPage() {
             <h2 id="run-details-heading" className="display-condensed text-[clamp(36px,8vw,64px)] leading-[0.95]">
               Run details
             </h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
-              <div className="border border-foreground/20 p-5 sm:p-6">
+            <div className="mt-7 grid border-t-2 border-foreground md:grid-cols-3">
+              <div className="min-w-0 border-b border-foreground/20 py-6 md:border-b-0 md:border-l md:px-7 md:py-7 md:first:border-l-0 md:first:pl-0">
                 <div className="flex items-center gap-2 text-foreground/70">
                   <Clock size={16} strokeWidth={2.25} />
                   <span className="eyebrow">When</span>
@@ -167,7 +167,7 @@ function SaturdayPage() {
                 </p>
               </div>
 
-              <div className="border border-foreground/20 p-5 sm:p-6">
+              <div className="min-w-0 border-b border-foreground/20 py-6 md:border-b-0 md:border-l md:px-7 md:py-7 md:first:border-l-0 md:first:pl-0">
                 <div className="flex items-center gap-2 text-foreground/70">
                   <MapPin size={16} strokeWidth={2.25} />
                   <span className="eyebrow">Where</span>
@@ -189,7 +189,7 @@ function SaturdayPage() {
                 </a>
               </div>
 
-              <div className="border border-foreground/20 p-5 sm:p-6">
+              <div className="min-w-0 border-b border-foreground/20 py-6 md:border-b-0 md:border-l md:px-7 md:py-7 md:first:border-l-0 md:first:pl-0">
                 <div className="flex items-center gap-2 text-foreground/70">
                   <RouteIcon size={16} strokeWidth={2.25} />
                   <span className="eyebrow">Route &amp; paces</span>
@@ -242,7 +242,7 @@ function SaturdayPage() {
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <a
                   href="/#join"
-                  className="inline-flex min-h-12 items-center justify-center bg-blue px-6 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-ink hover:bg-foreground hover:text-background transition-colors"
+                  className="btn-primary min-h-12"
                 >
                   RSVP for Saturday
                 </a>
