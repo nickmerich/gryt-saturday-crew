@@ -87,8 +87,8 @@ function ArticlesIndex() {
           runners, fact-checked, and updated as things change.
         </p>
 
-        <div className="mt-12 flex flex-col lg:flex-row lg:items-center gap-4 lg:justify-between mb-8">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by topic">
+        <div className="mt-12 flex flex-col lg:flex-row lg:items-end gap-4 lg:justify-between mb-8">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
             {TOPICS.map((t) => {
               const count = t.id === "all" ? ARTICLES.length : ARTICLES.filter((a) => a.topic === t.id).length;
               if (!count) return null;
@@ -97,10 +97,9 @@ function ArticlesIndex() {
                 <button
                   key={t.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setTopic(t.id)}
-                  className={`px-3.5 py-2 text-[13px] border transition-colors ${
+                  className={`min-h-11 px-3.5 py-2 text-[13px] border transition-colors ${
                     active ? "bg-blue text-ink border-blue font-bold" : "border-foreground/30 text-foreground/85 hover:border-blue"
                   }`}
                 >
@@ -110,13 +109,13 @@ function ArticlesIndex() {
             })}
           </div>
           <label className="relative block lg:w-[280px]">
-            <span className="sr-only">Search articles</span>
+            <span className="mb-1 block text-sm font-semibold">Search articles</span>
             <input
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search: pace, shoes, 5K…"
-              className="w-full bg-background border border-foreground/30 px-4 py-2.5 text-[14px] placeholder:text-foreground/55 focus:border-blue"
+              className="w-full bg-background border border-foreground/30 px-4 py-2.5 min-h-11 text-base placeholder:text-foreground/55 focus:border-blue"
             />
           </label>
         </div>
