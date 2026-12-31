@@ -28,11 +28,11 @@ export const Route = createFileRoute('/members')({
 const STATUS_COLORS: Record<string, string> = {
   Prospect: 'bg-foreground/10 text-foreground',
   'First-Timer': 'bg-blue text-ink',
-  Regular: 'bg-green-500/20 text-green-300',
-  Bringer: 'bg-purple-500/20 text-purple-300',
-  Anchor: 'bg-orange-500/20 text-orange-300',
-  Drifter: 'bg-yellow-500/20 text-yellow-300',
-  Paused: 'bg-amber-900/30 text-amber-200',
+  Regular: 'bg-green-100 text-green-900',
+  Bringer: 'bg-purple-100 text-purple-900',
+  Anchor: 'bg-orange-100 text-orange-900',
+  Drifter: 'bg-yellow-100 text-yellow-900',
+  Paused: 'bg-amber-100 text-amber-900',
   Archived: 'bg-foreground/5 text-muted-foreground',
 }
 
@@ -116,7 +116,7 @@ function MembersPage() {
       </div>
 
       {isLoading && <div className="px-6 sm:px-12 py-12 text-muted-foreground">Loading from Notion…</div>}
-      {error && <div className="px-6 sm:px-12 py-12 text-red-400">Couldn't load members. Please try again later.</div>}
+      {error && <div className="px-6 sm:px-12 py-12 text-red-700">Couldn't load members. Please try again later.</div>}
 
       {data && (
         <div className="divide-y divide-foreground/5">

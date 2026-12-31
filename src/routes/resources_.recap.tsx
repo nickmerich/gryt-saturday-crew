@@ -434,7 +434,10 @@ function RecapGeneratorPage() {
     setShareUrl(null);
     setShareState("idle");
     setSource(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   }
 
   const stravaConnected = stravaState === "ready" || stravaState === "loading";
@@ -645,7 +648,7 @@ function RecapGeneratorPage() {
                   type="button"
                   onClick={download}
                   disabled={!acceptedTerms || status === "saving"}
-                  className="min-h-12 rounded-none bg-blue px-5 text-ink hover:bg-foreground hover:text-background hover:text-ink disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="min-h-12 rounded-none bg-blue px-5 text-ink hover:bg-foreground hover:text-background disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Download aria-hidden="true" />{status === "saving" ? "Saving…" : "Download PNG"}
                 </Button>
@@ -836,7 +839,7 @@ function Field({
         inputMode={inputMode}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-12 w-full rounded-none bg-background border border-foreground/30 text-foreground placeholder:text-muted-foreground px-3 py-3 text-base focus:outline-none focus:border-blue focus-visible:ring-2 focus-visible:ring-blue transition-colors"
+        className="min-h-12 w-full rounded-none bg-background border border-foreground/30 text-foreground placeholder:text-muted-foreground px-3 py-3 text-base focus:outline-none focus:border-ink focus-visible:ring-2 focus-visible:ring-ink transition-colors"
       />
     </label>
   );
