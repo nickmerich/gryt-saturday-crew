@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitRecommendation } from "@/lib/recommendations.functions";
 import insuranceAsset from "@/assets/certificate-of-insurance.pdf.asset.json";
 import { chromeHref } from "@/lib/site-chrome";
+import { nyNow } from "@/lib/run-schedule";
 
 const STRAVA_CLUB = "https://www.strava.com/clubs/1708552";
 
@@ -63,6 +64,7 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
 export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("");
+  const homeRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => setHere(window.location.pathname), []);
   // Escape closes the open mobile menu and returns focus to its button.
@@ -74,27 +76,50 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         toggleRef.current?.focus();
       }
     };
+    // At xl the compact controls disappear. Don't reopen a stale menu on resize.
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const onBreakpoint = () => {
+      if (!desktop.matches) return;
+      const active = document.activeElement;
+      setOpen(false);
+      if (active === document.body || active === toggleRef.current || active?.closest("#site-mobile-nav")) {
+        homeRef.current?.focus({ preventScroll: true });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onBreakpoint);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onBreakpoint);
+    };
   }, [open]);
   const isCurrent = (href: string) =>
     !href.includes("#") && (here === href || (href !== "/" && here.startsWith(`${href}/`)));
   const to = (href: string) => chromeHref(here, href);
   return (
     <>
-    <nav aria-label="Main" className="sticky top-0 z-50 bg-background border-b border-foreground/15">
+    <nav
+      aria-label="Main"
+      className="sticky top-0 z-50 bg-background border-b border-foreground/15"
+      onBlur={(event) => {
+        // Tabbing past the last link must not leave the next focus target under the panel.
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
       <a className="skip-link" href="#gryt-content" onClick={() => setOpen(false)}>Skip to content</a>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
-        <a href={to("/")} className="flex min-w-0 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
+      <div className="flex items-center justify-between gap-2 sm:gap-4 wrap h-[68px]">
+        <a ref={homeRef} href={to("/")} className="flex shrink-0 min-h-11 items-center gap-2" aria-label="GRYT Run Club home" onClick={() => setOpen(false)}>
           <GrytBrand />
         </a>
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden xl:flex items-center gap-7">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={to(l.href)}
               aria-current={isCurrent(l.href) ? "page" : undefined}
-              className={`text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center text-[15px] font-semibold transition-colors hover:text-foreground hover:underline underline-offset-4 ${
                 isCurrent(l.href) ? "text-foreground underline decoration-blue decoration-2" : "text-foreground/80"
               }`}
             >
@@ -106,7 +131,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
           <a
             href={to("/#join")}
             onClick={() => setOpen(false)}
-            className={`${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 items-center active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink px-4 sm:px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors whitespace-nowrap`}
+            className={`${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 items-center justify-center text-center active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink w-28 px-2 py-1 min-[25rem]:w-auto min-[25rem]:px-4 min-[25rem]:py-3 min-[25rem]:whitespace-nowrap sm:px-5 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors`}
             style={{ fontFamily: "var(--font-body)" }}
           >
             RSVP This Saturday
@@ -114,7 +139,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
           <button
             ref={toggleRef}
             type="button"
-            className="lg:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors"
+            className="xl:hidden inline-flex flex-col justify-center items-center h-11 w-11 border border-foreground/25 text-foreground hover:border-ink hover:bg-blue-tint transition-colors *:ease-[var(--ease-gryt-out)] motion-reduce:*:transition-none"
             aria-expanded={open}
             aria-controls="site-mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -127,7 +152,7 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
         </div>
       </div>
       {open ? (
-        <div id="site-mobile-nav" className="lg:hidden border-t border-foreground/15 bg-background pb-6">
+        <div id="site-mobile-nav" className="absolute inset-x-0 top-full xl:hidden max-h-[calc(100dvh-69px)] overflow-y-auto scroll-py-1 border-y border-foreground/15 bg-background pt-1 pb-6">
           <ul className="wrap flex flex-col">
             {NAV_LINKS.map((l) => (
               <li key={l.href} className="border-b border-foreground/10">
@@ -268,8 +293,8 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
   return (
     <footer className={`border-t-4 border-blue bg-background pt-14 text-foreground md:pb-16 md:pt-20 ${stickyBarSpace ? "pb-28" : "pb-14"}`}>
       <div className="wrap">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
-          <div className="col-span-2 min-w-0 md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-foreground/15 pb-12 lg:grid-cols-[minmax(13rem,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-8">
+          <div className="col-span-2 min-w-0 lg:col-span-1">
             <div><GrytBrand size="footer" /></div>
             <MissionStamp size="md" align="left" className="mt-6 text-foreground" />
             <p className="mt-6 max-w-[340px] text-sm leading-[1.6] text-foreground/75">
@@ -321,7 +346,10 @@ export function SiteFooter({ stickyBarSpace = false }: { stickyBarSpace?: boolea
           </nav>
         </div>
         <div className="flex justify-between gap-4 pt-8 flex-wrap text-sm text-foreground/70">
-          <span>© 2026 GRYT Run Club. All rights reserved.</span>
+          <span>
+            {/* Remount the year after hydration so an older prerender cannot leave stale text. */}
+            © <span key={here} suppressHydrationWarning>{nyNow().getFullYear()}</span> GRYT Run Club. All rights reserved.
+          </span>
           <span>Built by Laura & Nick Merich.</span>
         </div>
         <div className="pt-3 text-sm text-foreground/75">
