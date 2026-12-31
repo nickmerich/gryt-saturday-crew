@@ -63,9 +63,6 @@ export function StartHere() {
   return (
     <section aria-labelledby="start-here" className="mb-24 md:mb-32">
       <div className="flex items-baseline gap-5 mb-10">
-        <span className="text-foreground text-[12px] tracking-[0.22em] uppercase shrink-0" style={mono}>
-          § 00
-        </span>
         <h2
           id="start-here"
           className="uppercase text-[clamp(34px,5.2vw,72px)] leading-[0.9] tracking-tight"
@@ -146,9 +143,6 @@ export function Library() {
   return (
     <section id="library" aria-labelledby="library-title" className="mb-24 md:mb-32 scroll-mt-24">
       <div className="flex items-baseline gap-5 mb-8">
-        <span className="text-foreground text-[12px] tracking-[0.22em] uppercase shrink-0" style={mono}>
-          § 01
-        </span>
         <h2
           id="library-title"
           className="uppercase text-[clamp(34px,5.2vw,72px)] leading-[0.9] tracking-tight"
