@@ -171,7 +171,6 @@ function AboutPage() {
             <p>
               Before GRYT, Nick spent ten years in music tech. He co-founded Songlink, the music link millions of artists used in 180+ countries, and sold it to Linktree. He scaled growth at Mint Songs through its sale to Napster, then grew Kits AI until Splice bought it.
             </p>
-            <p className="text-sm font-medium text-ink/70">The founders' perspective</p>
             <p>
               C.Y. Lee, CEO of Music Nerd, watched that whole run from the sidelines. He was also early on IRL. Before run clubs and real-world community became a cultural moment, C.Y. saw that people wanted to be in a room together again. When he and Nick finally sat down for coffee, C.Y. didn't want to talk about growth hacks. He wanted to hear the story. He left believing Nick was a storyteller, and he signed on to executive produce GRYT.
             </p>

@@ -165,7 +165,7 @@ function PaceCalculatorPage() {
 
   return (
     <GuideShell
-      eyebrow="TOOL · TRAINING"
+      compact
       title="Pace, Effort & Race Time Calculator"
       dek="Plug in any run. Get your pace per mile and per kilometer, a realistic look at your race times, and a simple way to tell if your easy days are actually easy."
       url={URL}

@@ -201,11 +201,10 @@ function CalendarPage() {
                         <p className="mt-2 font-semibold">{occurrenceTime(run)} Eastern · Free · All paces</p>
                         <p className="mt-1 text-foreground/75">{run.location.address}</p>
                         {run.note && <p className="mt-2 text-foreground/75">{run.note}</p>}
-                        {!cancelled && !open && <p className="mt-2 text-sm text-foreground/75">RSVP opens closer to this date.</p>}
                       </div>
                       {!cancelled && <div className="flex flex-col gap-2 sm:min-w-48">
                         {open && <Link to="/" hash="join" className="btn-primary min-h-12">RSVP for Saturday</Link>}
-                        <a href={occurrenceCalendarUrl(run)} target="_blank" rel="noopener noreferrer" aria-label={`Add ${occurrenceDateLong(run)} to calendar`} className="inline-flex min-h-12 items-center justify-center border border-foreground/25 px-5 text-sm font-semibold hover:bg-blue focus-visible:outline-2 focus-visible:outline-offset-4">Add to calendar</a>
+                        <a href={occurrenceCalendarUrl(run)} target="_blank" rel="noopener noreferrer" aria-label={`Add ${occurrenceDateLong(run)} to calendar`} className="btn-ghost min-h-12">Add to calendar</a>
                       </div>}
                     </div>
                   </li>
@@ -294,15 +293,13 @@ function CalendarPage() {
             <a
               href={icsForMonth(cursor.y, cursor.m, initial.now)}
               download={`gryt-${cursor.y}-${pad(cursor.m + 1)}.ics`}
-              className="bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
-              style={{ fontFamily: "var(--font-body)" }}
+              className="btn-ghost min-h-12"
             >
               Add {MONTHS[cursor.m]} to your calendar
             </a>
             <Link
               to="/faq"
-              className="border border-foreground/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
-              style={{ fontFamily: "var(--font-body)" }}
+              className="btn-ghost min-h-12"
             >
               First time? Read this
             </Link>

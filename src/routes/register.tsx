@@ -34,7 +34,7 @@ export const Route = createFileRoute('/register')({
 
 function RegisterRetiredPage() {
   return (
-    <main className="min-h-screen bg-paper text-ink">
+    <main className="min-h-screen bg-paper text-ink font-body">
       <section className="px-6 sm:px-12 lg:px-24 py-12 md:py-20">
         <div className="max-w-2xl mx-auto">
           <Link
@@ -47,7 +47,7 @@ function RegisterRetiredPage() {
           <div className="mt-6 text-xs tracking-[0.2em] uppercase text-ink/60">
             No entry fee
           </div>
-          <h1 className="mt-3 font-display text-4xl md:text-6xl uppercase leading-[0.95]">
+          <h1 className="mt-3 display-condensed text-4xl md:text-6xl leading-[0.95]">
             GRYT Run Club runs are free.
           </h1>
           <p className="mt-5 text-lg text-ink/75">
@@ -59,7 +59,7 @@ function RegisterRetiredPage() {
             <div className="text-[10px] tracking-[0.2em] uppercase text-ink/50 mb-1">
               Next run
             </div>
-            <div className="font-display text-xl">
+            <div className="font-body text-xl font-semibold">
               {nextSaturdayLabelLong()}
             </div>
             <div className="mt-1 text-sm text-ink/70">
@@ -73,7 +73,7 @@ function RegisterRetiredPage() {
 
           <div className="mt-10 grid gap-6 text-ink/80 text-[15px] leading-[1.7]">
             <div>
-              <h2 className="font-display text-xl uppercase text-ink">How to join your first run</h2>
+              <h2 className="display-condensed text-2xl text-ink">How to join your first run</h2>
               <ol className="mt-2 list-decimal pl-5 space-y-1">
                 <li>RSVP on the home page so we know to look for you.</li>
                 <li>Sign the short liability waiver online before your first Saturday.</li>
@@ -83,14 +83,14 @@ function RegisterRetiredPage() {
               </ol>
             </div>
             <div>
-              <h2 className="font-display text-xl uppercase text-ink">What it costs</h2>
+              <h2 className="display-condensed text-2xl text-ink">What it costs</h2>
               <p className="mt-2">
                 Nothing. No membership, no entry fee, no training plan to buy. GRYT is a free community run club in
                 Pittsburgh's South Hills, and it stays that way. Every pace is welcome and no one gets dropped.
               </p>
             </div>
             <div>
-              <h2 className="font-display text-xl uppercase text-ink">Before you go</h2>
+              <h2 className="display-condensed text-2xl text-ink">Before you go</h2>
               <p className="mt-2">
                 Check the{" "}
                 <Link to="/faq" className="underline">FAQ</Link>{" "}
