@@ -201,7 +201,6 @@ function CalendarPage() {
                         <p className="mt-2 font-semibold">{occurrenceTime(run)} Eastern · Free · All paces</p>
                         <p className="mt-1 text-foreground/75">{run.location.address}</p>
                         {run.note && <p className="mt-2 text-foreground/75">{run.note}</p>}
-                        {!cancelled && !open && <p className="mt-2 text-sm text-foreground/75">RSVP opens closer to this date.</p>}
                       </div>
                       {!cancelled && <div className="flex flex-col gap-2 sm:min-w-48">
                         {open && <Link to="/" hash="join" className="btn-primary min-h-12">RSVP for Saturday</Link>}
