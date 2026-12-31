@@ -228,7 +228,7 @@ function RunsPage() {
               type="button"
               onClick={connect}
               disabled={state === "connecting"}
-              className="h-12 bg-[#89CFF0] px-6 text-[12px] font-bold uppercase tracking-[0.18em] text-black transition-colors hover:bg-foreground hover:text-background disabled:opacity-60"
+              className="btn-primary disabled:opacity-60"
             >
               {state === "connecting" ? "Connecting…" : "Connect Strava"}
             </button>
@@ -239,7 +239,7 @@ function RunsPage() {
           )}
           <Link
             to="/resources/recap"
-            className="inline-flex h-12 items-center border border-foreground/25 px-5 text-[12px] font-bold uppercase tracking-[0.18em] text-foreground transition-colors hover:border-[#89CFF0] hover:text-foreground"
+            className="btn-ghost"
           >
             Make a recap graphic
           </Link>

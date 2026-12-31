@@ -644,14 +644,14 @@ function RecapGeneratorPage() {
               </label>
 
               <div className="mt-4 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap">
-                <Button variant="ghost"
+                <button
                   type="button"
                   onClick={download}
                   disabled={!acceptedTerms || status === "saving"}
-                  className="min-h-12 rounded-none bg-blue px-5 text-ink hover:bg-foreground hover:text-background disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Download aria-hidden="true" />{status === "saving" ? "Saving…" : "Download PNG"}
-                </Button>
+                  <Download className="size-4" aria-hidden="true" />{status === "saving" ? "Saving…" : "Download PNG"}
+                </button>
                 <SecondaryBtn onClick={copyLink} disabled={!acceptedTerms || shareState === "generating"}>
                   <Link2 aria-hidden="true" />{shareState === "generating" ? "Working…" : "Copy link"}
                 </SecondaryBtn>
