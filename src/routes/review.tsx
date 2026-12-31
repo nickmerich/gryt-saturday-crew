@@ -84,7 +84,7 @@ function ReviewPage() {
                 <label className="block"><span className="eyebrow text-foreground/70">Your review</span><textarea name="body" required minLength={10} maxLength={600} rows={5} className={field} /></label>
                 <input name="website_check" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <label className="flex min-h-11 items-start gap-3 text-sm text-foreground/80"><input name="consent" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--blue)]" />OK to show my first name and review on the site.</label>
-                {error && <p role="alert" className="text-sm text-foreground">{error}</p>}
+                {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                 <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center bg-blue px-6 text-[12px] font-bold uppercase tracking-[0.2em] text-ink hover:bg-foreground hover:text-background sm:w-auto">{busy ? 'Sending...' : 'Send review'}</button>
               </fieldset>
             </form>
