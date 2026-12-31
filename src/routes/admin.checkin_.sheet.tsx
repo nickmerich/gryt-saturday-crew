@@ -90,7 +90,7 @@ function SheetPage() {
             <tbody>
               {Array.from({ length: ROWS }, (_, i) => (
                 <tr key={i} style={{ height: "0.29in" }}>
-                  <td className={`${cell} text-center`}>{i + 1}</td>
+                  <td className={`${cell} text-center tabular-nums`}>{i + 1}</td>
                   <td className={cell} />
                   <td className={cell} />
                   <td className={`${cell} text-center whitespace-nowrap`}>Yes ☐ &nbsp; No ☐</td>

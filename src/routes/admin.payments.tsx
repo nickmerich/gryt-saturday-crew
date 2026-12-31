@@ -139,11 +139,14 @@ function Page() {
                           row.email,
                           row.status,
                         ].map((v, i) => (
-                          <td key={i} className="border-b border-foreground/15 p-3">
+                          <td
+                            key={i}
+                            className={`border-b border-foreground/15 p-3${i === 0 || i === 3 ? " tabular-nums" : ""}`}
+                          >
                             {v}
                           </td>
                         ))}
-                        <td className="border-b border-foreground/15 p-3">
+                        <td className="border-b border-foreground/15 p-3 tabular-nums">
                           {row.type === "merch" ? row.gryt_payment_orders?.quantity : ""}
                         </td>
                         <td className="border-b border-foreground/15 p-3">
