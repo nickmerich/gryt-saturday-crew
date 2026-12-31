@@ -114,7 +114,7 @@ function EventsResearch() {
           <h2 id="events-research-title" className="mt-5 uppercase text-[clamp(36px,5.6vw,72px)] leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-condensed)" }}>
             The feed is moving<br />into the room.
           </h2>
-          <h3 className="mt-6 text-xl md:text-2xl font-semibold leading-snug" style={{ fontFamily: "var(--font-display)" }}>
+          <h3 className="font-condensed mt-6 text-xl md:text-2xl font-semibold leading-snug">
             The 2026 IRL Creator-Led Events Report
           </h3>
           <p className="mt-4 max-w-[640px] text-[16px] md:text-[17px] leading-[1.7] text-foreground/85">
@@ -161,7 +161,6 @@ function Masthead() {
       </h1>
       <div className="mt-8 md:mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <p className="text-[22px] md:text-[28px] font-light leading-[1.3] max-w-[720px] text-foreground/95"
-          style={{ fontFamily: "var(--font-display)" }}
         >
           Some people come here for Saturday. Some come to learn.{" "}
           <span className="text-foreground">Both are welcome.</span> Everything we've
@@ -272,7 +271,6 @@ function Conversations() {
               </div>
               <blockquote
                 className="text-[clamp(22px,3.4vw,44px)] font-light leading-[1.25] tracking-tight max-w-[22ch] group-hover:text-foreground/70 transition-colors"
-                style={{ fontFamily: "var(--font-display)" }}
               >
                 &ldquo;{c.quote}&rdquo;
               </blockquote>
@@ -778,8 +776,7 @@ function PartnerForm() {
           Message received
         </p>
         <h3
-          className="text-2xl font-bold leading-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
+          className="font-condensed text-2xl font-bold leading-tight mb-3"
         >
           We'll be in touch.
         </h3>
@@ -950,7 +947,7 @@ function ShareYourStory() {
               <p className="text-foreground text-[12px] tracking-[0.22em] uppercase mb-3" style={mono}>
                 Story received
               </p>
-              <h3 className="text-2xl font-bold leading-tight mb-3" style={{ fontFamily: "var(--font-display)" }}>
+              <h3 className="font-condensed text-2xl font-bold leading-tight mb-3">
                 Thanks for sharing.
               </h3>
               <p className="text-foreground/90 text-[15px] leading-[1.65]">

@@ -26,7 +26,7 @@ export function TwoDoors() {
         <span className="text-[12px] tracking-[0.22em] uppercase" style={mono}>
           Here to run
         </span>
-        <span className="mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+        <span className="font-condensed mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]">
           Saturday, 7 AM. Valley Brook Road lot.
         </span>
         <span className="mt-3 block text-[15px] leading-[1.6] text-ink/80 group-hover:text-background/85">
@@ -43,7 +43,7 @@ export function TwoDoors() {
         <span className="text-[12px] tracking-[0.22em] uppercase text-foreground" style={mono}>
           Here to learn
         </span>
-        <span className="mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+        <span className="font-condensed mt-3 block text-[clamp(26px,3.4vw,40px)] font-bold leading-[1.05]">
           {LIBRARY.filter((e) => e.kind !== "tool").length} guides &amp; stories. {LIBRARY.filter((e) => e.kind === "tool").length} free tools.
         </span>
         <span className="mt-3 block text-[15px] leading-[1.6] text-foreground/80">
@@ -78,7 +78,7 @@ export function StartHere() {
       <div className="grid gap-px bg-foreground/20 border border-foreground/20 md:grid-cols-2">
         {PATHS.map((p) => (
           <div key={p.id} className="bg-background p-6 md:p-8">
-            <h3 className="text-[22px] md:text-[26px] font-bold leading-[1.15]" style={{ fontFamily: "var(--font-display)" }}>
+            <h3 className="font-condensed text-[22px] md:text-[26px] font-bold leading-[1.15]">
               {p.who}
             </h3>
             <p className="mt-2 text-[15px] text-foreground/70">{p.promise}</p>
@@ -237,8 +237,7 @@ export function Library() {
                   </span>
                 </span>
                 <span
-                  className="mt-4 block text-[20px] md:text-[22px] font-bold leading-[1.18] tracking-tight"
-                  style={{ fontFamily: "var(--font-display)" }}
+                  className="font-condensed mt-4 block text-[20px] md:text-[22px] font-bold leading-[1.18] tracking-tight"
                 >
                   {e.title}
                 </span>

@@ -146,8 +146,7 @@ function ArticlesIndex() {
                   </span>
                 </span>
                 <span
-                  className="mt-4 block text-[20px] md:text-[22px] font-bold leading-[1.18] tracking-tight"
-                  style={{ fontFamily: "var(--font-display)" }}
+                  className="font-condensed mt-4 block text-[20px] md:text-[22px] font-bold leading-[1.18] tracking-tight"
                 >
                   {a.title}
                 </span>
