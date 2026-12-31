@@ -552,7 +552,7 @@ function RSVP() {
           ) : null}
 
           <h2 className="display-condensed text-paper text-[clamp(52px,14vw,84px)] mb-5">
-            RSVP for this Saturday.
+            {skippedThisWeek() ? "RSVP for the next run." : "RSVP for this Saturday."}
           </h2>
           <p className="text-[17px] leading-[1.6] text-paper/80 max-w-[440px]">
             One note Friday. One wave Saturday morning. That's it.
@@ -635,9 +635,9 @@ function RSVP() {
                   </button>
                 ))}
               </div>
-              <label id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
+              <div id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
                 How many coming?
-              </label>
+              </div>
               <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 max-[332px]:gap-1 mb-4">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
@@ -1143,7 +1143,7 @@ function RSVPWaiverBlock({
         Last step · Sign the {ACTIVE_WAIVER.season} waiver
       </div>
       <p className="text-[13px] leading-[1.55] text-ink/70 mb-3">
-        We carried your name and contact over — one signature covers you through {ACTIVE_WAIVER.coverageEndShort}.
+        We carried your name and contact over. One signature covers you through {ACTIVE_WAIVER.coverageEndShort}.
       </p>
       <InlineWaiver
         prefill={prefill}
@@ -1302,7 +1302,7 @@ function InlineWaiver({
         <div className="inline-flex items-center gap-2.5 bg-background text-foreground px-4 py-3 border border-foreground/20">
           <span className="w-6 h-6 bg-blue flex items-center justify-center text-ink text-[13px] font-bold">✓</span>
           <span className="text-[13px] font-semibold tracking-[0.04em]">
-            Waiver completed — covered through {waiverSeasonInfo(done.season).coverageEndShort}
+            Waiver done. Covered through {waiverSeasonInfo(done.season).coverageEndShort}
           </span>
         </div>
         <p className="mt-2 text-[12px] text-[#13313f]">
