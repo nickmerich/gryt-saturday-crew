@@ -208,8 +208,12 @@ function EmailStatusPage() {
             </div>
           </div>
 
-          <form onSubmit={check} className="mt-8 flex flex-col sm:flex-row gap-3">
+          <label htmlFor="email-status-email" className="mt-8 block text-sm font-semibold text-ink" style={{ fontFamily: "var(--font-body)" }}>
+            Email address
+          </label>
+          <form onSubmit={check} className="mt-2 flex flex-col sm:flex-row gap-3">
             <input
+              id="email-status-email"
               type="email"
               required
               autoComplete="email"
