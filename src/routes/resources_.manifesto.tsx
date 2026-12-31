@@ -333,7 +333,7 @@ function ShareBar({ variant = "dark" }: { variant?: "dark" | "vintage" }) {
           onClick={() =>
             track("share", { method: l.key, content_id: "manifesto" })
           }
-          className={`inline-flex items-center px-3 py-2 text-[11px] font-bold tracking-[0.18em] uppercase border ${borderCls} ${hoverCls} transition-colors`}
+          className={`inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 text-[11px] font-bold tracking-[0.18em] uppercase border ${borderCls} ${hoverCls} transition-colors`}
           style={mono}
         >
           {l.label}
@@ -342,7 +342,7 @@ function ShareBar({ variant = "dark" }: { variant?: "dark" | "vintage" }) {
       <button
         type="button"
         onClick={copyLink}
-        className={`inline-flex items-center px-3 py-2 text-[11px] font-bold tracking-[0.18em] uppercase border ${borderCls} ${hoverCls} transition-colors`}
+        className={`inline-flex items-center justify-center min-h-11 min-w-11 px-3 py-2 text-[11px] font-bold tracking-[0.18em] uppercase border ${borderCls} ${hoverCls} transition-colors`}
         style={mono}
         aria-live="polite"
       >
