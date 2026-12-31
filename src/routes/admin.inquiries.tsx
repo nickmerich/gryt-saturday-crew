@@ -10,7 +10,7 @@ export const Route = createFileRoute('/admin/inquiries')({
   head: () => ({ meta: [{ title: 'Operator Queue · GRYT' }, { name: 'robots', content: 'noindex,nofollow' }] }),
   component: OperatorQueue,
 })
-const input = 'mt-1 w-full bg-transparent border border-current/25 p-3 rounded-sm'
+const input = 'mt-1 w-full bg-transparent border border-current/25 p-3'
 const button = 'border border-current/25 px-4 py-3 disabled:opacity-40'
 const easternTime = (value: string) => new Date(value).toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' ET'
 async function api(path = '', init?: RequestInit) {
