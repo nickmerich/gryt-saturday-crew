@@ -65,7 +65,7 @@ function ReviewPage() {
             <div ref={doneRef} tabIndex={-1} role="status" className="mt-10 border border-blue p-6 outline-none">
               <p className="display-condensed text-3xl">THANKS. GOT IT.</p>
               <p className="mt-3 text-foreground/75">See you Saturday at 7 AM.</p>
-              <Link to="/" hash="rsvp" className="mt-6 inline-flex min-h-12 items-center bg-blue px-6 text-[12px] font-bold uppercase tracking-[0.2em] text-ink">RSVP Saturday</Link>
+              <Link to="/" hash="join" className="btn-primary mt-6 min-h-12">RSVP for Saturday</Link>
             </div>
           ) : (
             <form onSubmit={onSubmit} method="post" className="mt-10" noValidate>

@@ -10,12 +10,16 @@ Read `AGENTS.md` first. These checks add to it and never override it. Judge ever
 ## Respect the homepage
 - Keep the owner's section order. No countdowns, stats or sponsor strips.
 - The free Saturday RSVP stays the primary action.
+- The hero's RSVP button and next-run line fit the first screen. Check 390x844, 1024x768 and 1366x768, not only tall desktops.
+- The crew photo is the hero. No shader, WebGL or 3D backgrounds.
 
 ## Design for the surface
 - Oswald for headlines, Inter for reading, light paper and ink.
 - Baby blue is for fills, rules and highlights. Never small text on paper: blue on white is 1.71:1, ink on blue is 11:1.
 - Body copy at 4.5:1 or better, large type and control edges at 3:1 or better. Check hover, error and focus, not only the resting state. A hover that changes the background must change the text with it.
 - One recipe per action. A primary button looks the same on every page.
+- The RSVP button reads "RSVP for Saturday" and uses `.btn-primary`. On ink bands (hero, phone RSVP bar) keep the same type and fill, with a hover that stays visible on ink.
+- Every RSVP link lands on the form (`/#join`), never the top of the homepage.
 
 ## Make the path obvious
 - One H1, ordered subheads, a working skip link past the navigation.
@@ -48,7 +52,7 @@ Read `AGENTS.md` first. These checks add to it and never override it. Judge ever
 - Work on a review branch and open a draft pull request. Never push to a Lovable-synced branch.
 
 ## Further reading
-These repositories informed the checks. They are references, not dependencies, and nothing from them is copied into this repo.
+These repositories and galleries informed the checks. They are references, not dependencies, and nothing from them is copied into this repo.
 
 - ThinkUI: https://github.com/Dionisselami/thinkui
 - Animatix: https://github.com/Dionisselami/animatix-skill
@@ -66,5 +70,7 @@ These repositories informed the checks. They are references, not dependencies, a
 - GSAP Skills: https://github.com/greensock/gsap-skills
 - Logo Design Skill: https://github.com/kaankiziltug/logo-design-skill
 - UI UX Pro Max Skill: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- CTA Gallery (call-to-action screenshots): https://www.cta.gallery/
+- Refero Styles (editorial website systems): https://styles.refero.design/design-styles/editorial-websites
 
 GRYT design tokens and component recipes live in `DESIGN.md`.

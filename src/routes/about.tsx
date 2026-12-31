@@ -139,8 +139,8 @@ function AboutPage() {
               parents, and comeback runners who miss having a team. We meet on Saturday mornings in
               the South Hills to walk, jog, run, and do hard things together.
             </p>
-            <a href="/#join" className="btn-primary inline-block mt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
-              RSVP Saturday
+            <a href="/#join" className="btn-primary inline-block mt-8">
+              RSVP for Saturday
             </a>
             <p className="mt-4 text-sm font-semibold text-foreground/80" style={body}>
               Saturdays at 7 AM on the Montour/Peters Trail.
@@ -300,8 +300,8 @@ function AboutPage() {
           </div>
           <div className="mt-16 flex flex-col items-start gap-6">
             <MissionStamp size="lg" className="text-foreground" />
-            <a href="/#join" className="btn-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
-              RSVP Saturday
+            <a href="/#join" className="btn-primary">
+              RSVP for Saturday
             </a>
           </div>
         </div>

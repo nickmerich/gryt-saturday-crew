@@ -450,3 +450,21 @@ section.bg-blue,
     scroll-padding-bottom: 6rem;
   }
 }
+
+/* Homepage hero on short, wide screens (small laptops, landscape tablets).
+   Under 900px tall, the crest, headline and padding ease down with the
+   screen height so the RSVP button and the next-run line stay on the first
+   screen. Phones and screens 900px or taller are unchanged. */
+@media (min-width: 48rem) and (max-height: 899px) {
+  .home-hero-pad {
+    padding-top: max(1.5rem, calc(4rem - (900px - 100svh) * 0.15));
+    padding-bottom: max(1.5rem, calc(4rem - (900px - 100svh) * 0.15));
+  }
+  .home-hero-crest {
+    width: max(6rem, calc(11rem - (900px - 100svh) * 0.35));
+    height: max(6rem, calc(11rem - (900px - 100svh) * 0.35));
+  }
+  .home-hero-title {
+    font-size: max(4rem, min(13.5vw, calc(8rem - (900px - 100svh) * 0.17)));
+  }
+}

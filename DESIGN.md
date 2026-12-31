@@ -176,6 +176,7 @@ The canonical page container is the `@utility wrap` helper (`src/styles.css:432-
 - **Top Navigation (`SiteNav`)**: Sticky `top-0 z-50`, height `68px` (`h-[68px]`), solid white `bg-background` with `1px` bottom border `border-b border-foreground/15` (`src/components/site/Chrome.tsx:101-112`).
 - **Skip Link (`.skip-link`)**: Visually hidden (`clip-path: inset(50%)`) until keyboard focus; docks at `top: 0.75rem; left: 0.75rem; z-index: 100` in `var(--paper)` (`#ffffff`) with `var(--ink)` (`#111111`) text, `2px solid var(--ink)` border, and `2px solid var(--ink)` focus outline (`src/styles.css:362-390`).
 - **Homepage Mobile Scroll Padding**: On phones (`< 48rem`), `html:has(#join)` sets `scroll-padding-bottom: 6rem` (`src/styles.css:448-452`) so keyboard focus and anchor jumps are never hidden behind `StickyRsvpBar`.
+- **Homepage Hero on Short Screens**: At `48rem` and wider, when the screen is under `900px` tall, `.home-hero-pad`, `.home-hero-crest` and `.home-hero-title` ease the hero padding, crest and headline down with `100svh` so the RSVP button and next-run line stay on the first screen (end of `src/styles.css`). Phones and screens `900px` or taller are unchanged.
 - **Homepage Section Order**: Fixed by the owner (`AGENTS.md:38`). Do not reorder homepage sections or add countdowns, stats bars, or sponsor strips.
 
 ---

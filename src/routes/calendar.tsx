@@ -204,7 +204,7 @@ function CalendarPage() {
                         {!cancelled && !open && <p className="mt-2 text-sm text-foreground/75">RSVP opens closer to this date.</p>}
                       </div>
                       {!cancelled && <div className="flex flex-col gap-2 sm:min-w-48">
-                        {open && <Link to="/" hash="join" className="inline-flex min-h-12 items-center justify-center bg-blue px-5 text-sm font-bold uppercase tracking-wider text-ink focus-visible:outline-2 focus-visible:outline-offset-4">RSVP for Saturday</Link>}
+                        {open && <Link to="/" hash="join" className="btn-primary min-h-12">RSVP for Saturday</Link>}
                         <a href={occurrenceCalendarUrl(run)} target="_blank" rel="noopener noreferrer" aria-label={`Add ${occurrenceDateLong(run)} to calendar`} className="inline-flex min-h-12 items-center justify-center border border-foreground/25 px-5 text-sm font-semibold hover:bg-blue focus-visible:outline-2 focus-visible:outline-offset-4">Add to calendar</a>
                       </div>}
                     </div>

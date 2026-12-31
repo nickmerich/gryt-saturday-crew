@@ -140,7 +140,7 @@ export function StickyRsvpBar() {
         href="#join"
         className="flex min-h-12 w-full items-center justify-center bg-blue font-condensed text-lg font-bold uppercase tracking-[0.04em] text-ink active:translate-y-px motion-reduce:active:translate-y-0"
       >
-        RSVP this Saturday
+        RSVP for Saturday
       </a>
     </div>
   );

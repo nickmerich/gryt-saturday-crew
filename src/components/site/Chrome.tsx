@@ -131,10 +131,9 @@ export function SiteNav({ stickyBar = false }: { stickyBar?: boolean } = {}) {
           <a
             href={to("/#join")}
             onClick={() => setOpen(false)}
-            className={`${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 items-center justify-center text-center active:translate-y-px motion-reduce:active:translate-y-0 bg-blue text-ink w-28 px-2 py-1 min-[25rem]:w-auto min-[25rem]:px-4 min-[25rem]:py-3 min-[25rem]:whitespace-nowrap sm:px-5 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors`}
-            style={{ fontFamily: "var(--font-body)" }}
+            className={`btn-primary ${stickyBar ? "hidden md:inline-flex" : "inline-flex"} min-h-11 w-28 px-2 py-1 text-center text-xs leading-tight min-[22.5rem]:w-auto min-[22.5rem]:whitespace-nowrap min-[22.5rem]:px-3 min-[22.5rem]:py-2 min-[22.5rem]:text-sm sm:px-5 sm:text-base`}
           >
-            RSVP This Saturday
+            RSVP for Saturday
           </a>
           <button
             ref={toggleRef}

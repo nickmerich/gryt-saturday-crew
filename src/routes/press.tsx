@@ -132,7 +132,7 @@ function PressPage() {
 
         <section className="mx-auto max-w-5xl px-6 pb-24">
           <h2 className="text-4xl sm:text-5xl uppercase leading-[0.92]" style={condensed}>Come run with us</h2>
-          <a href="/#join" className="btn-primary inline-block mt-6">RSVP This Saturday</a>
+          <a href="/#join" className="btn-primary inline-block mt-6">RSVP for Saturday</a>
         </section>
       </main>
       <SiteFooter />

@@ -222,10 +222,10 @@ function ArticlePage() {
               Trail. About 4 miles out and back, free, no-drop, walkers welcome, coffee after.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/" className="bg-blue text-ink font-bold px-5 py-3 hover:bg-foreground hover:text-background transition-colors">
+              <Link to="/" hash="join" className="btn-primary min-h-12">
                 RSVP for Saturday
               </Link>
-              <Link to="/faq" className="border border-foreground/30 px-5 py-3 hover:border-blue transition-colors">
+              <Link to="/faq" className="btn-ghost min-h-12">
                 Read the FAQ
               </Link>
             </div>
