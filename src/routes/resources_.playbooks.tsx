@@ -281,14 +281,14 @@ function PlaybooksPage() {
         <div className="max-w-[900px] mx-auto">
           <p className="eyebrow text-foreground/70 mb-5">Jump to a playbook</p>
           <nav aria-label="Playbook table of contents">
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1">
               {PLAYBOOKS.filter((p) => !p.comingSoon).map((p) => {
                 return (
                   <li key={p.slug}>
                     {p.href ? (
                       <Link
                         to={p.href}
-                        className="group flex items-center gap-3 text-foreground/80 hover:text-foreground/70 transition-colors"
+                        className="group flex min-h-11 items-center gap-3 text-foreground/80 hover:text-foreground/70 transition-colors"
                       >
                         <span className="w-2 h-2 bg-foreground/40 group-hover:bg-blue transition-colors" />
                         <span className="text-[16px] md:text-[17px] leading-[1.5]">
@@ -298,7 +298,7 @@ function PlaybooksPage() {
                     ) : (
                       <a
                         href={`#${p.slug}`}
-                        className="group flex items-center gap-3 text-foreground/80 hover:text-foreground/70 transition-colors"
+                        className="group flex min-h-11 items-center gap-3 text-foreground/80 hover:text-foreground/70 transition-colors"
                       >
                         <span className="w-2 h-2 bg-foreground/40 group-hover:bg-blue transition-colors" />
                         <span className="text-[16px] md:text-[17px] leading-[1.5]">
@@ -321,9 +321,7 @@ function PlaybooksPage() {
             <article
               key={p.slug}
               id={p.slug}
-              className={`border-t border-foreground/15 pt-12 ${
-                p.comingSoon ? "opacity-60" : ""
-              }`}
+              className="border-t border-foreground/15 pt-12"
             >
               <div className="flex items-center gap-3 flex-wrap mb-5">
                 <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] bg-blue text-ink">
@@ -356,9 +354,6 @@ function PlaybooksPage() {
                 >
                   Read the full article →
                 </Link>
-              )}
-              {p.comingSoon && (
-                <p className="mt-6 eyebrow text-foreground/70">Coming Soon</p>
               )}
             </article>
           ))}
