@@ -744,8 +744,7 @@ function RSVP() {
                 onClick={submit}
                 disabled={submitting}
                 aria-describedby={error ? "rsvp-error" : undefined}
-                className="active:translate-y-px motion-reduce:active:translate-y-0 w-full min-h-14 text-base font-bold tracking-[0.1em] uppercase py-4 bg-blue text-ink hover:bg-ink hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ fontFamily: "var(--font-body)" }}
+                className="btn-primary w-full min-h-14 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {submitting ? "Sending…" : "I'm in."}
               </button>

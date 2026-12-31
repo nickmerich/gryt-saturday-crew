@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calendar, Clock, Coffee, ExternalLink, MapPin, Navigation, Route as RouteIcon } from "lucide-react";
+import { Calendar, Clock, ExternalLink, MapPin, Navigation, Route as RouteIcon } from "lucide-react";
 import { SiteFooter, SiteNav } from "@/components/site/Chrome";
 import { SaturdayWeather } from "@/components/site/SaturdayWeather";
 import { ROUTE_URL } from "@/components/site/MontourRouteMap";
@@ -181,8 +181,8 @@ function SaturdayPage() {
                   {dateLong}
                 </div>
                 <p className="mt-2 text-[15px] leading-[1.6] text-foreground/80">
-                  Meet at 6:50 AM. We roll at {startTime} sharp. First time? Come 10 minutes early
-                  and say hi by the trail sign.
+                  Meet at 6:50 AM. We roll at {startTime} sharp. First time? Say hi by the trail
+                  sign.
                 </p>
               </div>
 
@@ -243,10 +243,6 @@ function SaturdayPage() {
         >
           <div className="mx-auto grid max-w-[1180px] items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-foreground/70 mb-3">
-                <Coffee size={16} strokeWidth={2.25} />
-                <span className="eyebrow">Post-run social</span>
-              </div>
               <h2 id="post-run-heading" className="display-condensed text-[clamp(38px,9vw,68px)] leading-[0.94]">
                 COFFEE IN THE LOT AFTER.
               </h2>
