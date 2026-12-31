@@ -439,3 +439,14 @@ section.bg-blue,
     width: min(1180px, 100% - 12rem);
   }
 }
+
+/* UX-01: the homepage's phone-only sticky RSVP bar (StickyRsvpBar in
+   HomeSections.tsx, md:hidden, about 73px tall) sits over the bottom of the
+   viewport. Reserve that space when the browser scrolls a focused control or
+   an anchor into view, so keyboard focus is never hidden behind the bar.
+   Scoped to the homepage (the only page with #join) and to phones. */
+@media (width < 48rem) {
+  html:has(#join) {
+    scroll-padding-bottom: 6rem;
+  }
+}

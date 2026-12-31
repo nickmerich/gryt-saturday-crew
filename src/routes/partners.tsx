@@ -22,7 +22,7 @@ export const Route = createFileRoute('/partners')({
   head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: pageUrl }, { name: 'twitter:card', content: 'summary_large_image' }, { property: 'og:image', content: shareImage }, { name: 'twitter:image', content: shareImage }], links: [{ rel: 'canonical', href: pageUrl }] }),
   component: PartnersPage,
 })
-const inputClass = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-3 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-blue'
+const inputClass = 'mt-2 w-full min-w-0 border border-foreground/25 bg-background px-3 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ink'
 function PartnerCard({ partner: p }: { partner: PublicPartner }) {
   const content = <>
     <div className="flex h-28 items-center justify-center border-b border-foreground/10 bg-paper p-3 sm:h-36 sm:p-5">

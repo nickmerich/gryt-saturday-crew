@@ -243,7 +243,7 @@ function Conversations() {
             </p>
             <Link
               to="/resources/conversations"
-              className={`mt-6 inline-block text-[12px] tracking-[0.22em] uppercase text-foreground underline underline-offset-4 decoration-blue/40 hover:decoration-blue hover:text-foreground transition-colors ${focusRing}`}
+              className={`mt-4 inline-flex min-h-11 items-center text-[12px] tracking-[0.22em] uppercase text-foreground underline underline-offset-4 decoration-blue/40 hover:decoration-blue hover:text-foreground transition-colors ${focusRing}`}
               style={mono}
             >
               Read all →
