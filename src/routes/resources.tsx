@@ -3,7 +3,8 @@ import irlEventsReport from "@/assets/reports/irl-creator-led-events-2026.pdf.as
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { SiteNav, SiteFooter, MonogramG } from "@/components/site/Chrome";
+import { SiteNav, SiteFooter } from "@/components/site/Chrome";
+import { GrytBear } from "@/components/site/BrandMarks";
 import { submitPartnerInquiry } from "@/lib/partner-inquiries.functions";
 import { submitStorySubmission } from "@/lib/story-submissions.functions";
 import { TwoDoors, StartHere, Library } from "@/components/site/RunnerLibrary";
@@ -243,7 +244,7 @@ function Conversations() {
             </p>
             <Link
               to="/resources/conversations"
-              className={`mt-6 inline-block text-[12px] tracking-[0.22em] uppercase text-foreground underline underline-offset-4 decoration-blue/40 hover:decoration-blue hover:text-foreground transition-colors ${focusRing}`}
+              className={`mt-4 inline-flex min-h-11 items-center text-[12px] tracking-[0.22em] uppercase text-foreground underline underline-offset-4 decoration-blue/40 hover:decoration-blue hover:text-foreground transition-colors ${focusRing}`}
               style={mono}
             >
               Read all →
@@ -420,7 +421,7 @@ function ArtifactsAndTools() {
                     aria-hidden
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <MonogramG className="h-20 w-20" />
+                    <GrytBear className="h-20 w-20" alt="" />
                   </div>
                   <span
                     className="absolute top-3 left-3 text-[11px] tracking-[0.22em] uppercase text-foreground/85"
@@ -492,7 +493,7 @@ function Merch() {
                   height={900}
                   decoding="async"
                   alt=""
-                  className="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500"
+                  className="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 motion-reduce:group-hover:scale-100 transition-[transform,scale,filter] duration-500 ease-[var(--ease-gryt-out)]"
                   style={{ objectPosition: item.position }}
                   loading="lazy"
                 />
@@ -612,7 +613,7 @@ function NextIssue() {
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="FIRST NAME"
                 autoComplete="given-name"
-                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:outline-none focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
+                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
                 style={mono}
               />
             </div>
@@ -627,7 +628,7 @@ function NextIssue() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="EMAIL"
                 autoComplete="email"
-                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:outline-none focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
+                className={`w-full bg-transparent border-b border-foreground/50 pb-2 text-[14px] tracking-[0.14em] uppercase placeholder:text-foreground/55 focus:border-blue focus-visible:border-blue transition-colors ${focusRing}`}
                 style={mono}
               />
             </div>

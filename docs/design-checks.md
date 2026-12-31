@@ -60,3 +60,11 @@ These repositories informed the checks. They are references, not dependencies, a
 - Hallmark: https://github.com/Nutlope/hallmark
 - Vercel Agent Skills: https://github.com/vercel-labs/agent-skills
 - Magic UI: https://github.com/magicuidesign/magicui
+- Awesome DESIGN.md: https://github.com/VoltAgent/awesome-design-md
+- Anthropic Skills: https://github.com/anthropics/skills
+- Dimensional Drawing: https://github.com/enesozturk/dimensional-drawing
+- GSAP Skills: https://github.com/greensock/gsap-skills
+- Logo Design Skill: https://github.com/kaankiziltug/logo-design-skill
+- UI UX Pro Max Skill: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+GRYT design tokens and component recipes live in `DESIGN.md`.

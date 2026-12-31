@@ -282,7 +282,7 @@ function Hero() {
         </p>
         <a
           href="#join"
-          className="mt-6 inline-flex min-h-14 w-full items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px sm:w-auto"
+          className="mt-6 inline-flex min-h-14 w-full items-center justify-center bg-blue px-8 font-condensed text-xl font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-paper active:translate-y-px motion-reduce:active:translate-y-0 sm:w-auto"
         >
           RSVP for Saturday
         </a>
@@ -335,7 +335,10 @@ function RSVP() {
       const h = window.location.hash.replace("#", "").toLowerCase();
       if (h === "join-sat" || h === "join-tue" || h === "join-both") {
         setDays({ sat: true });
-        document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("join")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          block: "start",
+        });
       }
     };
     applyHash();
@@ -635,7 +638,7 @@ function RSVP() {
               <label id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
                 How many coming?
               </label>
-              <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 mb-4">
+              <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 max-[332px]:gap-1 mb-4">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
@@ -753,7 +756,7 @@ function RSVP() {
                 We'll only use this to send run reminders and GRYT updates. No spam.
               </p>
               <p className="mt-2 text-xs text-center">
-                <Link to="/privacy" className="text-ink/75 underline hover:text-ink transition-colors">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center text-ink/75 underline hover:text-ink transition-colors">
                   Privacy Policy
                 </Link>
               </p>
@@ -1071,10 +1074,10 @@ function RunnerHighlights() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-foreground/20 pt-6">
-          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-background">
             <Link to="/resources/people-who-show-up-hileem">Read Hileem’s story</Link>
           </Button>
-          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+          <Button asChild variant="link" className="min-h-12 max-w-full px-0 py-3 text-lg font-semibold text-foreground underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-background">
             <Link to="/resources">Explore runner stories</Link>
           </Button>
         </div>

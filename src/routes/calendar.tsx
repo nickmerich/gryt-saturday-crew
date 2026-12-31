@@ -19,8 +19,8 @@ function pad(n: number) {
 const escIcs = (s: string) =>
   s.replace(/[\\,;]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
 
-function icsForMonth(year: number, month: number) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+export function icsForMonth(year: number, month: number, loaderNow: string) {
+  const stamp = loaderNow.replace(/[-:]/g, "").split(".")[0] + "Z";
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -292,7 +292,7 @@ function CalendarPage() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
-              href={icsForMonth(cursor.y, cursor.m)}
+              href={icsForMonth(cursor.y, cursor.m, initial.now)}
               download={`gryt-${cursor.y}-${pad(cursor.m + 1)}.ics`}
               className="bg-blue text-ink px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] hover:bg-foreground hover:text-background transition-colors"
               style={{ fontFamily: "var(--font-body)" }}

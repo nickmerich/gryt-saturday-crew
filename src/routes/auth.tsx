@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/integrations/supabase/client'
+import { GrytBear } from '@/components/site/BrandMarks'
+import { friendlyErrorMessage } from '@/lib/friendly-error'
 
 export const Route = createFileRoute('/auth')({
   ssr: false,
@@ -54,7 +56,7 @@ function AuthPage() {
     })
     if (error) {
       setStatus('error')
-      setMsg(error.message)
+      setMsg(friendlyErrorMessage(error, "Couldn't send the link. Check your email and try again."))
       return
     }
     setStatus('sent')
@@ -70,13 +72,30 @@ function AuthPage() {
     })
     if (result.error) {
       setStatus('error')
-      setMsg(result.error.message ?? 'Google sign-in failed')
+      setMsg(friendlyErrorMessage(result.error, "Google sign-in didn't work. Try again."))
     }
   }
 
   return (
     <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
       <div className="w-full max-w-md">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <a
+            href="/"
+            aria-label="GRYT home"
+            className="inline-flex min-h-11 min-w-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            <span aria-hidden="true">
+              <GrytBear className="h-11 w-11" />
+            </span>
+          </a>
+          <a
+            href="/"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline underline-offset-4 hover:text-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Back to GRYT
+          </a>
+        </div>
         <p className="eyebrow eyebrow-blue">Sign in</p>
         <h1 className="display-condensed text-4xl mt-2">GRYT MEMBER SIGN-IN</h1>
         <p className="mt-3 text-sm text-muted-foreground">

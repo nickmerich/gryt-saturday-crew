@@ -116,7 +116,7 @@ function ArticlesIndex() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search: pace, shoes, 5K…"
-              className="w-full bg-background border border-foreground/30 px-4 py-2.5 text-[14px] placeholder:text-foreground/55 focus:outline-none focus:border-blue"
+              className="w-full bg-background border border-foreground/30 px-4 py-2.5 text-[14px] placeholder:text-foreground/55 focus:border-blue"
             />
           </label>
         </div>

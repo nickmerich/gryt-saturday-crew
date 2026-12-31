@@ -43,7 +43,7 @@ function AdminReviews() {
       <Link to="/admin/roster" className="text-sm text-foreground underline">Back to admin</Link>
       <h1 className="mt-6 font-condensed text-4xl uppercase">Runner reviews</h1>
       {q.isLoading && <p className="mt-6 text-foreground/75">Loading...</p>}
-      {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error ? q.error.message : 'Sign in first.'} <Link to="/auth" search={{ next: '/admin/reviews' }} className="underline">Sign in</Link></p>}
+      {q.error && <p className="mt-6 text-foreground">{q.error instanceof Error ? (q.error.message === 'Unauthorized: No authorization header provided' ? 'Admin sign-in required.' : q.error.message) : 'Sign in first.'} <Link to="/auth" search={{ next: '/admin/reviews' }} className="underline">Sign in</Link></p>}
       {q.data && q.data.length === 0 && <p className="mt-6 text-foreground/75">No reviews yet.</p>}
       <ul className="mt-6 space-y-4">
         {q.data?.map(r => <li key={r.id} className="border border-foreground/15 p-5">

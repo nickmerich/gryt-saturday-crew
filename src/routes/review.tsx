@@ -51,7 +51,7 @@ function ReviewPage() {
     } finally { setBusy(false) }
   }
 
-  const field = 'mt-2 w-full min-h-12 border border-foreground/25 bg-transparent px-4 py-3 text-base text-foreground outline-none focus:border-blue'
+  const field = 'mt-2 w-full min-h-12 border border-foreground/25 bg-transparent px-4 py-3 text-base text-foreground focus:border-blue'
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SiteNav />

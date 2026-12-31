@@ -82,7 +82,7 @@ function SignIn() {
         The roster is private. Sign in with an admin email and we'll send a one-time link.
       </p>
       <form onSubmit={submit} className="mt-6 space-y-3">
-        <label htmlFor="admin-email" className="sr-only">
+        <label htmlFor="admin-email" className="block text-sm font-medium">
           Admin email
         </label>
         <input
@@ -92,12 +92,12 @@ function SignIn() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@grytrunclub.com"
-          className="w-full bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue"
+          className="w-full min-h-11 bg-background border border-foreground/10 px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-blue"
         />
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
+          className="min-h-11 bg-blue text-ink px-4 py-2 text-sm font-medium uppercase tracking-wider disabled:opacity-50"
         >
           {status === 'sending' ? 'Sending…' : 'Send magic link'}
         </button>
@@ -204,7 +204,7 @@ function AdminRosterPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name or contact…"
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue min-w-[240px] flex-1"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue min-w-[240px] flex-1"
         />
         <label htmlFor="roster-waiver" className="sr-only">
           Filter by waiver status
@@ -213,7 +213,7 @@ function AdminRosterPage() {
           id="roster-waiver"
           value={waiverFilter}
           onChange={(e) => setWaiverFilter(e.target.value as typeof waiverFilter)}
-          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-blue"
+          className="bg-background border border-foreground/10 px-3 py-2 text-sm text-foreground focus:border-blue"
         >
           <option value="all">All runners</option>
           <option value="signed">Waiver signed</option>

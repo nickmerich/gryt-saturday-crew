@@ -146,7 +146,7 @@ export function SupportBlock() {
           <button
             type="button"
             onClick={startCheckout}
-            className="w-full h-14 bg-baby-blue text-ink text-sm tracking-[0.2em] uppercase font-display border border-ink hover:bg-background hover:text-foreground transition"
+            className="w-full h-14 bg-blue text-ink text-sm tracking-[0.2em] uppercase font-display border border-ink hover:bg-background hover:text-foreground transition"
           >
             Chip in
           </button>

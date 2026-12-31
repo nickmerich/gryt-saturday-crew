@@ -135,7 +135,7 @@ function NumField({
           if (max !== undefined && Number(v) > max) return;
           onChange(v);
         }}
-        className="w-full bg-background border border-foreground/30 px-3 py-3 text-[22px] font-bold tabular-nums focus:outline-none focus:border-blue"
+        className="w-full bg-background border border-foreground/30 px-3 py-3 text-[22px] font-bold tabular-nums focus:border-blue"
         aria-label={label}
       />
     </label>
@@ -204,7 +204,7 @@ function PaceCalculatorPage() {
                 inputMode="decimal"
                 value={custom}
                 onChange={(e) => setCustom(e.target.value.replace(/[^0-9.]/g, "").slice(0, 6))}
-                className="w-full bg-background border border-foreground/30 px-3 py-3 text-[22px] font-bold tabular-nums focus:outline-none focus:border-blue"
+                className="w-full bg-background border border-foreground/30 px-3 py-3 text-[22px] font-bold tabular-nums focus:border-blue"
               />
             </label>
             <div className="flex border border-foreground/30" role="radiogroup" aria-label="Unit">

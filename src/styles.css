@@ -205,7 +205,9 @@
     border: 2px solid var(--blue);
     transition: transform 120ms var(--ease-gryt-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
-  .btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  }
   .btn-primary:active { transform: translateY(1px); }
 
   .btn-ghost {
@@ -224,7 +226,9 @@
     border: 2px solid var(--ink);
     transition: transform 120ms var(--ease-gryt-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
-  .btn-ghost:hover { background: var(--blue); border-color: var(--blue); color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost:hover { background: var(--blue); border-color: var(--blue); color: var(--ink); }
+  }
   .btn-ghost:active { transform: translateY(1px); }
   @media (prefers-reduced-motion: reduce) {
     .btn-primary:active,
@@ -291,6 +295,12 @@
     display: flex;
     width: max-content;
     animation: grytmarq 45s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .member-marquee-track {
+      animation: none;
+    }
   }
 }
 
@@ -427,5 +437,16 @@ section.bg-blue,
   }
   @media (width >= 64rem) {
     width: min(1180px, 100% - 12rem);
+  }
+}
+
+/* UX-01: the homepage's phone-only sticky RSVP bar (StickyRsvpBar in
+   HomeSections.tsx, md:hidden, about 73px tall) sits over the bottom of the
+   viewport. Reserve that space when the browser scrolls a focused control or
+   an anchor into view, so keyboard focus is never hidden behind the bar.
+   Scoped to the homepage (the only page with #join) and to phones. */
+@media (width < 48rem) {
+  html:has(#join) {
+    scroll-padding-bottom: 6rem;
   }
 }

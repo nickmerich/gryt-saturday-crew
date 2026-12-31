@@ -35,14 +35,8 @@ function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-// ---------- Page ----------
-function TimerPage() {
-  // Event metadata
-  const [eventTitle, setEventTitle] = useState("Saturday Run");
-  // Event clock
-  const [startAt, setStartAt] = useState<number | null>(null);
-  const [now, setNow] = useState<number>(Date.now());
-  const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
+function EventClock({ startAt }: { startAt: number | null }) {
+  const [now, setNow] = useState<number>(() => Date.now());
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -60,7 +54,26 @@ function TimerPage() {
     };
   }, [startAt]);
 
-  const elapsedMs = startAt === null ? 0 : now - startAt;
+  const elapsedMs = startAt === null ? 0 : Math.max(0, now - startAt);
+
+  return (
+    <div
+      className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
+        startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
+      }`}
+    >
+      {formatDuration(elapsedMs)}
+    </div>
+  );
+}
+
+// ---------- Page ----------
+function TimerPage() {
+  // Event metadata
+  const [eventTitle, setEventTitle] = useState("Saturday Run");
+  // Event clock
+  const [startAt, setStartAt] = useState<number | null>(null);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
 
   // Participants
   const [participants, setParticipants] = useState<Participant[]>([]);
@@ -106,7 +119,6 @@ function TimerPage() {
   const resetEvent = () => {
     if (!confirm("Reset the clock and clear all finish times?")) return;
     setStartAt(null);
-    setNow(Date.now());
     setParticipants((prev) => prev.map((p) => ({ ...p, finishMs: null })));
   };
 
@@ -114,7 +126,6 @@ function TimerPage() {
     if (!confirm("Remove all participants and reset the event?")) return;
     setConfirmRemove(null);
     setStartAt(null);
-    setNow(Date.now());
     setParticipants([]);
   };
 
@@ -198,14 +209,14 @@ function TimerPage() {
             value={eventTitle}
             onChange={(e) => setEventTitle(e.target.value)}
             aria-label="Event title"
-            className="font-condensed uppercase text-3xl sm:text-4xl mt-1 bg-transparent border-b border-transparent hover:border-foreground/20 focus:border-blue focus:outline-none w-full max-w-md"
+            className="font-condensed uppercase text-3xl sm:text-4xl mt-1 bg-transparent border-b border-transparent hover:border-foreground/20 focus:border-blue w-full max-w-md"
             style={{ letterSpacing: "0.01em" }}
           />
 
         </div>
         <a
           href="/"
-          className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70"
+          className="inline-flex min-h-11 min-w-11 items-center text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70"
         >
           ← Back
         </a>
@@ -217,13 +228,7 @@ function TimerPage() {
           <div className="text-[10px] tracking-[0.3em] uppercase text-foreground/70 mb-3">
             Event Clock
           </div>
-          <div
-            className={`inline-block font-condensed text-6xl sm:text-8xl tabular-nums tracking-tight border-b-[6px] ${
-              startAt === null ? "text-muted-foreground border-transparent" : "text-ink border-blue"
-            }`}
-          >
-            {formatDuration(elapsedMs)}
-          </div>
+          <EventClock startAt={startAt} />
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {startAt === null ? (
               <button
@@ -269,21 +274,27 @@ function TimerPage() {
               e.preventDefault();
               addParticipant();
             }}
-            className="mt-6 grid grid-cols-[80px_minmax(0,1fr)_auto] gap-2"
+            className="mt-6 grid grid-cols-[80px_minmax(0,1fr)_auto] items-end gap-2"
           >
-            <input
-              value={bib}
-              onChange={(e) => setBib(e.target.value)}
-              placeholder="Bib"
-              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
-              inputMode="numeric"
-            />
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Runner name"
-              className="min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink placeholder:text-foreground/65"
-            />
+            <div className="min-w-0">
+              <label htmlFor="timer-bib" className="mb-1 block text-sm font-medium">Bib</label>
+              <input
+                id="timer-bib"
+                value={bib}
+                onChange={(e) => setBib(e.target.value)}
+                className="w-full min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink"
+                inputMode="numeric"
+              />
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="timer-runner" className="mb-1 block text-sm font-medium">Runner name</label>
+              <input
+                id="timer-runner"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full min-w-0 bg-background border border-n-500 px-3 py-2 min-h-11 text-base focus:border-ink"
+              />
+            </div>
             <button
               type="submit"
               className="min-h-11 px-4 py-2 bg-paper text-ink border border-ink font-condensed uppercase tracking-widest text-xs hover:bg-blue transition-colors"
@@ -363,14 +374,14 @@ function TimerPage() {
                 <button
                   onClick={shareResults}
                   disabled={results.length === 0}
-                  className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70 disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="min-h-11 text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   {shareStatus === "copied" ? "Link Copied ✓" : "Share Link"}
                 </button>
                 <button
                   onClick={exportCsv}
                   disabled={results.length === 0}
-                  className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70 disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="min-h-11 text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   Export CSV
                 </button>
