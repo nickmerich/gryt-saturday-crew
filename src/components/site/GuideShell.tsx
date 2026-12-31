@@ -140,7 +140,7 @@ export function SaturdayInvite() {
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link to="/" hash="join" className="btn-primary">
-          RSVP for Saturday →
+          RSVP for Saturday
         </Link>
         <Link to="/" hash="first" className="btn-ghost">
           First time? Start here

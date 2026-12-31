@@ -384,7 +384,7 @@ function CTA() {
         </p>
         <div className="mt-10 flex flex-wrap gap-4 justify-center">
           <Link to="/" hash="join" className="btn-primary">
-            Join This Saturday →
+            RSVP for Saturday
           </Link>
           <Link
             to="/resources"
