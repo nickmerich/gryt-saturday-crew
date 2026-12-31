@@ -552,7 +552,7 @@ function RSVP() {
           ) : null}
 
           <h2 className="display-condensed text-paper text-[clamp(52px,14vw,84px)] mb-5">
-            RSVP for this Saturday.
+            {skippedThisWeek() ? "RSVP for the next run." : "RSVP for this Saturday."}
           </h2>
           <p className="text-[17px] leading-[1.6] text-paper/80 max-w-[440px]">
             One note Friday. One wave Saturday morning. That's it.
