@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { decodePayload, formatDuration, type SharedPayload } from "@/lib/timer-share";
+import { plural } from "@/components/site/RunReportBits";
 
 export const Route = createFileRoute("/timer_/results")({
   head: () => ({
     meta: [
-      { title: "GRYT Timer — Results" },
+      { title: "GRYT Timer Results" },
       { name: "description", content: "Read-only results for a GRYT Run Club timed event." },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -54,7 +55,7 @@ function SharedResultsPage() {
   }
 
   const dateStr = payload.startedAt
-    ? new Date(payload.startedAt).toLocaleString(undefined, {
+    ? new Date(payload.startedAt).toLocaleString("en-US", {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -62,7 +63,7 @@ function SharedResultsPage() {
         hour: "numeric",
         minute: "2-digit",
       })
-    : "—";
+    : "Start time not recorded";
 
   return (
     <main className="min-h-screen bg-background text-foreground font-body">
@@ -85,7 +86,7 @@ function SharedResultsPage() {
           to="/"
           className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70"
         >
-          ← gryt.club
+          Back to GRYT
         </Link>
       </header>
 
@@ -96,7 +97,7 @@ function SharedResultsPage() {
               Finishers
             </div>
             <div className="font-condensed uppercase text-2xl mt-1">
-              {payload.finishers.length} runners
+              {plural(payload.finishers.length, "runner", "runners")}
             </div>
           </div>
           <div className="text-[11px] tracking-[0.22em] uppercase text-foreground/70">
@@ -105,7 +106,7 @@ function SharedResultsPage() {
         </div>
 
         <div className="border border-foreground/10">
-          <div className="grid grid-cols-[48px_64px_1fr_120px] gap-2 px-4 py-2 bg-background text-[10px] tracking-[0.22em] uppercase text-foreground/70">
+          <div className="grid grid-cols-[32px_44px_minmax(0,1fr)_88px] sm:grid-cols-[48px_64px_minmax(0,1fr)_120px] gap-2 px-4 py-2 bg-background text-[10px] tracking-[0.22em] uppercase text-foreground/70">
             <span>Pl</span>
             <span>Bib</span>
             <span>Name</span>
@@ -120,15 +121,15 @@ function SharedResultsPage() {
             {payload.finishers.map((f, i) => (
               <li
                 key={i}
-                className="grid grid-cols-[48px_64px_1fr_120px] gap-2 items-center px-4 py-3"
+                className="grid grid-cols-[32px_44px_minmax(0,1fr)_88px] sm:grid-cols-[48px_64px_minmax(0,1fr)_120px] gap-2 items-center px-4 py-3"
               >
                 <span className="font-condensed text-lg text-foreground tabular-nums">
                   {i + 1}
                 </span>
-                <span className="text-foreground/75 tabular-nums text-sm">
+                <span className="text-foreground/75 tabular-nums text-sm [overflow-wrap:anywhere]">
                   {f.b || "—"}
                 </span>
-                <span className="truncate">{f.n}</span>
+                <span className="[overflow-wrap:anywhere]">{f.n}</span>
                 <span className="text-right font-condensed tabular-nums text-sm">
                   {formatDuration(f.t)}
                 </span>

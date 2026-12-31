@@ -693,7 +693,7 @@ function Stepper({ step }: { step: 0 | 1 | 2 }) {
   const pct = ((step + 1) / STEPS.length) * 100;
   return (
     <div>
-      <div className="flex items-center justify-between mb-2 text-[11px] tracking-[0.14em] uppercase font-bold">
+      <div role="status" aria-live="polite" aria-atomic="true" className="flex items-center justify-between mb-2 text-[11px] tracking-[0.14em] uppercase font-bold">
         <span className="text-foreground/75">
           Step {step + 1} of {STEPS.length}
         </span>
