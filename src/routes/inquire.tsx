@@ -9,7 +9,7 @@ export const Route = createFileRoute('/inquire')({
   head: () => ({ meta: [{ title: 'Run Takoma With Love 2 · Inquiries · GRYT' }, { name: 'description', content: 'Explore the proposed Run Takoma With Love 2 field day, local vendor opportunities and GRYT brand residencies.' }] }),
   component: InquiryPage,
 })
-const control = 'mt-2 w-full border border-current/25 bg-transparent p-3 rounded-sm focus:outline-2 focus:outline-offset-2 focus:outline-blue'
+const control = 'mt-2 w-full border border-current/25 bg-transparent p-3'
 const copy = {
   attendee: ['Stay in the loop.', 'Get event-planning updates', 'This is an interest request, not registration, a ticket, a waiver or a reserved place.'],
   vendor: ['Bring something local.', 'Send vendor inquiry', 'This is an application for review, not an approved booth. Fees, requirements and availability are not confirmed.'],

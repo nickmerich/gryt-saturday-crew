@@ -34,7 +34,7 @@ function PartnerCard({ partner: p }: { partner: PublicPartner }) {
       {p.is_affiliate && <span className="mt-3 inline-block border border-blue/40 px-2 py-1 text-xs text-foreground">Affiliate</span>}
     </div>
   </>
-  return p.website_url ? <a href={p.website_url} target="_blank" rel={partnerRel(p.is_affiliate)} className="min-w-0 border border-foreground/15 bg-background transition-colors hover:border-blue focus-visible:outline focus-visible:outline-blue">{content}</a> : <article className="min-w-0 border border-foreground/15 bg-background">{content}</article>
+  return p.website_url ? <a href={p.website_url} target="_blank" rel={partnerRel(p.is_affiliate)} className="min-w-0 border border-foreground/15 bg-background transition-colors hover:border-blue">{content}</a> : <article className="min-w-0 border border-foreground/15 bg-background">{content}</article>
 }
 function PartnerForm() {
   const submit = useServerFn(sendPartnerInquiry)

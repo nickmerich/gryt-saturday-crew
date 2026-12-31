@@ -449,7 +449,7 @@ function RecapGeneratorPage() {
       <section className="px-5 sm:px-10 lg:px-20 pt-10 pb-8 border-b border-foreground/12">
         <div className="max-w-[1240px] mx-auto">
           <p className="eyebrow text-foreground mb-3">
-            <Link to="/resources" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-4">
+            <Link to="/resources" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4">
               Resources
             </Link>
           </p>
@@ -632,7 +632,7 @@ function RecapGeneratorPage() {
                   type="checkbox"
                   checked={acceptedTerms}
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-1 h-6 w-6 shrink-0 accent-blue cursor-pointer focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-2"
+                  className="mt-1 h-6 w-6 shrink-0 accent-blue cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
                 />
                 <span className="text-sm leading-[1.55] text-foreground/75 group-hover:text-foreground transition-colors">
                   I have the right to use this photo and agree to the{" "}
@@ -999,7 +999,7 @@ function RangeControl({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="h-12 w-full accent-blue cursor-pointer focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-2"
+        className="h-12 w-full accent-blue cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
       />
     </label>
   );
