@@ -635,9 +635,9 @@ function RSVP() {
                   </button>
                 ))}
               </div>
-              <label id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
+              <div id="rsvp-party-label" className="block text-sm font-semibold text-ink mb-1.5">
                 How many coming?
-              </label>
+              </div>
               <div role="group" aria-labelledby="rsvp-party-label" className="flex gap-2 max-[332px]:gap-1 mb-4">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
