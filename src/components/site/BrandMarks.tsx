@@ -4,8 +4,9 @@ import bearAsset from "@/assets/brand/gryt-bear-layered.svg.asset.json";
 // `?no-inline` keeps it a hashed, long-cached file instead of a data URI repeated in every page's HTML.
 import wordmarkUrl from "@/assets/img/gryt-wordmark-layered.webp?no-inline";
 
-export function GrytBear({ className = "" }: { className?: string }) {
-  return <img src={bearAsset.url} alt="GRYT Club layered bear logo" width={124} height={124} className={`gryt-brand-mark object-contain shrink-0 ${className}`} />;
+// Default alt names the club. Pass alt="" where the crest is decorative or text beside it already names GRYT.
+export function GrytBear({ className = "", alt = "GRYT Run Club" }: { className?: string; alt?: string }) {
+  return <img src={bearAsset.url} alt={alt} width={124} height={124} className={`gryt-brand-mark object-contain shrink-0 ${className}`} />;
 }
 
 export function GrytWordmark({ className = "" }: { className?: string }) {

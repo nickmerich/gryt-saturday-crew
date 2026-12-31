@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteNav, SiteFooter, MonogramG } from "@/components/site/Chrome";
+import { SiteNav, SiteFooter } from "@/components/site/Chrome";
+import { GrytBear } from "@/components/site/BrandMarks";
 import ogImage from "@/assets/og-graphics.jpg";
 import { SITE_ORIGIN } from "@/lib/site";
 
@@ -138,7 +139,7 @@ function GraphicsPage() {
                   }}
                   aria-hidden
                 />
-                <MonogramG className="h-24 w-24 relative" />
+                <GrytBear className="h-24 w-24 relative" alt="" />
               </div>
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-3 flex-wrap">
