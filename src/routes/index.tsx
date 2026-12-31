@@ -1143,7 +1143,7 @@ function RSVPWaiverBlock({
         Last step · Sign the {ACTIVE_WAIVER.season} waiver
       </div>
       <p className="text-[13px] leading-[1.55] text-ink/70 mb-3">
-        We carried your name and contact over — one signature covers you through {ACTIVE_WAIVER.coverageEndShort}.
+        We carried your name and contact over. One signature covers you through {ACTIVE_WAIVER.coverageEndShort}.
       </p>
       <InlineWaiver
         prefill={prefill}
@@ -1302,7 +1302,7 @@ function InlineWaiver({
         <div className="inline-flex items-center gap-2.5 bg-background text-foreground px-4 py-3 border border-foreground/20">
           <span className="w-6 h-6 bg-blue flex items-center justify-center text-ink text-[13px] font-bold">✓</span>
           <span className="text-[13px] font-semibold tracking-[0.04em]">
-            Waiver completed — covered through {waiverSeasonInfo(done.season).coverageEndShort}
+            Waiver done. Covered through {waiverSeasonInfo(done.season).coverageEndShort}
           </span>
         </div>
         <p className="mt-2 text-[12px] text-[#13313f]">
