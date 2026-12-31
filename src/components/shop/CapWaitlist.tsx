@@ -26,7 +26,7 @@ export function CapWaitlist() {
         <div className="hidden" aria-hidden="true"><input name="website_check" tabIndex={-1} autoComplete="off" /></div>
         <button type="submit" disabled={state === "busy"} className="border border-blue bg-blue px-5 py-3 font-condensed uppercase text-ink hover:bg-foreground hover:text-background hover:border-foreground disabled:opacity-60">{state === "busy" ? "Saving..." : "Notify me"}</button>
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-foreground">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
     </form>
   );
 }

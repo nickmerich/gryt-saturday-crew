@@ -84,7 +84,7 @@ function SharedResultsPage() {
         </div>
         <Link
           to="/"
-          className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground/70"
+          className="text-[11px] tracking-[0.22em] uppercase text-foreground/75 hover:text-foreground underline-offset-4 hover:underline transition-colors"
         >
           Back to GRYT
         </Link>

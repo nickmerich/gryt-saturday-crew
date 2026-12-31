@@ -18,7 +18,7 @@ export function PittsburghCapFeature({
       <Link
         to="/shop/pittsburgh-cap"
         aria-label="See The Pittsburgh GRYT Hat"
-        className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+        className="block"
       >
         <img
           src={overview.url}

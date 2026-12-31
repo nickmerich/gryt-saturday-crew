@@ -75,7 +75,7 @@ function ReviewPage() {
                   <div className="mt-2 flex gap-2">
                     {[1, 2, 3, 4, 5].map(n => (
                       <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} out of 5`} onClick={() => setRating(n)}
-                        className={`h-12 w-12 border text-xl focus-visible:outline-2 focus-visible:outline-blue ${n <= rating ? 'border-blue text-foreground' : 'border-foreground/30 text-foreground/60'}`}>★</button>
+                        className={`h-12 w-12 border text-xl ${n <= rating ? 'bg-blue border-ink text-ink' : 'border-foreground/30 text-foreground/60'}`}>★</button>
                     ))}
                   </div>
                 </div>
@@ -84,7 +84,7 @@ function ReviewPage() {
                 <label className="block"><span className="eyebrow text-foreground/70">Your review</span><textarea name="body" required minLength={10} maxLength={600} rows={5} className={field} /></label>
                 <input name="website_check" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <label className="flex min-h-11 items-start gap-3 text-sm text-foreground/80"><input name="consent" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--blue)]" />OK to show my first name and review on the site.</label>
-                {error && <p role="alert" className="text-sm text-foreground">{error}</p>}
+                {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                 <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center bg-blue px-6 text-[12px] font-bold uppercase tracking-[0.2em] text-ink hover:bg-foreground hover:text-background sm:w-auto">{busy ? 'Sending...' : 'Send review'}</button>
               </fieldset>
             </form>

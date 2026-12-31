@@ -138,7 +138,7 @@ function SyncStatusPill({ status }: { status: MemberSyncStatus | undefined }) {
   if (status.review_needed) flags.push('REVIEW')
   return (
     <div className="text-xs space-y-0.5">
-      <div className="text-muted-foreground">
+      <div className="text-muted-foreground tabular-nums">
         {status.last_strava_sync_at ? `Synced ${status.last_strava_sync_at}` : 'Never synced'}
       </div>
       <div className="text-muted-foreground">Source: {status.sync_source ?? '—'}</div>
@@ -273,7 +273,7 @@ function AdminMembersPage() {
             <a href="/admin/inquiries" className="text-sm text-foreground underline">Open operator inquiry queue</a>
             <a href="/admin/roster" className="text-sm text-foreground underline">Open runner roster (RSVPs + waivers)</a>
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground tabular-nums">
             {data?.length ?? '—'} members · {flagged} missing contact info
           </p>
         </div>
