@@ -141,6 +141,13 @@
       "when": 1797491737752,
       "tag": "0019_rsvp_pace",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798681472346,
+      "tag": "0020_expand_waiver_seasons",
+      "breakpoints": true
     }
   ]
 }
