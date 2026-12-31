@@ -32,7 +32,7 @@ export function PittsburghCapFeature({
         />
       </Link>
       <div className="min-w-0 self-center">
-        <p className="eyebrow">GRYT · 75 MADE</p>
+        <p className="eyebrow">75 made</p>
         <h2
           className={`mt-4 font-condensed font-bold uppercase leading-[0.98] ${compact ? "text-4xl" : "text-5xl sm:text-6xl"}`}
         >
@@ -52,7 +52,7 @@ export function PittsburghCapFeature({
           to="/shop/pittsburgh-cap"
           className="btn-primary mt-7 min-h-14 w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-auto"
         >
-          {homepage ? "Shop the hat" : "See the cap"}
+          {homepage ? "Shop the hat" : "See the hat"}
         </Link>
       </div>
     </section>
