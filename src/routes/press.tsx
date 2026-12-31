@@ -29,7 +29,7 @@ const body = { fontFamily: "var(--font-body)" };
 function MaybeLink({ href, children }: { href: string | null; children: React.ReactNode }) {
   if (!href) return <span className="eyebrow text-foreground/70">{children}</span>;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="eyebrow text-foreground hover:text-foreground transition-colors">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="eyebrow inline-flex min-h-11 min-w-11 items-center text-foreground underline underline-offset-4 hover:decoration-2">
       {children} ↗
     </a>
   );
@@ -49,7 +49,7 @@ function Item({ outlet, kind, date, links }: { outlet: string; kind: string; dat
               key={l.label}
               to="/resources/articles/$slug"
               params={{ slug: l.article }}
-              className="eyebrow text-foreground hover:text-foreground transition-colors"
+              className="eyebrow inline-flex min-h-11 min-w-11 items-center text-foreground underline underline-offset-4 hover:decoration-2"
             >
               {l.label}
             </Link>

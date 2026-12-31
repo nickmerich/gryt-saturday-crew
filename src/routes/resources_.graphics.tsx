@@ -40,7 +40,6 @@ type Graphic = {
   description: string;
   details: string[];
   fileSize?: string;
-  comingSoon?: boolean;
 };
 
 const GRAPHICS: Graphic[] = [
@@ -93,7 +92,6 @@ const GRAPHICS: Graphic[] = [
       "10 highlight cover icons in the signature baby-blue palette",
       "Profile picture and banner templates for IG, X, and Strava",
     ],
-    comingSoon: true,
   },
 ];
 
@@ -126,9 +124,7 @@ function GraphicsPage() {
             <article
               key={g.slug}
               id={g.slug}
-              className={`grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-10 border border-foreground/15 bg-background/40 p-6 md:p-8 hover:border-blue transition-colors ${
-                g.comingSoon ? "opacity-60" : ""
-              }`}
+              className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-10 border border-foreground/15 bg-background/40 p-6 md:p-8"
             >
               <div className="relative aspect-[4/3] md:aspect-auto bg-background flex items-center justify-center overflow-hidden border border-foreground/15">
                 <div
@@ -148,11 +144,6 @@ function GraphicsPage() {
                   </span>
                   {g.fileSize && (
                     <span className="eyebrow text-foreground/70">{g.fileSize}</span>
-                  )}
-                  {g.comingSoon && (
-                    <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] border border-foreground/25 text-foreground/70">
-                      Coming Soon
-                    </span>
                   )}
                 </div>
                 <h2 className="text-[24px] md:text-[28px] font-bold leading-[1.15] tracking-tight">
@@ -175,17 +166,7 @@ function GraphicsPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="pt-3 mt-auto">
-                  {g.comingSoon ? (
-                    <span className="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] border border-foreground/25 text-foreground/70">
-                      Notify Me
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] border border-foreground/25 text-foreground/70">
-                      Coming soon
-                    </span>
-                  )}
-                </div>
+                <p className="pt-3 mt-auto text-sm text-foreground/75">Coming soon</p>
               </div>
             </article>
           ))}

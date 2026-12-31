@@ -291,7 +291,7 @@ function WhatToWearPage() {
                 setDark(p.dark);
                 setForecastNote(null);
               }}
-              className="px-3 py-1.5 text-[12.5px] border border-foreground/30 text-foreground/80 hover:border-blue hover:text-foreground transition-colors"
+              className="min-h-11 min-w-11 px-3 py-1.5 text-[12.5px] border border-foreground/30 text-foreground/80 hover:border-blue hover:text-foreground transition-colors"
             >
               {p.label} · {p.temp}°
             </button>
@@ -487,15 +487,14 @@ function Toggle({
   return (
     <div>
       <p className="text-[11px] tracking-[0.2em] uppercase text-foreground/75 font-mono mb-2">{label}</p>
-      <div className="flex flex-wrap border border-foreground/30 w-fit" role="radiogroup" aria-label={label}>
+      <div className="flex flex-wrap border border-foreground/30 w-fit" role="group" aria-label={label}>
         {options.map(([v, l]) => (
           <button
             key={v}
             type="button"
-            role="radio"
-            aria-checked={value === v}
+            aria-pressed={value === v}
             onClick={() => onChange(v)}
-            className={`px-3.5 py-2.5 text-[13.5px] ${value === v ? "bg-blue text-ink font-bold" : "text-foreground/80 hover:text-foreground"}`}
+            className={`min-h-11 min-w-11 px-3.5 py-2.5 text-[13.5px] ${value === v ? "bg-blue text-ink font-bold" : "text-foreground/80 hover:text-foreground"}`}
           >
             {l}
           </button>
