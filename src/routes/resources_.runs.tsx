@@ -370,7 +370,7 @@ function SplitTable({ splits }: { splits: Detail["splits"] }) {
   const fastest = Math.min(...paces.filter((p) => p > 0));
   const slowest = Math.max(...paces);
   return (
-    <table className="w-full font-mono text-sm">
+    <table className="w-full tabular-nums font-mono text-sm">
       <thead>
         <tr className="text-[9px] uppercase tracking-[0.2em] text-foreground/70">
           <th className="py-1 text-left font-bold">MI</th>

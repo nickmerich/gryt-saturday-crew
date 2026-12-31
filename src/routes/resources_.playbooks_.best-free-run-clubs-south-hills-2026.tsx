@@ -467,7 +467,7 @@ function SouthHillsPage() {
 
             <H2 id="compare">Side-by-Side Comparison</H2>
             <div className="overflow-x-auto border border-foreground/15">
-              <table className="w-full text-left text-[14px] md:text-[15px] min-w-[640px]">
+              <table className="w-full tabular-nums text-left text-[14px] md:text-[15px] min-w-[640px]">
                 <thead>
                   <tr className="border-b border-foreground/15 text-foreground">
                     <th className="p-3 font-bold uppercase tracking-[0.1em] text-[11px]">
