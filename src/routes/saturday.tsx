@@ -181,8 +181,8 @@ function SaturdayPage() {
                   {dateLong}
                 </div>
                 <p className="mt-2 text-[15px] leading-[1.6] text-foreground/80">
-                  Meet at 6:50 AM. We roll at {startTime} sharp. First time? Come 10 minutes early
-                  and say hi by the trail sign.
+                  Meet at 6:50 AM. We roll at {startTime} sharp. First time? Say hi by the trail
+                  sign.
                 </p>
               </div>
 
