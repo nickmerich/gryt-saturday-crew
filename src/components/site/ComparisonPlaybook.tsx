@@ -156,15 +156,15 @@ export function ComparisonPlaybook({
   return (
     <main className="bg-background text-foreground">
       <SiteNav />
-      <article className="px-6 sm:px-12 lg:px-24 py-14 md:py-20 border-b border-foreground/15">
+      <article className="px-6 sm:px-12 lg:px-24 pt-10 md:pt-12 pb-14 md:pb-20 border-b border-foreground/15">
         <div className="max-w-[760px] mx-auto">
           <Link to="/resources/playbooks" className="eyebrow text-foreground hover:text-foreground transition-colors">
             ← All playbooks
           </Link>
-          <p className="eyebrow text-foreground mt-8 mb-5">
+          <p className="eyebrow text-foreground mt-4 mb-3">
             COMMUNITY · {config.readTime} · BY NICK MERICH
           </p>
-          <h1 className="display-condensed uppercase text-[clamp(38px,6.4vw,88px)] leading-[0.95]">
+          <h1 className="display-condensed uppercase text-[clamp(38px,6.4vw,64px)] leading-[0.95]">
             {config.headline}
           </h1>
           <p className="mt-7 text-foreground/75 text-lg md:text-xl leading-[1.55]">{config.description}</p>

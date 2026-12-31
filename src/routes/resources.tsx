@@ -79,15 +79,9 @@ const focusRingLight =
 
 /* ─────────────────────────  SHARED  ───────────────────────── */
 
-function SectionRule({ number, title }: { number: string; title: string }) {
+function SectionRule({ title }: { title: string }) {
   return (
     <div className="flex items-baseline gap-5 mb-10 md:mb-14">
-      <span
-        className="text-foreground font-mono text-[12px] tracking-[0.22em] uppercase shrink-0"
-        style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
-      >
-        {number}
-      </span>
       <h2
         className="uppercase text-[clamp(34px,5.2vw,72px)] leading-[0.9] tracking-tight"
         style={{ fontFamily: "var(--font-condensed)" }}
@@ -114,7 +108,7 @@ function EventsResearch() {
           <h2 id="events-research-title" className="mt-5 uppercase text-[clamp(36px,5.6vw,72px)] leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-condensed)" }}>
             The feed is moving<br />into the room.
           </h2>
-          <h3 className="mt-6 text-xl md:text-2xl font-semibold leading-snug" style={{ fontFamily: "var(--font-display)" }}>
+          <h3 className="font-condensed mt-6 text-xl md:text-2xl font-semibold leading-snug">
             The 2026 IRL Creator-Led Events Report
           </h3>
           <p className="mt-4 max-w-[640px] text-[16px] md:text-[17px] leading-[1.7] text-foreground/85">
@@ -161,7 +155,6 @@ function Masthead() {
       </h1>
       <div className="mt-8 md:mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <p className="text-[22px] md:text-[28px] font-light leading-[1.3] max-w-[720px] text-foreground/95"
-          style={{ fontFamily: "var(--font-display)" }}
         >
           Some people come here for Saturday. Some come to learn.{" "}
           <span className="text-foreground">Both are welcome.</span> Everything we've
@@ -229,9 +222,6 @@ function Conversations() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] gap-12 lg:gap-16">
         <aside className="min-w-0">
           <div className="lg:sticky lg:top-24">
-            <span className="text-foreground text-[12px] tracking-[0.22em] uppercase mb-4 block" style={mono}>
-              § 02
-            </span>
             <h2
               className="uppercase text-[clamp(32px,3.6vw,52px)] leading-[0.92] tracking-tight"
               style={{ fontFamily: "var(--font-condensed)" }}
@@ -272,7 +262,6 @@ function Conversations() {
               </div>
               <blockquote
                 className="text-[clamp(22px,3.4vw,44px)] font-light leading-[1.25] tracking-tight max-w-[22ch] group-hover:text-foreground/70 transition-colors"
-                style={{ fontFamily: "var(--font-display)" }}
               >
                 &ldquo;{c.quote}&rdquo;
               </blockquote>
@@ -303,7 +292,7 @@ function ManifestoCallout() {
         <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
           <div className="md:col-span-8">
             <span className="text-foreground text-[12px] tracking-[0.22em] uppercase mb-4 block" style={mono}>
-              § 02.5 · Self-reflection · Audit manifesto · From Nick
+              Self-reflection · Audit manifesto · From Nick
             </span>
             <h2
               className="uppercase text-[clamp(36px,5.6vw,80px)] leading-[0.9] tracking-tight group-hover:text-foreground/70 transition-colors"
@@ -691,7 +680,7 @@ const PARTNER_PILLS = [
 function GetInvolved() {
   return (
     <section id="get-involved" className="pt-16 md:pt-20 border-t border-foreground/20">
-      <SectionRule number="§ 07" title="Get Involved" />
+      <SectionRule title="Get Involved" />
 
       <div className="grid md:grid-cols-3 gap-12 md:gap-16">
         <div className="md:col-span-1">
@@ -778,8 +767,7 @@ function PartnerForm() {
           Message received
         </p>
         <h3
-          className="text-2xl font-bold leading-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
+          className="font-condensed text-2xl font-bold leading-tight mb-3"
         >
           We'll be in touch.
         </h3>
@@ -914,7 +902,7 @@ function ShareYourStory() {
 
   return (
     <section id="share-your-story" className="mb-24 md:mb-32">
-      <SectionRule number="§ 02.5" title="Share Your Story" />
+      <SectionRule title="Share Your Story" />
 
       <div className="grid md:grid-cols-5 gap-10 md:gap-16 items-start">
         <div className="md:col-span-2">
@@ -950,7 +938,7 @@ function ShareYourStory() {
               <p className="text-foreground text-[12px] tracking-[0.22em] uppercase mb-3" style={mono}>
                 Story received
               </p>
-              <h3 className="text-2xl font-bold leading-tight mb-3" style={{ fontFamily: "var(--font-display)" }}>
+              <h3 className="font-condensed text-2xl font-bold leading-tight mb-3">
                 Thanks for sharing.
               </h3>
               <p className="text-foreground/90 text-[15px] leading-[1.65]">

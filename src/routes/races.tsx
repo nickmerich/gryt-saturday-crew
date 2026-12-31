@@ -231,10 +231,9 @@ function RacesPage() {
     <main className="bg-background text-foreground">
       <SiteNav />
 
-      <section className="px-6 sm:px-12 lg:px-24 py-14 md:py-20 border-b border-foreground/15">
+      <section className="px-6 sm:px-12 lg:px-24 pt-10 md:pt-12 pb-14 md:pb-20 border-b border-foreground/15">
         <div className="max-w-[1080px] mx-auto">
-          <p className="eyebrow text-foreground mb-5">RACES · PITTSBURGH · 2026 to 2027</p>
-          <h1 className="display-condensed uppercase text-[clamp(44px,8vw,112px)] leading-[0.92]">
+          <h1 className="display-condensed uppercase text-[clamp(44px,8vw,80px)] leading-[0.92]">
             Pittsburgh Races<br />2026-2027
           </h1>
           <p className="mt-7 max-w-[720px] text-foreground/75 text-lg md:text-xl leading-[1.55]">

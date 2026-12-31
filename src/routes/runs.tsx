@@ -131,11 +131,7 @@ function RunsIndex() {
             </ol>
           ) : (
             <div className="border border-foreground/20 p-6 md:p-8 max-w-[720px]">
-              <p className="font-bold text-[18px]">The first report posts after the next checked-in Saturday.</p>
-              <p className="mt-2 text-foreground/75">
-                Reports are built from Saturday check-ins, so they start with the first run we check people
-                in at. Come be part of it.
-              </p>
+              <p className="font-bold text-[18px]">The first report will appear after a Saturday with check-ins.</p>
             </div>
           )}
 

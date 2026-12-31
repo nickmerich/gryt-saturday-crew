@@ -402,7 +402,6 @@ function ManifestoPage() {
                   ? "text-foreground text-[22px] md:text-[26px] font-light leading-[1.4]"
                   : "text-foreground/85 text-[17px] leading-[1.7]"
               }
-              style={i === 0 ? { fontFamily: "var(--font-display)" } : undefined}
             >
               {p}
             </p>
@@ -417,7 +416,6 @@ function ManifestoPage() {
             <blockquote
               key={i}
               className="border-l-2 border-blue pl-5 text-foreground/90 text-[17px] leading-[1.5]"
-              style={{ fontFamily: "var(--font-display)" }}
             >
               {q}
             </blockquote>
@@ -554,7 +552,7 @@ function ManifestoPage() {
               drifter gets checked on, and the founder does not have to be the
               only person holding the whole thing together.
             </p>
-            <p className="text-foreground text-[20px] md:text-[24px] leading-[1.4] pt-4" style={{ fontFamily: "var(--font-display)" }}>
+            <p className="text-foreground text-[20px] md:text-[24px] leading-[1.4] pt-4">
               The tech stack stays. The human layer leads. And once the human
               layer is real, the whole system can finally compound.
             </p>
