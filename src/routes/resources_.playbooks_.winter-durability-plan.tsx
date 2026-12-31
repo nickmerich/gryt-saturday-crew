@@ -256,7 +256,7 @@ function WinterPlanPage() {
               <p className="mt-3 text-foreground/80">
                 Bring the plan, bring a friend, and come run with us. All paces welcome. No membership required.
               </p>
-              <Link to="/" hash="join" className="btn-primary mt-5 inline-flex">RSVP Saturday</Link>
+              <Link to="/" hash="join" className="btn-primary mt-5 inline-flex">RSVP for Saturday</Link>
             </aside>
 
             <div className="mt-12">

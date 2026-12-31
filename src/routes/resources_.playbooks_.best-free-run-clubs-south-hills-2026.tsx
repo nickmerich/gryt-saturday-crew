@@ -671,7 +671,7 @@ function SouthHillsPage() {
 
           <div className="mt-14 flex flex-wrap gap-4">
             <Link to="/" hash="join" className="btn-primary">
-              RSVP This Saturday →
+              RSVP for Saturday →
             </Link>
             <Link
               to="/resources/playbooks"

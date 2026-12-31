@@ -272,9 +272,9 @@ function Hero() {
         />
       </picture>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-40% via-ink/65 via-60% to-ink/15 md:from-0% md:via-ink/75 md:via-50% md:to-ink/30" />
-      <div className="w-full px-5 pb-8 pt-16 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
-        <GrytBear className="h-28 w-28 md:h-44 md:w-44" />
-        <h1 className="display-condensed mt-4 text-[clamp(50px,13.5vw,128px)] text-paper md:mt-6">
+      <div className="home-hero-pad w-full px-5 pb-8 pt-16 sm:px-12 md:pb-16 lg:px-24"><div className="mx-auto max-w-[1180px]">
+        <GrytBear className="home-hero-crest h-28 w-28 md:h-44 md:w-44" />
+        <h1 className="home-hero-title display-condensed mt-4 text-[clamp(50px,13.5vw,128px)] text-paper md:mt-6">
           Do hard things <span className="text-blue md:block">together.</span>
         </h1>
         <p className="mt-4 max-w-[520px] text-[18px] leading-[1.45] text-paper md:text-[20px]">
