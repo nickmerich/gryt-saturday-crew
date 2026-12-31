@@ -299,7 +299,7 @@ function Page() {
                 "No. There is no membership. Come run with us any Saturday, cap or no cap.",
               ],
             ].map(([q, a]) => (
-              <details key={q} className="border-b border-foreground/20 py-5">
+              <details key={q} className="faq-item border-b border-foreground/20 py-5">
                 <summary className="min-h-11 cursor-pointer text-lg font-semibold">
                   {q}
                 </summary>
