@@ -258,7 +258,7 @@ function PlaybooksPage() {
   return (
     <main className="bg-background text-foreground">
       <SiteNav />
-      <section className="px-6 sm:px-12 lg:px-24 py-14 md:py-20 border-b border-foreground/15">
+      <section className="px-6 sm:px-12 lg:px-24 py-10 border-b border-foreground/15">
         <div className="max-w-[900px] mx-auto">
           <Link
             to="/resources"
@@ -267,7 +267,7 @@ function PlaybooksPage() {
             ← All resources
           </Link>
           <p className="eyebrow text-foreground mt-8 mb-5">LONG-FORM FROM NICK</p>
-          <h1 className="display-condensed uppercase text-[clamp(48px,9vw,128px)] leading-[0.9]">
+          <h1 className="display-condensed uppercase text-[clamp(48px,9vw,80px)] leading-[0.9]">
             Run Club Playbooks
           </h1>
           <p className="mt-7 text-foreground/75 text-lg md:text-xl max-w-[640px] leading-[1.55]">
@@ -277,7 +277,7 @@ function PlaybooksPage() {
         </div>
       </section>
 
-      <section className="px-6 sm:px-12 lg:px-24 pt-16 pb-8 border-b border-foreground/15">
+      <section className="px-6 sm:px-12 lg:px-24 pt-8 pb-8 border-b border-foreground/15">
         <div className="max-w-[900px] mx-auto">
           <p className="eyebrow text-foreground/70 mb-5">Jump to a playbook</p>
           <nav aria-label="Playbook table of contents">
