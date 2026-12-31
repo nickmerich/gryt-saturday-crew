@@ -28,6 +28,7 @@ export type Source = { label: string; href: string; note?: string };
  * body, sources, the Saturday invite, related reading, and footer.
  */
 export function GuideShell({
+  compact = false,
   eyebrow,
   title,
   dek,
@@ -37,7 +38,8 @@ export function GuideShell({
   sources,
   related,
 }: {
-  eyebrow: string;
+  compact?: boolean;
+  eyebrow?: string;
   title: string;
   dek: string;
   url: string;
@@ -54,21 +56,21 @@ export function GuideShell({
   return (
     <main className="bg-background text-foreground">
       <SiteNav />
-      <article className="px-6 sm:px-12 lg:px-24 py-14 md:py-20 border-b border-foreground/15">
+      <article className={`px-6 sm:px-12 lg:px-24 pb-14 md:pb-20 border-b border-foreground/15 ${compact ? "pt-8" : "pt-14 md:pt-20"}`}>
         <div className="max-w-[820px] mx-auto">
           <Link to="/resources" className="eyebrow text-foreground hover:text-foreground transition-colors">
             ← Runner library
           </Link>
-          <p className="eyebrow text-foreground mt-8 mb-5">{eyebrow}</p>
-          <h1 className="display-condensed uppercase text-[clamp(40px,7vw,92px)] leading-[0.95]">
+          {eyebrow && <p className="eyebrow text-foreground mt-8 mb-5">{eyebrow}</p>}
+          <h1 className={`display-condensed uppercase leading-[0.95] ${compact ? "mt-4 text-[clamp(34px,5vw,56px)]" : "text-[clamp(40px,7vw,92px)]"}`}>
             {title}
           </h1>
-          <p className="mt-7 text-foreground/80 text-lg md:text-xl leading-[1.55] max-w-[640px]">{dek}</p>
-          <p className="mt-5 text-[12px] tracking-[0.2em] uppercase text-foreground/70 font-mono">
+          <p className={`text-foreground/80 leading-[1.55] max-w-[640px] ${compact ? "mt-4 text-base" : "mt-7 text-lg md:text-xl"}`}>{dek}</p>
+          <p className={`text-[12px] tracking-[0.2em] uppercase text-foreground/70 font-mono ${compact ? "mt-4" : "mt-5"}`}>
             Reviewed {updatedLabel} · By Nick Merich, GRYT Run Club
           </p>
 
-          <div className="mt-12 text-foreground/85 text-[16px] md:text-[17px] leading-[1.7]">{children}</div>
+          <div className={`text-foreground/85 text-[16px] md:text-[17px] leading-[1.7] ${compact ? "mt-6" : "mt-12"}`}>{children}</div>
 
           <section aria-labelledby="sources" className="mt-16 border-t border-foreground/15 pt-8">
             <h2 id="sources" className="eyebrow text-foreground/75 mb-4">
