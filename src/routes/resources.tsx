@@ -730,7 +730,7 @@ function GetInvolved() {
 /* ─────────────────────  PARTNER FORM  ────────────────────── */
 
 const swissInput =
-  `w-full bg-background border border-foreground/40 px-4 py-3.5 text-[15px] text-foreground placeholder:text-foreground/65 focus:border-ink transition-colors ${focusRing}`;
+  `w-full bg-background border border-foreground/40 px-4 py-3.5 text-base text-foreground placeholder:text-foreground/65 focus:border-ink transition-colors ${focusRing}`;
 const swissLabel =
   "block text-[11px] tracking-[0.22em] uppercase text-foreground/85 mb-2";
 

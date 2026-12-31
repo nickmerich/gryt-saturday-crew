@@ -111,7 +111,7 @@ export function CompareTable({
 }) {
   return (
     <div className="overflow-x-auto border border-foreground/15">
-      <table className="w-full text-left text-[14px] md:text-[15px] min-w-[560px]">
+      <table className="w-full tabular-nums text-left text-[14px] md:text-[15px] min-w-[560px]">
         <thead>
           <tr className="border-b border-foreground/15 text-foreground">
             <th className="p-3 font-bold uppercase tracking-[0.1em] text-[11px]"> </th>
@@ -211,7 +211,7 @@ export function ComparisonPlaybook({
 
           <div className="mt-14 flex flex-wrap gap-4">
             <Link to="/" hash="join" className="btn-primary">
-              RSVP for Saturday →
+              RSVP for Saturday
             </Link>
             <Link
               to="/resources/playbooks"

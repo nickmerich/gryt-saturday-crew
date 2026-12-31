@@ -126,9 +126,7 @@ function ConversationsPage() {
             <article
               key={c.slug}
               id={c.slug}
-              className={`border-t border-foreground/15 pt-12 ${
-                c.comingSoon ? "opacity-60" : ""
-              }`}
+              className="border-t border-foreground/15 pt-12"
             >
               <div className="flex items-center gap-3 flex-wrap mb-5">
                 <span className="inline-flex items-center px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] bg-blue text-ink">
@@ -154,10 +152,11 @@ function ConversationsPage() {
                   ))}
                 </div>
               )}
-              {c.comingSoon && (
-                <p className="mt-6 eyebrow text-foreground/70">Coming Soon</p>
+              {c.comingSoon ? (
+                <p className="mt-6 eyebrow text-foreground/70">Coming soon</p>
+              ) : (
+                <ShareButtons url={URL} title={TITLE} />
               )}
-              <ShareButtons url={URL} title={TITLE} />
             </article>
           ))}
         </div>

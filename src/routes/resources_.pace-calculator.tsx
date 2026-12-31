@@ -178,15 +178,14 @@ function PaceCalculatorPage() {
         className="border border-foreground/20 bg-background p-5 md:p-8 not-prose"
       >
         <p className="eyebrow text-foreground mb-4">1 · Distance</p>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Distance">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Distance">
           {[...PRESETS, { id: "custom", label: "Custom", miles: 0 }].map((p) => (
             <button
               key={p.id}
               type="button"
-              role="radio"
-              aria-checked={preset === p.id}
+              aria-pressed={preset === p.id}
               onClick={() => setPreset(p.id)}
-              className={`px-3.5 py-2 text-[13px] border transition-colors ${
+              className={`min-h-11 min-w-11 px-3.5 py-2 text-[13px] border transition-colors ${
                 preset === p.id
                   ? "bg-blue text-ink border-ink font-bold"
                   : "border-foreground/30 text-foreground/85 hover:border-blue"
@@ -207,15 +206,14 @@ function PaceCalculatorPage() {
                 className="w-full bg-background border border-foreground/30 px-3 py-3 text-[22px] font-bold tabular-nums focus:border-blue"
               />
             </label>
-            <div className="flex border border-foreground/30" role="radiogroup" aria-label="Unit">
+            <div className="flex border border-foreground/30" role="group" aria-label="Unit">
               {(["mi", "km"] as const).map((u) => (
                 <button
                   key={u}
                   type="button"
-                  role="radio"
-                  aria-checked={unit === u}
+                  aria-pressed={unit === u}
                   onClick={() => setUnit(u)}
-                  className={`px-4 py-3.5 text-[14px] ${unit === u ? "bg-blue text-ink font-bold" : "text-foreground/80"}`}
+                  className={`min-h-11 min-w-11 px-4 py-3.5 text-[14px] ${unit === u ? "bg-blue text-ink font-bold" : "text-foreground/80"}`}
                 >
                   {u}
                 </button>

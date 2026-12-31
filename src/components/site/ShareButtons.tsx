@@ -34,7 +34,7 @@ export function ShareButtons({ url, title, className = "" }: Props) {
   ];
 
   const btn =
-    "inline-flex items-center h-10 px-4 text-[11px] font-bold uppercase tracking-[0.14em] border border-foreground/25 text-foreground/80 hover:border-blue hover:text-foreground/70 transition-colors";
+    "inline-flex items-center justify-center min-h-11 min-w-11 px-4 text-[11px] font-bold uppercase tracking-[0.14em] border border-foreground/25 text-foreground/80 hover:border-blue hover:text-foreground/70 transition-colors";
 
   const copyLink = async () => {
     try {

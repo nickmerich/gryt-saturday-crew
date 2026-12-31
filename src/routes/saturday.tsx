@@ -106,7 +106,9 @@ function SaturdayPage() {
               GRYT Run #{occ.runNumber}, {dateLong}
             </div>
             <h1 className="display-condensed text-[clamp(48px,12vw,96px)] leading-[0.94]">
-              THIS SATURDAY. 7 AM.
+              {cancelledThisWeek
+                ? `NEXT RUN. ${dateLong.replace(/^[A-Za-z]+,\s*/, "").toUpperCase()}, 7 AM.`
+                : "THIS SATURDAY. 7 AM."}
             </h1>
             <p className="mt-4 max-w-[56ch] text-[17px] leading-[1.6] text-foreground/80">
               Same lot. Walk, jog, or run. About 4 miles out and back on the Montour/Peters Trail,

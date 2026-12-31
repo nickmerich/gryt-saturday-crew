@@ -268,7 +268,7 @@ function RacesPage() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link to="/" hash="join" className="btn-primary">
-              Train with GRYT Saturdays
+              RSVP for Saturday
             </Link>
             <Link to="/resources/pace-calculator" className={btnGhost}>
               Set your race pace

@@ -125,7 +125,7 @@ export function CapDrop({ onAdded }: { onAdded?: () => void }) {
             <p className="display-condensed text-3xl">$30</p>
             <a
               href="/shop/checkout"
-              className="inline-flex min-h-12 items-center justify-center bg-blue text-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] hover:bg-foreground hover:text-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+              className="inline-flex min-h-12 items-center justify-center bg-blue text-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] hover:bg-foreground hover:text-background transition-colors"
             >
               Buy with Stripe
             </a>

@@ -10,7 +10,7 @@ export const Route = createFileRoute('/admin/inquiries')({
   head: () => ({ meta: [{ title: 'Operator Queue · GRYT' }, { name: 'robots', content: 'noindex,nofollow' }] }),
   component: OperatorQueue,
 })
-const input = 'mt-1 w-full bg-transparent border border-current/25 p-3 rounded-sm'
+const input = 'mt-1 w-full bg-transparent border border-current/25 p-3'
 const button = 'border border-current/25 px-4 py-3 disabled:opacity-40'
 const easternTime = (value: string) => new Date(value).toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' ET'
 async function api(path = '', init?: RequestInit) {
@@ -84,7 +84,7 @@ function OperatorQueue() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">{[
           ['Total inquiries', query.data?.total || 0], ['New on this page', records.filter(r => r.stage === 'New').length],
           ['Unassigned on this page', records.filter(r => !r.owner && r.stage !== 'Closed').length], ['Overdue on this page', records.filter(r => isOverdue(r, today)).length],
-        ].map(([label, value]) => <section key={label} className="border border-current/25 p-4"><p className="text-sm opacity-70">{label}</p><strong className="block text-3xl mt-2">{value}</strong></section>)}</div>
+        ].map(([label, value]) => <section key={label} className="border border-current/25 p-4"><p className="text-sm opacity-70">{label}</p><strong className="block text-3xl mt-2 tabular-nums">{value}</strong></section>)}</div>
         <nav aria-label="Inquiry type" className="flex flex-wrap gap-2 mb-5">{['all','attendee','vendor','brand'].map(k => <button key={k} className={`${button} capitalize ${kind === k ? 'bg-blue text-ink font-bold' : ''}`} aria-pressed={kind === k} onClick={() => { setKind(k); setStatus('') }}>{k === 'all' ? 'All inquiries' : k + 's'}</button>)}</nav>
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-5">
           <label>Search<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Name, brand or email" className={input}/></label>
@@ -94,7 +94,7 @@ function OperatorQueue() {
           <label>Sort<select value={sort} onChange={e => setSort(e.target.value)} className={input}><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="due">Follow-up date</option></select></label>
           <button onClick={clear} className={button}>Clear filters</button>
         </div>
-        <p className="text-sm opacity-70 mb-4">Page {page + 1} · {visible.length} shown from {records.length} loaded. Filters, summary counts and exports apply to this page of up to 100 records. Dates use Eastern time.</p>
+        <p className="text-sm opacity-70 mb-4 tabular-nums">Page {page + 1} · {visible.length} shown from {records.length} loaded. Filters, summary counts and exports apply to this page of up to 100 records. Dates use Eastern time.</p>
         {query.isPending && <p role="status">Loading inquiries…</p>}
         {query.error && <p role="alert" className="border border-red-700/40 bg-red-50 p-4 text-red-800">{query.error.message}</p>}
         {!query.isPending && !query.error && !visible.length && <section className="border border-current/25 p-6"><h2 className="font-bold">{records.length ? 'No matches on this page.' : 'No inquiries yet.'}</h2><p className="mt-2">No sample records are inserted in production. Check intake activation or clear your filters.</p></section>}
