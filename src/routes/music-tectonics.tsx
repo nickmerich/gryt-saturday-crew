@@ -19,10 +19,10 @@ export const Route = createFileRoute('/music-tectonics')({
   component: Page,
 })
 
-const btn = 'inline-flex min-h-11 items-center justify-center px-5 py-3 font-condensed uppercase tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue'
+const btn = 'inline-flex min-h-11 items-center justify-center px-5 py-3 font-condensed uppercase tracking-wide'
 const primary = `${btn} bg-blue text-ink hover:bg-foreground hover:text-background`
 const ghost = `${btn} border border-foreground/40 text-foreground hover:border-blue hover:text-foreground/70`
-const field = 'mt-2 w-full min-h-11 border border-foreground/30 bg-background p-3 text-foreground focus-visible:outline-2 focus-visible:outline-blue'
+const field = 'mt-2 w-full min-h-11 border border-foreground/30 bg-background p-3 text-foreground'
 
 function downloadIcs() {
   const a = document.createElement('a')
@@ -111,7 +111,7 @@ function Success({ badge, updated, name }: { badge: string; updated: boolean; na
   useEffect(() => { ref.current?.focus() }, [])
   const needsBadge = badge === 'getting' || badge === 'guest'
   return <div role="status" aria-live="polite" aria-atomic="true">
-    <h2 ref={ref} tabIndex={-1} className="font-condensed text-4xl uppercase focus:outline-2 focus:outline-blue">You're in{name ? `, ${name.split(' ')[0]}` : ''}.</h2>
+    <h2 ref={ref} tabIndex={-1} className="font-condensed text-4xl uppercase focus:outline-2 focus:outline-ink">You're in{name ? `, ${name.split(' ')[0]}` : ''}.</h2>
     <p className="mt-2 text-foreground/80">{updated ? 'We updated your RSVP.' : 'Your RSVP is saved.'} {needsBadge && `Come run with the people building the future of music, then grab your badge with code ${E.COUPON_CODE} for ${E.COUPON_VALUE}.`}</p>
     {needsBadge && <div className="mt-5"><BadgeBlock lead /></div>}
     <dl className="mt-6 space-y-1 text-sm">

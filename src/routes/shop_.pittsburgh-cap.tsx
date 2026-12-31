@@ -300,7 +300,7 @@ function Page() {
               ],
             ].map(([q, a]) => (
               <details key={q} className="border-b border-foreground/20 py-5">
-                <summary className="min-h-11 cursor-pointer text-lg font-semibold focus-visible:outline-2 focus-visible:outline-blue">
+                <summary className="min-h-11 cursor-pointer text-lg font-semibold">
                   {q}
                 </summary>
                 <p className="mt-3 leading-relaxed">{a}</p>

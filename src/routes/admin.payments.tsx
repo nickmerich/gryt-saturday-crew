@@ -44,7 +44,7 @@ function Page() {
         }
       : null;
   const input =
-    "mt-2 min-h-12 w-full border border-foreground/40 bg-background px-3 focus-visible:outline-2 focus-visible:outline-blue";
+    "mt-2 min-h-12 w-full border border-foreground/40 bg-background px-3";
   return (
     <main className="mx-auto min-h-screen max-w-5xl bg-background px-5 py-12 text-foreground">
       <Link to="/admin/roster" className="text-foreground underline">
@@ -152,7 +152,7 @@ function Page() {
                         <td className="border-b border-foreground/15 p-3">
                           {row.stripe_payment_intent_id && (
                             <a
-                              className="underline focus-visible:outline-2 focus-visible:outline-blue"
+                              className="underline"
                               href={`https://dashboard.stripe.com/${environment === "sandbox" ? "test/" : ""}payments/${row.stripe_payment_intent_id}`}
                               target="_blank"
                               rel="noopener noreferrer"
